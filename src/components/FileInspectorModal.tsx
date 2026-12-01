@@ -233,9 +233,7 @@ function HistoryPane({
           ) : diff.error ? (
             <p className="p-4 text-[12px] text-danger">{diff.error}</p>
           ) : !selected ? null : diff.data.trim() === "" ? (
-            <p className="p-4 text-[12px] text-text-subtle">
-              Sem diff textual (arquivo binário?).
-            </p>
+            <p className="p-4 text-[12px] text-text-subtle">Sem diff textual (arquivo binário?).</p>
           ) : (
             <UnifiedView rows={rows} />
           )}

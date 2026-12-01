@@ -130,8 +130,7 @@ export const BUILTIN_PLUGINS: Omit<RegisteredPlugin, "enabled" | "config">[] = [
         key: "model",
         type: "string",
         label: "Modelo",
-        hint:
-          "Ex.: llama3.2, qwen2.5-coder, gpt-4o-mini, gemini-2.5-flash, claude-3-5-haiku-latest",
+        hint: "Ex: llama3.2, qwen2.5-coder, gpt-4o-mini, gemini-2.5-flash, claude-3-5-haiku-latest",
         placeholder: "llama3.2",
         defaultValue: "llama3.2",
       },

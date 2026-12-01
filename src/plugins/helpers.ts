@@ -232,15 +232,18 @@ export type RemoteHostInfo = {
   compareBranchUrl: (branch: string) => string;
 };
 
+const GITHUB_REMOTE_RE =
+  /^(?:git@github\.com:|https:\/\/github\.com\/)([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?\/?$/i;
+const GITLAB_REMOTE_RE =
+  /^(?:git@gitlab\.com:|https:\/\/gitlab\.com\/)([A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)+?)(?:\.git)?\/?$/i;
+const BITBUCKET_REMOTE_RE =
+  /^(?:git@bitbucket\.org:|https:\/\/(?:[^@]+@)?bitbucket\.org\/)([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?\/?$/i;
+
 export function parseRemoteHost(remoteUrl: string | null | undefined): RemoteHostInfo | null {
   if (!remoteUrl) return null;
   const trimmed = remoteUrl.trim();
 
-  // GitHub
-  const gh =
-    /^(?:git@github\.com:|https:\/\/github\.com\/)([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?\/?$/i.exec(
-      trimmed,
-    );
+  const gh = GITHUB_REMOTE_RE.exec(trimmed);
   if (gh?.[1]) {
     const base = `https://github.com/${gh[1]}`;
     return {
@@ -252,11 +255,7 @@ export function parseRemoteHost(remoteUrl: string | null | undefined): RemoteHos
     };
   }
 
-  // GitLab
-  const gl =
-    /^(?:git@gitlab\.com:|https:\/\/gitlab\.com\/)([A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)+?)(?:\.git)?\/?$/i.exec(
-      trimmed,
-    );
+  const gl = GITLAB_REMOTE_RE.exec(trimmed);
   if (gl?.[1]) {
     const base = `https://gitlab.com/${gl[1]}`;
     return {
@@ -264,16 +263,14 @@ export function parseRemoteHost(remoteUrl: string | null | undefined): RemoteHos
       label: "GitLab",
       webUrl: base,
       commitUrl: (hash) => `${base}/-/commit/${encodeURIComponent(hash)}`,
-      compareBranchUrl: (branch) =>
-        `${base}/-/merge_requests/new?merge_request%5Bsource_branch%5D=${encodeURIComponent(branch)}`,
+      compareBranchUrl: (branch) => {
+        const src = encodeURIComponent(branch);
+        return `${base}/-/merge_requests/new?merge_request%5Bsource_branch%5D=${src}`;
+      },
     };
   }
 
-  // Bitbucket
-  const bb =
-    /^(?:git@bitbucket\.org:|https:\/\/(?:[^@]+@)?bitbucket\.org\/)([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?\/?$/i.exec(
-      trimmed,
-    );
+  const bb = BITBUCKET_REMOTE_RE.exec(trimmed);
   if (bb?.[1]) {
     const base = `https://bitbucket.org/${bb[1]}`;
     return {

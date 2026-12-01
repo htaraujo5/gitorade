@@ -404,8 +404,13 @@ function SshSection() {
           Associe uma chave privada a um perfil para referência (path).
         </p>
         <p className="mt-2 text-[11px] text-text-subtle">
-          Dica Linux: No seletor de arquivos, pastas que começam com ponto (<code className="text-text-muted">.ssh</code>)
-          são ocultadas por padrão. Pressione <kbd className="rounded border border-border-strong bg-bg-deep px-1 py-0.5 text-[10px] text-text">Ctrl+H</kbd> na janela do seletor para exibir pastas ocultas, ou use o botão <strong>Digitar caminho</strong> abaixo.
+          Dica Linux: No seletor de arquivos, pastas que começam com ponto (
+          <code className="text-text-muted">.ssh</code>) são ocultadas por padrão. Pressione{" "}
+          <kbd className="rounded border border-border-strong bg-bg-deep px-1 py-0.5 text-[10px] text-text">
+            Ctrl+H
+          </kbd>{" "}
+          na janela do seletor para exibir pastas ocultas, ou use o botão{" "}
+          <strong>Digitar caminho</strong> abaixo.
         </p>
       </InfoCard>
 

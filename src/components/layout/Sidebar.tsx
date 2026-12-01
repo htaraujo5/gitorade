@@ -100,9 +100,7 @@ function NavItem({
           : "text-text-muted hover:translate-x-0.5 hover:bg-surface hover:text-text"
       }`}
     >
-      {active && (
-        <span className="absolute bottom-1.5 left-0 top-1.5 w-0.5 rounded-r bg-primary" />
-      )}
+      {active && <span className="absolute bottom-1.5 left-0 top-1.5 w-0.5 rounded-r bg-primary" />}
       <span className="shrink-0 opacity-90 transition-transform duration-150 group-hover:scale-110">
         {icon}
       </span>

@@ -3,14 +3,7 @@ import { useAppStore } from "../../stores/appStore";
 import { promptText } from "../../stores/dialogStore";
 import { validateRefName } from "../../lib/refName";
 import { useT } from "../../i18n";
-import {
-  IconBranch,
-  IconChevronRight,
-  IconCloud,
-  IconGithub,
-  IconLaptop,
-  IconTag,
-} from "../Icons";
+import { IconBranch, IconChevronRight, IconCloud, IconGithub, IconLaptop, IconTag } from "../Icons";
 import { ContextMenu, type ContextMenuItem } from "./ContextMenu";
 import { buildBranchTree, type BranchTreeNode } from "../../lib/branchTree";
 import { remotesLookLikeGithub } from "../../lib/refDecorate";

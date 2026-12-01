@@ -40,14 +40,7 @@ function validateRemoteUrl(value: string): string | null {
 }
 
 type WorkspaceTab =
-  | "graph"
-  | "commits"
-  | "changes"
-  | "branches"
-  | "stash"
-  | "files"
-  | "hooks"
-  | "insights";
+  "graph" | "commits" | "changes" | "branches" | "stash" | "files" | "hooks" | "insights";
 type AppView =
   | "dashboard"
   | "repositories"
