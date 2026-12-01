@@ -5,6 +5,7 @@ import type { FileChange } from "../../lib/api";
 import { requireDangerousConfirm } from "../../lib/dangerousConfirm";
 import { IconBranch, IconStash } from "../Icons";
 import { ConventionalCommitBar } from "../plugins/ConventionalCommitBar";
+import { AiCommitButton } from "../plugins/AiCommitButton";
 import { ContextMenu, type ContextMenuItem } from "./ContextMenu";
 
 type ViewMode = "path" | "tree";
@@ -319,6 +320,15 @@ export function StagingPanel() {
                   commitMessage={commitMessage}
                   onChangeMessage={setCommitMessage}
                   disabled={!repo || busy}
+                />
+
+                <AiCommitButton
+                  hasStaged={staged.length > 0}
+                  disabled={!repo || busy}
+                  onApply={(summary, desc) => {
+                    setCommitMessage(summary);
+                    if (desc) setDescription(desc);
+                  }}
                 />
 
                 <div className="relative overflow-hidden rounded border border-border bg-bg-deep">

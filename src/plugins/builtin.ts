@@ -3,6 +3,11 @@ import type { RegisteredPlugin } from "./types";
 export const PLUGIN_CONVENTIONAL_COMMITS = "conventional-commits";
 export const PLUGIN_ISSUE_AUTOLINKER = "issue-autolinker";
 export const PLUGIN_GIT_HOOKS = "git-hooks-manager";
+export const PLUGIN_AI_ASSISTANT = "ai-assistant";
+export const PLUGIN_DIFF_GUARD = "diff-guard";
+export const PLUGIN_DIFF_TOOLS = "diff-tools";
+export const PLUGIN_REMOTE_HUB = "remote-hub";
+export const PLUGIN_REPO_INSIGHTS = "repo-insights";
 
 export const BUILTIN_PLUGINS: Omit<RegisteredPlugin, "enabled" | "config">[] = [
   {
@@ -94,6 +99,147 @@ export const BUILTIN_PLUGINS: Omit<RegisteredPlugin, "enabled" | "config">[] = [
     settingsSchema: [],
     contributes: {
       workspacePanel: "git-hooks",
+    },
+  },
+  {
+    id: PLUGIN_AI_ASSISTANT,
+    name: "AI Assistant (BYOK & Local)",
+    version: "1.0.0",
+    description:
+      "Use sua própria chave de IA (OpenAI, Gemini, Anthropic) ou um modelo local (Ollama, LM Studio) para gerar mensagens de commit e analisar diffs/commits.",
+    author: "Gitorade",
+    builtin: true,
+    defaultEnabled: true,
+    permissions: ["repo:diff-read", "network:ai-provider", "ui:staging-widget", "ui:diff-bar"],
+    settingsSchema: [
+      {
+        key: "provider",
+        type: "select",
+        label: "Provedor de IA",
+        hint: "Escolha uma API na nuvem (BYOK) ou Ollama / servidor local compatível com OpenAI.",
+        options: [
+          { value: "ollama", label: "Ollama (Local — sem API key)" },
+          { value: "openai", label: "OpenAI (GPT-4o / o3-mini)" },
+          { value: "gemini", label: "Google Gemini" },
+          { value: "anthropic", label: "Anthropic Claude" },
+          { value: "custom", label: "Custom / OpenAI-compatible (LM Studio, OpenRouter, Groq)" },
+        ],
+        defaultValue: "ollama",
+      },
+      {
+        key: "model",
+        type: "string",
+        label: "Modelo",
+        hint:
+          "Ex.: llama3.2, qwen2.5-coder, gpt-4o-mini, gemini-2.5-flash, claude-3-5-haiku-latest",
+        placeholder: "llama3.2",
+        defaultValue: "llama3.2",
+      },
+      {
+        key: "apiKey",
+        type: "password",
+        label: "API Key (opcional para Ollama/local)",
+        hint: "Armazenada apenas localmente no seu banco SQLite do Gitorade.",
+        placeholder: "sk-... / AIza... / sk-ant-...",
+        defaultValue: "",
+      },
+      {
+        key: "baseUrl",
+        type: "string",
+        label: "Base URL (opcional — Ollama ou Custom)",
+        hint: "Ex.: http://localhost:11434 (Ollama) ou http://localhost:1234/v1 (LM Studio).",
+        placeholder: "http://localhost:11434",
+        defaultValue: "",
+      },
+    ],
+    contributes: {},
+  },
+  {
+    id: PLUGIN_DIFF_GUARD,
+    name: "Diff Secret & Quality Guard",
+    version: "1.0.0",
+    description:
+      "Escaneia linhas adicionadas no diff em busca de chaves/segredos vazados (AWS, tokens, chaves privadas) e marcações como debugger, console.log e TODO.",
+    author: "Gitorade",
+    builtin: true,
+    defaultEnabled: true,
+    permissions: ["repo:diff-read", "ui:diff-bar"],
+    settingsSchema: [
+      {
+        key: "checkSecrets",
+        type: "boolean",
+        label: "Detectar possíveis segredos e tokens",
+        hint: "AWS keys, GitHub tokens, OpenAI keys, blocos PRIVATE KEY e senhas literais.",
+        defaultValue: true,
+      },
+      {
+        key: "checkDebug",
+        type: "boolean",
+        label: "Alertar console.log e debugger",
+        hint: "Avisa quando instruções de debug são adicionadas no diff.",
+        defaultValue: true,
+      },
+      {
+        key: "checkTodos",
+        type: "boolean",
+        label: "Destacar TODO e FIXME adicionados",
+        defaultValue: true,
+      },
+    ],
+    contributes: {},
+  },
+  {
+    id: PLUGIN_DIFF_TOOLS,
+    name: "Diff Tools & Search",
+    version: "1.0.0",
+    description:
+      "Adiciona estatísticas (+/-/hunks), busca rápida dentro do diff aberto e botão de copiar patch no visualizador de diff.",
+    author: "Gitorade",
+    builtin: true,
+    defaultEnabled: true,
+    permissions: ["ui:diff-bar"],
+    settingsSchema: [],
+    contributes: {},
+  },
+  {
+    id: PLUGIN_REMOTE_HUB,
+    name: "Remote Integration Hub",
+    version: "1.0.0",
+    description:
+      "Integra a toolbar e detalhes de commit com GitHub, GitLab, Bitbucket e Azure DevOps (abrir PR/MR da branch, abrir commit no navegador e copiar link).",
+    author: "Gitorade",
+    builtin: true,
+    defaultEnabled: true,
+    permissions: ["repo:remotes-read", "opener:https", "ui:toolbar", "ui:commit-details"],
+    settingsSchema: [],
+    contributes: {},
+  },
+  {
+    id: PLUGIN_REPO_INSIGHTS,
+    name: "Repository Insights",
+    version: "1.0.0",
+    description:
+      "Painel de estatísticas do repositório no workspace com ranking de contribuidores e distribuição de commits por dia da semana e horário.",
+    author: "Gitorade",
+    builtin: true,
+    defaultEnabled: true,
+    permissions: ["repo:history-read", "ui:workspace-panel"],
+    settingsSchema: [
+      {
+        key: "commitSampleLimit",
+        type: "select",
+        label: "Amostra de commits analisados",
+        options: [
+          { value: "250", label: "Últimos 250 commits" },
+          { value: "500", label: "Últimos 500 commits" },
+          { value: "1000", label: "Últimos 1000 commits" },
+          { value: "2000", label: "Últimos 2000 commits" },
+        ],
+        defaultValue: "500",
+      },
+    ],
+    contributes: {
+      workspacePanel: "insights",
     },
   },
 ];

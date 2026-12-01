@@ -39,7 +39,15 @@ function validateRemoteUrl(value: string): string | null {
   return ok ? null : "Use https://, ssh://, git:// ou git@host:caminho.";
 }
 
-type WorkspaceTab = "graph" | "commits" | "changes" | "branches" | "stash" | "files" | "hooks";
+type WorkspaceTab =
+  | "graph"
+  | "commits"
+  | "changes"
+  | "branches"
+  | "stash"
+  | "files"
+  | "hooks"
+  | "insights";
 type AppView =
   | "dashboard"
   | "repositories"

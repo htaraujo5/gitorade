@@ -868,3 +868,64 @@ export async function saveGitHook(
 export async function deleteGitHook(repositoryId: string, hookName: string): Promise<void> {
   await invoke("delete_git_hook", { repositoryId, hookName });
 }
+
+export type AiRequestConfig = {
+  provider: string;
+  apiKey: string;
+  model: string;
+  baseUrl: string;
+  language: string;
+  conventionalCommits: boolean;
+};
+
+const aiCommitSuggestionSchema = z.object({
+  summary: z.string(),
+  description: z.string(),
+});
+
+const contributorStatSchema = z.object({
+  name: z.string(),
+  email: z.string(),
+  commits: z.number(),
+});
+
+const repoInsightsSchema = z.object({
+  totalCommits: z.number(),
+  contributors: z.array(contributorStatSchema),
+  weekdayCounts: z.array(z.number()),
+  hourCounts: z.array(z.number()),
+  firstCommitAt: z.string().nullable(),
+  lastCommitAt: z.string().nullable(),
+});
+
+export type AiCommitSuggestion = z.infer<typeof aiCommitSuggestionSchema>;
+export type RepoInsights = z.infer<typeof repoInsightsSchema>;
+
+export async function aiGenerateCommitMessage(
+  repositoryId: string,
+  config: AiRequestConfig,
+): Promise<AiCommitSuggestion> {
+  return aiCommitSuggestionSchema.parse(
+    await invoke("ai_generate_commit_message", { repositoryId, config }),
+  );
+}
+
+export async function aiAnalyzeCommit(
+  repositoryId: string,
+  commitHash: string,
+  config: AiRequestConfig,
+): Promise<string> {
+  return z.string().parse(await invoke("ai_analyze_commit", { repositoryId, commitHash, config }));
+}
+
+export async function aiAnalyzeDiff(
+  filePath: string | null,
+  diffText: string,
+  config: AiRequestConfig,
+): Promise<string> {
+  return z.string().parse(await invoke("ai_analyze_diff", { filePath, diffText, config }));
+}
+
+export async function getRepoInsights(repositoryId: string, limit = 500): Promise<RepoInsights> {
+  return repoInsightsSchema.parse(await invoke("get_repo_insights", { repositoryId, limit }));
+}

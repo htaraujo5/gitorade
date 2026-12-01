@@ -10,7 +10,7 @@ export type PluginSettingField =
     }
   | {
       key: string;
-      type: "string";
+      type: "string" | "password";
       label: string;
       hint?: string;
       placeholder?: string;
@@ -38,7 +38,7 @@ export type PluginContributes = {
   themes?: ThemeDefinition[];
   linkPatterns?: LinkPatternRule[];
   stagingHelper?: boolean;
-  workspacePanel?: "git-hooks";
+  workspacePanel?: "git-hooks" | "insights";
 };
 
 export type RegisteredPlugin = {

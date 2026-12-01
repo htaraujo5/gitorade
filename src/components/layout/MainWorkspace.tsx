@@ -15,6 +15,7 @@ import { CommitDetailsPanel } from "./CommitDetailsPanel";
 import { ConflictBanner } from "../ConflictBanner";
 import { TerminalPanel } from "../TerminalPanel";
 import { GitHooksPanel } from "../plugins/GitHooksPanel";
+import { RepoInsightsPanel } from "../plugins/RepoInsightsPanel";
 
 /**
  * GitKraken-inspired workspace:
@@ -59,6 +60,7 @@ export function MainWorkspace() {
   if (workspaceTab === "branches") center = <BranchesView />;
   else if (workspaceTab === "files") center = <FilesView />;
   else if (workspaceTab === "hooks") center = <GitHooksPanel />;
+  else if (workspaceTab === "insights") center = <RepoInsightsPanel />;
   else if (showCommitFile) center = <CommitFileView />;
   else if (workspaceTab === "changes" || showWdFile) {
     center = (

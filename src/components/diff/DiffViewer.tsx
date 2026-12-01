@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { parseUnifiedDiff, toSplitRows, type DiffRowKind } from "../../lib/diffParse";
 import { CodeLine } from "./CodeEditorView";
+import { DiffPluginBar } from "../plugins/DiffPluginBar";
 
 type Props = {
   selectedFile: { path: string; staged: boolean } | null;
@@ -18,7 +19,15 @@ export function DiffViewer({
   lastCommitLabel,
 }: Props) {
   const [mode, setMode] = useState<"unified" | "split">("split");
-  const rows = useMemo(() => parseUnifiedDiff(diffText), [diffText]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const allRows = useMemo(() => parseUnifiedDiff(diffText), [diffText]);
+  const rows = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return allRows;
+    return allRows.filter(
+      (r) => r.kind === "hunk" || r.kind === "meta" || r.text.toLowerCase().includes(q),
+    );
+  }, [allRows, searchQuery]);
   const split = useMemo(() => toSplitRows(rows), [rows]);
 
   return (
@@ -50,6 +59,15 @@ export function DiffViewer({
           )}
         </div>
       </div>
+
+      {selectedFile && diffText.trim() !== "" && (
+        <DiffPluginBar
+          filePath={selectedFile.path}
+          diffText={diffText}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+        />
+      )}
 
       <div className="min-h-0 flex-1 overflow-auto rounded-[var(--radius-md)] border border-border bg-code-bg">
         {!selectedFile ? (

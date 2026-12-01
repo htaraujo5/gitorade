@@ -3,6 +3,8 @@ import { requireDangerousConfirm } from "../../lib/dangerousConfirm";
 import { dateLocale, useLocale, useT } from "../../i18n";
 import { UserAvatar } from "../UserAvatar";
 import { AutolinkedText } from "../plugins/AutolinkedText";
+import { AiCommitAnalysis } from "../plugins/AiCommitAnalysis";
+import { RemoteCommitLinks } from "../plugins/RemoteHubActions";
 
 export function CommitDetailsPanel() {
   const t = useT();
@@ -66,6 +68,10 @@ export function CommitDetailsPanel() {
         <div className="rounded border border-border bg-bg px-1.5 py-1.5 text-[11px] leading-snug text-text-strong">
           <AutolinkedText text={selected.subject} />
         </div>
+
+        <AiCommitAnalysis commitHash={selected.hash} />
+
+        <RemoteCommitLinks commitHash={selected.hash} />
 
         <div className="flex items-start gap-2.5">
           <UserAvatar

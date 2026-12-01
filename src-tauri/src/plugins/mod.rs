@@ -1,3 +1,6 @@
+pub mod ai;
+pub mod insights;
+
 use std::fs;
 use std::path::{Path, PathBuf};
 

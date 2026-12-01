@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
+  computeDiffStats,
   extractAutolinks,
   formatConventionalCommit,
   githubRepoWebBase,
   isSafeHttpsUrl,
+  parseRemoteHost,
+  scanDiffFindings,
   validateConventionalCommit,
 } from "./helpers";
 
@@ -72,5 +75,38 @@ describe("plugin helpers", () => {
       { kind: "text", text: " and " },
       { kind: "link", text: "PROJ-99", url: "https://acme.atlassian.net/browse/PROJ-99" },
     ]);
+  });
+
+  it("scans added diff lines for secrets, debug statements, and TODOs", () => {
+    const diff = [
+      "@@ -1,3 +1,5 @@",
+      "-const oldKey = 'AKIA1234567890ABCDEF';",
+      "+const awsKey = 'AKIA1234567890ABCDEF';",
+      "+console.log('debug');",
+      "+// TODO: clean up",
+    ].join("\n");
+
+    const findings = scanDiffFindings(diff);
+    expect(findings.map((f) => f.kind)).toEqual(["secret", "debug", "todo"]);
+
+    const stats = computeDiffStats(diff);
+    expect(stats).toEqual({ additions: 3, deletions: 1, hunks: 1 });
+  });
+
+  it("parses GitHub, GitLab, and Bitbucket remote URLs", () => {
+    const gh = parseRemoteHost("git@github.com:htaraujo5/gitorade.git");
+    expect(gh?.provider).toBe("github");
+    expect(gh?.commitUrl("abc123")).toBe("https://github.com/htaraujo5/gitorade/commit/abc123");
+    expect(gh?.compareBranchUrl("feat/ai")).toBe(
+      "https://github.com/htaraujo5/gitorade/compare/feat%2Fai?expand=1",
+    );
+
+    const gl = parseRemoteHost("https://gitlab.com/team/sub/app.git");
+    expect(gl?.provider).toBe("gitlab");
+    expect(gl?.commitUrl("deadbeef")).toBe("https://gitlab.com/team/sub/app/-/commit/deadbeef");
+
+    const bb = parseRemoteHost("git@bitbucket.org:org/repo.git");
+    expect(bb?.provider).toBe("bitbucket");
+    expect(bb?.commitUrl("1234")).toBe("https://bitbucket.org/org/repo/commits/1234");
   });
 });

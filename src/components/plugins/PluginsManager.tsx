@@ -295,6 +295,8 @@ function PluginSettingRow({
   value: unknown;
   onChange: (next: unknown) => void;
 }) {
+  const [revealSecret, setRevealSecret] = useState(false);
+
   if (field.type === "boolean") {
     return (
       <label className="flex cursor-pointer items-start justify-between gap-2">
@@ -332,17 +334,31 @@ function PluginSettingRow({
     );
   }
 
+  const isSecret = field.type === "password";
+
   return (
     <div>
       <div className="mb-1 text-[11px] text-text-strong">{field.label}</div>
       {field.hint && <div className="mb-1 text-[10px] text-text-subtle">{field.hint}</div>}
-      <input
-        type="text"
-        value={String(value ?? "")}
-        placeholder={field.placeholder}
-        onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded border border-border bg-bg-deep px-2 py-1 font-mono text-[11px] text-text placeholder:text-text-subtle outline-none focus:border-primary"
-      />
+      <div className="flex items-center gap-1.5">
+        <input
+          type={isSecret && !revealSecret ? "password" : "text"}
+          value={String(value ?? "")}
+          placeholder={field.placeholder}
+          autoComplete="off"
+          onChange={(e) => onChange(e.target.value)}
+          className="min-w-0 flex-1 rounded border border-border bg-bg-deep px-2 py-1 font-mono text-[11px] text-text placeholder:text-text-subtle outline-none focus:border-primary"
+        />
+        {isSecret && (
+          <button
+            type="button"
+            onClick={() => setRevealSecret((v) => !v)}
+            className="shrink-0 rounded border border-border bg-bg-secondary px-2 py-1 text-[10px] text-text-muted hover:bg-surface hover:text-text"
+          >
+            {revealSecret ? "Ocultar" : "Mostrar"}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

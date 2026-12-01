@@ -119,6 +119,10 @@ pub fn run() {
             commands::list_git_hooks,
             commands::save_git_hook,
             commands::delete_git_hook,
+            commands::ai_generate_commit_message,
+            commands::ai_analyze_commit,
+            commands::ai_analyze_diff,
+            commands::get_repo_insights,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

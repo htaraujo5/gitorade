@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import { repositoriesForWorkspace, useAppStore } from "../../stores/appStore";
 import { usePluginStore } from "../../stores/pluginStore";
-import { PLUGIN_GIT_HOOKS } from "../../plugins/builtin";
+import { PLUGIN_GIT_HOOKS, PLUGIN_REPO_INSIGHTS } from "../../plugins/builtin";
+import { usePrimaryRemoteHost } from "../plugins/RemoteHubActions";
 import {
+  IconAbout,
   IconBranch,
+  IconCloud,
   IconCommit,
   IconFetch,
   IconMerge,
@@ -52,6 +56,10 @@ export function RepoToolbar() {
   const hooksPluginEnabled = usePluginStore((s) =>
     Boolean(s.plugins.find((p) => p.id === PLUGIN_GIT_HOOKS)?.enabled),
   );
+  const insightsPluginEnabled = usePluginStore((s) =>
+    Boolean(s.plugins.find((p) => p.id === PLUGIN_REPO_INSIGHTS)?.enabled),
+  );
+  const remoteHost = usePrimaryRemoteHost();
 
   const repo = repositories.find((r) => r.id === activeRepoId);
   const branch = status?.branch ?? repo?.branch ?? "";
@@ -213,6 +221,25 @@ export function RepoToolbar() {
               disabled={disabled}
               active={workspaceTab === "hooks"}
               onClick={() => setWorkspaceTab(workspaceTab === "hooks" ? "graph" : "hooks")}
+            />
+          )}
+          {insightsPluginEnabled && (
+            <Tool
+              label="Insights"
+              icon={<IconAbout className="h-5 w-5" />}
+              disabled={disabled}
+              active={workspaceTab === "insights"}
+              onClick={() => setWorkspaceTab(workspaceTab === "insights" ? "graph" : "insights")}
+            />
+          )}
+          {remoteHost && (
+            <Tool
+              label={remoteHost.provider === "gitlab" ? "MR" : "PR"}
+              icon={<IconCloud className="h-5 w-5" />}
+              disabled={disabled || !branch || detached}
+              onClick={() => {
+                if (branch) void openUrl(remoteHost.compareBranchUrl(branch));
+              }}
             />
           )}
         </div>

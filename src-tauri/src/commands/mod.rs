@@ -1017,6 +1017,69 @@ pub fn delete_git_hook(
     crate::plugins::delete_git_hook(std::path::Path::new(&repo.path), &hook_name)
 }
 
+#[tauri::command]
+pub async fn ai_generate_commit_message(
+    db: State<'_, Database>,
+    repository_id: String,
+    config: crate::plugins::ai::AiRequestConfig,
+) -> AppResult<crate::plugins::ai::AiCommitSuggestion> {
+    let repo = require_repo(&db, &repository_id)?;
+    let repo_path = std::path::PathBuf::from(repo.path);
+    tauri::async_runtime::spawn_blocking(move || {
+        let diff = git::run_git(&["diff", "--cached"], Some(&repo_path))?;
+        crate::plugins::ai::generate_commit_message(&diff, &config)
+    })
+    .await
+    .map_err(|err| AppError::Message(format!("Falha ao gerar mensagem com IA: {err}")))?
+}
+
+#[tauri::command]
+pub async fn ai_analyze_commit(
+    db: State<'_, Database>,
+    repository_id: String,
+    commit_hash: String,
+    config: crate::plugins::ai::AiRequestConfig,
+) -> AppResult<String> {
+    git::reject_option_like(&commit_hash, "commit")?;
+    let repo = require_repo(&db, &repository_id)?;
+    let repo_path = std::path::PathBuf::from(repo.path);
+    tauri::async_runtime::spawn_blocking(move || {
+        let patch = git::run_git(
+            &["show", "--stat", "--patch", "--no-color", &commit_hash],
+            Some(&repo_path),
+        )?;
+        crate::plugins::ai::analyze_commit(&patch, &config)
+    })
+    .await
+    .map_err(|err| AppError::Message(format!("Falha ao analisar commit com IA: {err}")))?
+}
+
+#[tauri::command]
+pub async fn ai_analyze_diff(
+    file_path: Option<String>,
+    diff_text: String,
+    config: crate::plugins::ai::AiRequestConfig,
+) -> AppResult<String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        crate::plugins::ai::analyze_diff(file_path.as_deref(), &diff_text, &config)
+    })
+    .await
+    .map_err(|err| AppError::Message(format!("Falha ao analisar diff com IA: {err}")))?
+}
+
+#[tauri::command]
+pub fn get_repo_insights(
+    db: State<'_, Database>,
+    repository_id: String,
+    limit: Option<usize>,
+) -> AppResult<crate::plugins::insights::RepoInsights> {
+    let repo = require_repo(&db, &repository_id)?;
+    crate::plugins::insights::compute_repo_insights(
+        std::path::Path::new(&repo.path),
+        limit.unwrap_or(500),
+    )
+}
+
 fn require_repo(db: &Database, id: &str) -> AppResult<Repository> {
     db.get_repository(id)?
         .ok_or_else(|| AppError::Message("Repositório não encontrado.".into()))

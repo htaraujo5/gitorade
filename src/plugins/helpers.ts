@@ -121,3 +121,170 @@ export function extractAutolinks(text: string, rules: LinkPatternRule[]): Autoli
   }
   return segments;
 }
+
+// ---------- Diff Secret & Quality Guard ----------
+
+export type DiffFindingKind = "secret" | "debug" | "todo";
+
+export type DiffFinding = {
+  kind: DiffFindingKind;
+  label: string;
+  line: number;
+  snippet: string;
+};
+
+const SECRET_PATTERNS: { label: string; re: RegExp }[] = [
+  { label: "AWS Access Key", re: /\bAKIA[0-9A-Z]{16}\b/ },
+  { label: "GitHub Token", re: /\bgh[pousr]_[A-Za-z0-9_]{24,}\b/ },
+  { label: "OpenAI / API Key", re: /\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}\b/ },
+  { label: "Google API Key", re: /\bAIza[0-9A-Za-z_-]{30,}\b/ },
+  { label: "Private Key Block", re: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/ },
+  { label: "Bearer Token", re: /\bBearer\s+[A-Za-z0-9._-]{24,}\b/ },
+  {
+    label: "Hardcoded Secret",
+    re: /(?:password|passwd|api_?key|secret_?key|access_?token)\s*[:=]\s*["'][^"']{8,}["']/i,
+  },
+];
+
+const DEBUG_PATTERNS: { label: string; re: RegExp }[] = [
+  { label: "debugger", re: /\bdebugger\b;?/ },
+  { label: "console.log", re: /\bconsole\.(?:log|debug|trace)\s*\(/ },
+];
+
+const TODO_PATTERN = /\b(TODO|FIXME|HACK|XXX)\b/;
+
+export function scanDiffFindings(
+  diffText: string,
+  options: { checkSecrets?: boolean; checkDebug?: boolean; checkTodos?: boolean } = {},
+): DiffFinding[] {
+  const { checkSecrets = true, checkDebug = true, checkTodos = true } = options;
+  if (!diffText) return [];
+
+  const findings: DiffFinding[] = [];
+  const lines = diffText.split(/\r?\n/);
+
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i] ?? "";
+    if (!raw.startsWith("+") || raw.startsWith("+++")) continue;
+    const content = raw.slice(1);
+    const snippet = content.trim().slice(0, 90);
+
+    if (checkSecrets) {
+      for (const pat of SECRET_PATTERNS) {
+        if (pat.re.test(content)) {
+          findings.push({ kind: "secret", label: pat.label, line: i + 1, snippet });
+          break;
+        }
+      }
+    }
+
+    if (checkDebug) {
+      for (const pat of DEBUG_PATTERNS) {
+        if (pat.re.test(content)) {
+          findings.push({ kind: "debug", label: pat.label, line: i + 1, snippet });
+          break;
+        }
+      }
+    }
+
+    if (checkTodos) {
+      const m = TODO_PATTERN.exec(content);
+      if (m?.[1]) {
+        findings.push({ kind: "todo", label: m[1], line: i + 1, snippet });
+      }
+    }
+
+    if (findings.length >= 50) break;
+  }
+
+  return findings;
+}
+
+// ---------- Diff Tools ----------
+
+export type DiffStats = {
+  additions: number;
+  deletions: number;
+  hunks: number;
+};
+
+export function computeDiffStats(diffText: string): DiffStats {
+  let additions = 0;
+  let deletions = 0;
+  let hunks = 0;
+  if (!diffText) return { additions, deletions, hunks };
+
+  for (const line of diffText.split(/\r?\n/)) {
+    if (line.startsWith("@@")) hunks++;
+    else if (line.startsWith("+") && !line.startsWith("+++")) additions++;
+    else if (line.startsWith("-") && !line.startsWith("---")) deletions++;
+  }
+  return { additions, deletions, hunks };
+}
+
+// ---------- Remote Integration Hub ----------
+
+export type RemoteHostInfo = {
+  provider: "github" | "gitlab" | "bitbucket" | "azure";
+  label: string;
+  webUrl: string;
+  commitUrl: (hash: string) => string;
+  compareBranchUrl: (branch: string) => string;
+};
+
+export function parseRemoteHost(remoteUrl: string | null | undefined): RemoteHostInfo | null {
+  if (!remoteUrl) return null;
+  const trimmed = remoteUrl.trim();
+
+  // GitHub
+  const gh =
+    /^(?:git@github\.com:|https:\/\/github\.com\/)([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?\/?$/i.exec(
+      trimmed,
+    );
+  if (gh?.[1]) {
+    const base = `https://github.com/${gh[1]}`;
+    return {
+      provider: "github",
+      label: "GitHub",
+      webUrl: base,
+      commitUrl: (hash) => `${base}/commit/${encodeURIComponent(hash)}`,
+      compareBranchUrl: (branch) => `${base}/compare/${encodeURIComponent(branch)}?expand=1`,
+    };
+  }
+
+  // GitLab
+  const gl =
+    /^(?:git@gitlab\.com:|https:\/\/gitlab\.com\/)([A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)+?)(?:\.git)?\/?$/i.exec(
+      trimmed,
+    );
+  if (gl?.[1]) {
+    const base = `https://gitlab.com/${gl[1]}`;
+    return {
+      provider: "gitlab",
+      label: "GitLab",
+      webUrl: base,
+      commitUrl: (hash) => `${base}/-/commit/${encodeURIComponent(hash)}`,
+      compareBranchUrl: (branch) =>
+        `${base}/-/merge_requests/new?merge_request%5Bsource_branch%5D=${encodeURIComponent(branch)}`,
+    };
+  }
+
+  // Bitbucket
+  const bb =
+    /^(?:git@bitbucket\.org:|https:\/\/(?:[^@]+@)?bitbucket\.org\/)([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?\/?$/i.exec(
+      trimmed,
+    );
+  if (bb?.[1]) {
+    const base = `https://bitbucket.org/${bb[1]}`;
+    return {
+      provider: "bitbucket",
+      label: "Bitbucket",
+      webUrl: base,
+      commitUrl: (hash) => `${base}/commits/${encodeURIComponent(hash)}`,
+      compareBranchUrl: (branch) =>
+        `${base}/pull-requests/new?source=${encodeURIComponent(branch)}`,
+    };
+  }
+
+  return null;
+}
