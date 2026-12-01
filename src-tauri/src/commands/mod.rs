@@ -1040,7 +1040,7 @@ pub async fn ai_analyze_commit(
     commit_hash: String,
     config: crate::plugins::ai::AiRequestConfig,
 ) -> AppResult<String> {
-    git::reject_option_like(&commit_hash, "commit")?;
+    git::reject_option_like(&commit_hash)?;
     let repo = require_repo(&db, &repository_id)?;
     let repo_path = std::path::PathBuf::from(repo.path);
     tauri::async_runtime::spawn_blocking(move || {
