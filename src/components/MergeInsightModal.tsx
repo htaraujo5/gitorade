@@ -201,7 +201,9 @@ export function MergeInsightModal() {
                     </h3>
                     <ul className="max-h-[160px] space-y-0.5 overflow-y-auto rounded-md border border-border-strong bg-bg-secondary">
                       {preview.files.length === 0 ? (
-                        <li className="px-2.5 py-2 text-[12px] text-text-subtle">No file changes</li>
+                        <li className="px-2.5 py-2 text-[12px] text-text-subtle">
+                          No file changes
+                        </li>
                       ) : (
                         preview.files.map((f) => (
                           <li

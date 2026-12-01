@@ -142,7 +142,9 @@ export function SettingsPage({ initialSection = "general" }: { initialSection?: 
                 onChange={(v) => prefs.setPref("openLastRepoOnStart", v)}
               />
               <div className="rounded border border-border bg-bg-secondary px-2.5 py-2">
-                <div className="mb-1 text-[11px] text-text-strong">{t("settings.projectsPath")}</div>
+                <div className="mb-1 text-[11px] text-text-strong">
+                  {t("settings.projectsPath")}
+                </div>
                 <div className="mb-1.5 text-[10px] leading-snug text-text-subtle">
                   {t("settings.projectsPath.hint")}
                 </div>
@@ -460,7 +462,9 @@ function SshSection() {
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[12px] font-medium text-text-strong">{p.name}</div>
+                    <div className="truncate text-[12px] font-medium text-text-strong">
+                      {p.name}
+                    </div>
                     <div className="truncate font-mono text-[10px] text-text-muted">
                       {p.sshKeyPath ?? "Nenhuma chave associada"}
                     </div>

@@ -171,7 +171,9 @@ function HistoryPane({
         {list.loading && <li className="px-3 py-3 text-[12px] text-text-subtle">Carregando…</li>}
         {list.error && <li className="px-3 py-3 text-[12px] text-danger">{list.error}</li>}
         {!list.loading && !list.error && list.data.length === 0 && (
-          <li className="px-3 py-3 text-[12px] text-text-subtle">Nenhum commit para este arquivo.</li>
+          <li className="px-3 py-3 text-[12px] text-text-subtle">
+            Nenhum commit para este arquivo.
+          </li>
         )}
         {list.data.map((entry) => {
           const active = selected?.hash === entry.hash;
@@ -231,7 +233,9 @@ function HistoryPane({
           ) : diff.error ? (
             <p className="p-4 text-[12px] text-danger">{diff.error}</p>
           ) : !selected ? null : diff.data.trim() === "" ? (
-            <p className="p-4 text-[12px] text-text-subtle">Sem diff textual (arquivo binário?).</p>
+            <p className="p-4 text-[12px] text-text-subtle">
+              Sem diff textual (arquivo binário?).
+            </p>
           ) : (
             <UnifiedView rows={rows} />
           )}

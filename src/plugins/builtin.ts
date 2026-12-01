@@ -20,8 +20,7 @@ export const BUILTIN_PLUGINS: Omit<RegisteredPlugin, "enabled" | "config">[] = [
         key: "enforceValidation",
         type: "boolean",
         label: "Alertar quando a mensagem não seguir o padrão",
-        hint:
-          "Exibe um aviso visual no painel de staging se o título não começar com tipo válido.",
+        hint: "Exibe um aviso visual no painel de staging se o título não começar com tipo válido.",
         defaultValue: true,
       },
       {

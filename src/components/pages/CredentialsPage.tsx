@@ -351,8 +351,8 @@ function ProfileForm({
 
         <div className="mt-2 rounded border border-border bg-bg-deep px-3 py-2.5 text-[11px] leading-snug text-text-muted">
           <p>
-            Sem foto própria, usamos o <span className="text-text">Gravatar</span> deste
-            e-mail. O campo Provedor não altera o avatar.
+            Sem foto própria, usamos o <span className="text-text">Gravatar</span> deste e-mail. O
+            campo Provedor não altera o avatar.
           </p>
           <button
             type="button"

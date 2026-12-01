@@ -30,9 +30,7 @@ export function ConflictSidePanel() {
   return (
     <aside className="flex w-[300px] shrink-0 flex-col border-l border-border bg-bg-secondary">
       <div className="border-b border-border px-2.5 py-2.5">
-        <div className="text-[12px] font-semibold text-warning">
-          ⚠ {opLabel} conflicts detected
-        </div>
+        <div className="text-[12px] font-semibold text-warning">⚠ {opLabel} conflicts detected</div>
         <div className="mt-1 text-[11px] leading-snug text-text-muted">
           {inProgress === "merge" ? (
             <>

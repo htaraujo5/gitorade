@@ -254,9 +254,7 @@ function ThemeCard({
         </div>
         <div className="mt-0.5 flex items-center gap-1 text-[9px] text-text-subtle">
           <span>
-            {theme.appearance === "light"
-              ? t("settings.theme.light")
-              : t("settings.theme.dark")}
+            {theme.appearance === "light" ? t("settings.theme.light") : t("settings.theme.dark")}
           </span>
           {theme.source === "custom" && (
             <span className="rounded bg-surface px-1 text-text-muted">JSON</span>

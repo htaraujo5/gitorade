@@ -74,10 +74,7 @@ export function CheckoutBranchModal() {
             <span className="w-[7.5rem] shrink-0 pt-0.5 text-text-muted">Local changes:</span>
             <div className="flex flex-col gap-2" role="radiogroup" aria-label="Local changes">
               {OPTIONS.map((opt) => (
-                <label
-                  key={opt.id}
-                  className="flex cursor-pointer items-center gap-2 text-text"
-                >
+                <label key={opt.id} className="flex cursor-pointer items-center gap-2 text-text">
                   <input
                     type="radio"
                     name="checkout-local-changes"

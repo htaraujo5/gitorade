@@ -67,7 +67,9 @@ export function AppChrome({ onFeedback }: { onFeedback: () => void }) {
             data-tauri-drag-region
           >
             <img src={logo} alt="" className="h-4 w-4 object-contain" aria-hidden />
-            <span className="text-[12px] font-semibold tracking-wide text-text-strong">gitorade</span>
+            <span className="text-[12px] font-semibold tracking-wide text-text-strong">
+              gitorade
+            </span>
           </div>
         </div>
 

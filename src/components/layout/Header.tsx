@@ -354,7 +354,9 @@ function HeaderSelect({
                   }}
                 >
                   <span className="truncate">{opt.label}</span>
-                  {selected && <span className="ml-auto pl-2 text-[10px] text-branch-current">✓</span>}
+                  {selected && (
+                    <span className="ml-auto pl-2 text-[10px] text-branch-current">✓</span>
+                  )}
                 </button>
               );
             })

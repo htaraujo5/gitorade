@@ -87,7 +87,9 @@ export function CommitDetailsPanel() {
             <div className="text-[9px] text-text-subtle">
               {new Date(selected.authoredAt).toLocaleString(dateLocale(locale))}
             </div>
-            {parent && <div className="font-mono text-[9px] text-text-subtle">parent: {parent}</div>}
+            {parent && (
+              <div className="font-mono text-[9px] text-text-subtle">parent: {parent}</div>
+            )}
           </div>
         </div>
 
@@ -177,7 +179,9 @@ function StatusLetter({ status }: { status: string }) {
   const s = status.toLowerCase();
   if (s.startsWith("a") || s.includes("add") || s.includes("new")) {
     return (
-      <span className="w-2.5 shrink-0 text-center text-[10px] font-bold text-branch-current">+</span>
+      <span className="w-2.5 shrink-0 text-center text-[10px] font-bold text-branch-current">
+        +
+      </span>
     );
   }
   if (s.startsWith("d") || s.includes("del")) {

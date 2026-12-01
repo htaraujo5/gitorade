@@ -206,8 +206,12 @@ export function Dashboard() {
                       {repo.name.slice(0, 1).toUpperCase()}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13px] text-text-strong">{repo.name}</span>
-                      <span className="block truncate text-[11px] text-text-subtle">{repo.path}</span>
+                      <span className="block truncate text-[13px] text-text-strong">
+                        {repo.name}
+                      </span>
+                      <span className="block truncate text-[11px] text-text-subtle">
+                        {repo.path}
+                      </span>
                     </span>
                   </button>
                   <span className="hidden shrink-0 font-mono text-[11px] text-branch-current sm:inline">

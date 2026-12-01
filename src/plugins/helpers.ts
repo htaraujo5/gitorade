@@ -33,10 +33,7 @@ export function formatConventionalCommit(input: {
   return `${cleanType}${scopePart}${bang}: ${cleanSummary}`;
 }
 
-export function validateConventionalCommit(message: string): {
-  valid: boolean;
-  firstLine: string;
-} {
+export function validateConventionalCommit(message: string): { valid: boolean; firstLine: string } {
   const firstLine = (message.split(/\r?\n/)[0] ?? "").trim();
   if (!firstLine) return { valid: true, firstLine };
   return {

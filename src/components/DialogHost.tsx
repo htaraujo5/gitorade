@@ -196,9 +196,7 @@ function DialogView({ req }: { req: DialogRequest }) {
                     className="mt-0.5 h-3.5 w-3.5 accent-accent"
                   />
                   <span className="min-w-0">
-                    <span className={c.danger ? "text-danger" : "text-text-strong"}>
-                      {c.label}
-                    </span>
+                    <span className={c.danger ? "text-danger" : "text-text-strong"}>{c.label}</span>
                     {c.description && (
                       <span className="mt-0.5 block text-[11px] text-text-muted">
                         {c.description}
