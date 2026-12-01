@@ -36,9 +36,9 @@ export function Sidebar() {
   return (
     <aside
       aria-label={t("nav.main")}
-      className="flex h-full min-h-0 w-[220px] shrink-0 flex-col border-r border-[#2d3139] bg-[#1c1f26]"
+      className="flex h-full min-h-0 w-[220px] shrink-0 flex-col border-r border-border bg-bg-secondary"
     >
-      <div className="border-b border-[#2d3139] px-3 py-3.5">
+      <div className="border-b border-border px-3 py-3.5">
         <BrandMark compact />
       </div>
 
@@ -55,7 +55,7 @@ export function Sidebar() {
           ))}
         </div>
 
-        <div className="mb-1.5 mt-5 px-2.5 text-[9px] font-medium uppercase tracking-[0.1em] text-[#5c6370]">
+        <div className="mb-1.5 mt-5 px-2.5 text-[9px] font-medium uppercase tracking-[0.1em] text-text-subtle">
           {t("nav.settingsSection")}
         </div>
         <div className="space-y-0.5">
@@ -71,7 +71,7 @@ export function Sidebar() {
         </div>
       </nav>
 
-      <div className="border-t border-[#2d3139] px-3 py-2.5 text-[10px] text-[#5c6370]">
+      <div className="border-t border-border px-3 py-2.5 text-[10px] text-text-subtle">
         v{health?.appVersion ?? "0.1.0"}
       </div>
     </aside>
@@ -96,8 +96,8 @@ function NavItem({
       aria-current={active ? "page" : undefined}
       className={`flex w-full items-center gap-2.5 rounded px-2.5 py-2 text-left transition ${
         active
-          ? "bg-[#1e3a5f] text-[#e8eaed]"
-          : "text-[#8b909a] hover:bg-[#252830] hover:text-[#d8dbe2]"
+          ? "bg-primary-soft text-text-strong"
+          : "text-text-muted hover:bg-surface hover:text-text"
       }`}
     >
       <span className="shrink-0 opacity-90">{icon}</span>

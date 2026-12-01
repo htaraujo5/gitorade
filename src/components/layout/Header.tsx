@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { repositoriesForWorkspace, useAppStore } from "../../stores/appStore";
+import { usePluginStore } from "../../stores/pluginStore";
+import { PLUGIN_GIT_HOOKS } from "../../plugins/builtin";
 import {
   IconBranch,
   IconCommit,
   IconFetch,
   IconMerge,
+  IconPlugins,
   IconPull,
   IconPush,
   IconRefresh,
@@ -43,7 +46,12 @@ export function RepoToolbar() {
     openStagingStash,
     setStagingPanelMode,
     undoLastCommit,
+    workspaceTab,
   } = useAppStore();
+
+  const hooksPluginEnabled = usePluginStore((s) =>
+    Boolean(s.plugins.find((p) => p.id === PLUGIN_GIT_HOOKS)?.enabled),
+  );
 
   const repo = repositories.find((r) => r.id === activeRepoId);
   const branch = status?.branch ?? repo?.branch ?? "";
@@ -56,7 +64,7 @@ export function RepoToolbar() {
   const conflictCount = status?.conflicts?.length ?? 0;
 
   return (
-    <header className="relative z-40 shrink-0 border-b border-[#2d3139] bg-[#1c1f26]">
+    <header className="relative z-40 shrink-0 border-b border-border bg-bg-secondary">
       <div className="flex h-[44px] items-center gap-3 px-2.5">
         <div className="flex min-w-0 items-end gap-2">
           <Breadcrumb
@@ -74,7 +82,7 @@ export function RepoToolbar() {
               />
             }
           />
-          <span className="mb-1 text-[10px] leading-none text-[#5c6370]">›</span>
+          <span className="mb-1 text-[10px] leading-none text-text-subtle">›</span>
           <Breadcrumb
             label="branch"
             value={
@@ -109,7 +117,7 @@ export function RepoToolbar() {
           {conflictCount > 0 ? (
             <button
               type="button"
-              className="mb-0.5 rounded bg-[#e3b341]/20 px-1.5 py-0.5 text-[9px] font-medium text-[#e8c547]"
+              className="mb-0.5 rounded bg-warning/20 px-1.5 py-0.5 text-[9px] font-medium text-warning"
               onClick={() => {
                 void selectCommit(null);
                 setWorkspaceTab("graph");
@@ -121,7 +129,7 @@ export function RepoToolbar() {
             changeCount > 0 && (
               <button
                 type="button"
-                className="mb-0.5 rounded bg-[#e3b341]/10 px-1.5 py-0.5 font-mono text-[9px] font-normal text-[#e3b341]"
+                className="mb-0.5 rounded bg-warning/10 px-1.5 py-0.5 font-mono text-[9px] font-normal text-warning"
                 onClick={() => {
                   void selectCommit(null);
                   setWorkspaceTab("graph");
@@ -190,7 +198,7 @@ export function RepoToolbar() {
             disabled={disabled}
             onClick={() => openStagingStash()}
           />
-          <div className="mx-1 h-7 w-px bg-[#2d3139]" />
+          <div className="mx-1 h-7 w-px bg-border" />
           <Tool
             label="Terminal"
             icon={<IconTerminal className="h-5 w-5" />}
@@ -198,6 +206,15 @@ export function RepoToolbar() {
             active={terminalOpen}
             onClick={() => setTerminalOpen(!terminalOpen)}
           />
+          {hooksPluginEnabled && (
+            <Tool
+              label="Hooks"
+              icon={<IconPlugins className="h-5 w-5" />}
+              disabled={disabled}
+              active={workspaceTab === "hooks"}
+              onClick={() => setWorkspaceTab(workspaceTab === "hooks" ? "graph" : "hooks")}
+            />
+          )}
         </div>
 
         <div className="flex shrink-0 items-center gap-0.5">
@@ -221,7 +238,7 @@ export function RepoToolbar() {
             }
             disabled={disabled}
             onClick={() => void refreshStatus()}
-            className="rounded p-1.5 text-[#b8bcc6] hover:bg-[#2a2e38] hover:text-[#f0f1f4] disabled:opacity-40"
+            className="rounded p-1.5 text-[#b8bcc6] hover:bg-surface-hover hover:text-text-strong disabled:opacity-40"
           >
             <IconRefresh className="h-4 w-4" />
           </button>
@@ -234,7 +251,7 @@ export function RepoToolbar() {
 function Breadcrumb({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-0.5">
-      <span className="text-[8px] font-normal uppercase tracking-[0.06em] text-[#6b7280]">
+      <span className="text-[8px] font-normal uppercase tracking-[0.06em] text-text-subtle">
         {label}
       </span>
       {value}
@@ -280,8 +297,8 @@ function HeaderSelect({
     };
   }, [open]);
 
-  const tone = warn ? "text-[#e3b341]" : accent ? "text-[#3dd68c]" : "text-[#d8dbe2]";
-  const chevron = warn ? "text-[#e3b341]" : accent ? "text-[#3dd68c]" : "text-[#6b7280]";
+  const tone = warn ? "text-warning" : accent ? "text-branch-current" : "text-text";
+  const chevron = warn ? "text-warning" : accent ? "text-branch-current" : "text-text-subtle";
 
   return (
     <div ref={rootRef} className="relative min-w-0">
@@ -289,9 +306,9 @@ function HeaderSelect({
         type="button"
         disabled={disabled}
         onClick={() => setOpen((v) => !v)}
-        className={`flex max-w-full items-center gap-1 rounded px-1 py-0.5 text-left outline-none hover:bg-[#2a2e38] disabled:cursor-not-allowed disabled:opacity-50 ${
-          open ? "bg-[#2a2e38] ring-1 ring-[#3d8bfd]/60" : ""
-        } ${warn ? "ring-1 ring-[#e3b341]/35" : ""}`}
+        className={`flex max-w-full items-center gap-1 rounded px-1 py-0.5 text-left outline-none hover:bg-surface-hover disabled:cursor-not-allowed disabled:opacity-50 ${
+          open ? "bg-surface-hover ring-1 ring-primary/60" : ""
+        } ${warn ? "ring-1 ring-warning/35" : ""}`}
         style={{ maxWidth }}
         title={warn ? "HEAD detached — escolha uma branch para voltar" : undefined}
       >
@@ -316,11 +333,11 @@ function HeaderSelect({
 
       {open && (
         <div
-          className="absolute left-0 top-[calc(100%+4px)] z-[60] max-h-64 min-w-[160px] overflow-auto rounded-md border border-[#3a3f4b] bg-[#252830] py-1 shadow-2xl shadow-black/50"
+          className="absolute left-0 top-[calc(100%+4px)] z-[60] max-h-64 min-w-[160px] overflow-auto rounded-md border border-border-strong bg-surface py-1 shadow-2xl shadow-black/50"
           style={{ width: Math.max(maxWidth, 180) }}
         >
           {options.length === 0 ? (
-            <div className="px-3 py-2 text-[11px] text-[#8b909a]">Nenhum item</div>
+            <div className="px-3 py-2 text-[11px] text-text-muted">Nenhum item</div>
           ) : (
             options.map((opt) => {
               const selected = opt.value === value;
@@ -328,8 +345,8 @@ function HeaderSelect({
                 <button
                   key={opt.value}
                   type="button"
-                  className={`flex w-full items-center px-3 py-1.5 text-left text-[11px] hover:bg-[#2f3440] ${
-                    selected ? "bg-[#1e3a5f] text-[#d8dbe2]" : "text-[#c5c9d2]"
+                  className={`flex w-full items-center px-3 py-1.5 text-left text-[11px] hover:bg-surface-hover ${
+                    selected ? "bg-primary-soft text-text" : "text-text"
                   }`}
                   onClick={() => {
                     onChange(opt.value);
@@ -337,7 +354,7 @@ function HeaderSelect({
                   }}
                 >
                   <span className="truncate">{opt.label}</span>
-                  {selected && <span className="ml-auto pl-2 text-[10px] text-[#3dd68c]">✓</span>}
+                  {selected && <span className="ml-auto pl-2 text-[10px] text-branch-current">✓</span>}
                 </button>
               );
             })
@@ -369,11 +386,11 @@ function Tool({
       title={label}
       className={`flex w-[50px] flex-col items-center justify-center gap-0.5 rounded px-0.5 py-1 transition disabled:cursor-not-allowed disabled:opacity-28 ${
         active
-          ? "bg-[#2a2e38] text-[#d8dbe2]"
-          : "text-[#a8adb8] hover:bg-[#2a2e38] hover:text-[#d8dbe2]"
+          ? "bg-surface-hover text-text"
+          : "text-text-muted hover:bg-surface-hover hover:text-text"
       }`}
     >
-      <span className="text-[8px] font-normal leading-none tracking-[0.04em] text-[#8b909a]">
+      <span className="text-[8px] font-normal leading-none tracking-[0.04em] text-text-muted">
         {label}
       </span>
       <span className="leading-none">{icon}</span>

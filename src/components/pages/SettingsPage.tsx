@@ -4,6 +4,8 @@ import { usePrefsStore, type AppPrefs } from "../../stores/prefsStore";
 import { useUpdateStore } from "../../stores/updateStore";
 import { useT, type MessageKey } from "../../i18n";
 import logo from "../../assets/brand/logo.png";
+import { ThemePicker } from "../themes/ThemePicker";
+import { PluginsManager } from "../plugins/PluginsManager";
 import {
   IconAbout,
   IconCredentials,
@@ -68,11 +70,11 @@ export function SettingsPage({ initialSection = "general" }: { initialSection?: 
   }, [prefsSavedAt, clearPrefsSaved]);
 
   return (
-    <div className="flex min-h-0 flex-1 overflow-hidden bg-[#171a20]">
-      <aside className="flex w-44 shrink-0 flex-col border-r border-[#2d3139] bg-[#1c1f26]">
-        <div className="border-b border-[#2d3139] px-2.5 py-2">
-          <div className="text-[11px] font-medium text-[#e8eaed]">{t("settings.title")}</div>
-          <div className="text-[9px] text-[#6b7280]">{t("settings.subtitle")}</div>
+    <div className="flex min-h-0 flex-1 overflow-hidden bg-bg">
+      <aside className="flex w-44 shrink-0 flex-col border-r border-border bg-bg-secondary">
+        <div className="border-b border-border px-2.5 py-2">
+          <div className="text-[11px] font-medium text-text-strong">{t("settings.title")}</div>
+          <div className="text-[9px] text-text-subtle">{t("settings.subtitle")}</div>
         </div>
         <nav className="flex-1 space-y-px overflow-auto p-1.5">
           {sectionDefs.map((s) => (
@@ -82,8 +84,8 @@ export function SettingsPage({ initialSection = "general" }: { initialSection?: 
               onClick={() => setSection(s.id)}
               className={`flex w-full items-center gap-1.5 rounded px-2 py-1 text-left text-[11px] leading-tight ${
                 section === s.id
-                  ? "bg-[#1e3a5f] text-[#e8eaed]"
-                  : "text-[#8b909a] hover:bg-[#252830] hover:text-[#d8dbe2]"
+                  ? "bg-primary-soft text-text-strong"
+                  : "text-text-muted hover:bg-surface hover:text-text"
               }`}
             >
               <span className="shrink-0 opacity-80">{s.icon}</span>
@@ -91,10 +93,10 @@ export function SettingsPage({ initialSection = "general" }: { initialSection?: 
             </button>
           ))}
         </nav>
-        <div className="border-t border-[#2d3139] p-1.5">
+        <div className="border-t border-border p-1.5">
           <button
             type="button"
-            className="w-full rounded px-2 py-1 text-[10px] text-[#8b909a] hover:bg-[#252830] hover:text-[#d8dbe2]"
+            className="w-full rounded px-2 py-1 text-[10px] text-text-muted hover:bg-surface hover:text-text"
             onClick={() => prefs.resetPrefs()}
           >
             {t("settings.reset")}
@@ -109,7 +111,7 @@ export function SettingsPage({ initialSection = "general" }: { initialSection?: 
           }`}
           aria-live="polite"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-[#238636]/50 bg-[#238636]/15 px-2.5 py-1 text-[11px] font-medium text-[#3dd68c] shadow-lg shadow-black/30">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-success/50 bg-success/15 px-2.5 py-1 text-[11px] font-medium text-branch-current shadow-lg shadow-black/30">
             <span aria-hidden>✓</span>
             {t("common.saved")}
           </span>
@@ -139,13 +141,13 @@ export function SettingsPage({ initialSection = "general" }: { initialSection?: 
                 checked={prefs.openLastRepoOnStart}
                 onChange={(v) => prefs.setPref("openLastRepoOnStart", v)}
               />
-              <div className="rounded border border-[#2d3139] bg-[#1c1f26] px-2.5 py-2">
-                <div className="mb-1 text-[11px] text-[#e8eaed]">{t("settings.projectsPath")}</div>
-                <div className="mb-1.5 text-[10px] leading-snug text-[#6b7280]">
+              <div className="rounded border border-border bg-bg-secondary px-2.5 py-2">
+                <div className="mb-1 text-[11px] text-text-strong">{t("settings.projectsPath")}</div>
+                <div className="mb-1.5 text-[10px] leading-snug text-text-subtle">
                   {t("settings.projectsPath.hint")}
                 </div>
                 <input
-                  className="w-full rounded border border-[#2d3139] bg-[#12141a] px-2 py-1 font-mono text-[11px] text-[#d8dbe2] outline-none focus:border-[#3d8bfd]"
+                  className="w-full rounded border border-border bg-bg-deep px-2 py-1 font-mono text-[11px] text-text outline-none focus:border-primary"
                   value={prefs.projectsPath}
                   onChange={(e) => prefs.setPref("projectsPath", e.target.value)}
                   placeholder="C:\Users\...\Projects"
@@ -157,6 +159,7 @@ export function SettingsPage({ initialSection = "general" }: { initialSection?: 
           {section === "appearance" && (
             <>
               <Header title={t("settings.appearance.title")} desc={t("settings.appearance.desc")} />
+              <ThemePicker />
               <ToggleRow
                 label={t("settings.avatars")}
                 hint={t("settings.avatars.hint")}
@@ -211,7 +214,7 @@ export function SettingsPage({ initialSection = "general" }: { initialSection?: 
                     : (health?.git.message ?? t("settings.gitMissing"))}
                 </p>
                 {health?.git.path && (
-                  <p className="mt-1 font-mono text-[11px] text-[#6b7280]">{health.git.path}</p>
+                  <p className="mt-1 font-mono text-[11px] text-text-subtle">{health.git.path}</p>
                 )}
               </InfoCard>
             </>
@@ -255,8 +258,8 @@ export function SettingsPage({ initialSection = "general" }: { initialSection?: 
                   <ul className="space-y-1.5">
                     {profiles.map((p) => (
                       <li key={p.id} className="flex justify-between gap-2 text-[12px]">
-                        <span className="truncate text-[#e8eaed]">{p.name}</span>
-                        <span className="truncate text-[#6b7280]">{p.email}</span>
+                        <span className="truncate text-text-strong">{p.name}</span>
+                        <span className="truncate text-text-subtle">{p.email}</span>
                       </li>
                     ))}
                   </ul>
@@ -264,7 +267,7 @@ export function SettingsPage({ initialSection = "general" }: { initialSection?: 
               </InfoCard>
               <button
                 type="button"
-                className="rounded border border-[#3d8bfd]/40 bg-[#1e3a5f]/30 px-3 py-2 text-[12px] text-[#8bb4f0] hover:bg-[#1e3a5f]"
+                className="rounded border border-primary/40 bg-primary-soft/30 px-3 py-2 text-[12px] text-primary-text hover:bg-primary-soft"
                 onClick={() => openCredentialsTab()}
               >
                 {t("settings.identity.open")}
@@ -284,7 +287,7 @@ export function SettingsPage({ initialSection = "general" }: { initialSection?: 
 export function SshKeysPage() {
   const t = useT();
   return (
-    <div className="flex min-h-0 flex-1 overflow-auto bg-[#171a20] p-6">
+    <div className="flex min-h-0 flex-1 overflow-auto bg-bg p-6">
       <div className="mx-auto w-full max-w-xl space-y-5">
         <Header title={t("settings.ssh.title")} desc={t("settings.ssh.desc")} />
         <SshSection />
@@ -296,7 +299,7 @@ export function SshKeysPage() {
 export function PluginsPage() {
   const t = useT();
   return (
-    <div className="flex min-h-0 flex-1 overflow-auto bg-[#171a20] p-6">
+    <div className="flex min-h-0 flex-1 overflow-auto bg-bg p-6">
       <div className="mx-auto w-full max-w-xl space-y-5">
         <Header title={t("settings.plugins.title")} desc={t("settings.plugins.desc")} />
         <PluginsSection />
@@ -307,7 +310,7 @@ export function PluginsPage() {
 
 export function AboutPage() {
   return (
-    <div className="flex min-h-0 flex-1 overflow-auto bg-[#171a20] p-6">
+    <div className="flex min-h-0 flex-1 overflow-auto bg-bg p-6">
       <div className="mx-auto w-full max-w-xl space-y-5">
         <AboutSection />
       </div>
@@ -397,32 +400,32 @@ function SshSection() {
           O Gitorade usa o ssh-agent do sistema (e AskPass embutido) para autenticação em remotes.
           Associe uma chave privada a um perfil para referência (path).
         </p>
-        <p className="mt-2 text-[11px] text-[#6b7280]">
-          Dica Linux: No seletor de arquivos, pastas que começam com ponto (<code className="text-[#8b909a]">.ssh</code>)
-          são ocultadas por padrão. Pressione <kbd className="rounded border border-[#3a3f4a] bg-[#12141a] px-1 py-0.5 text-[10px] text-[#c8ccd4]">Ctrl+H</kbd> na janela do seletor para exibir pastas ocultas, ou use o botão <strong>Digitar caminho</strong> abaixo.
+        <p className="mt-2 text-[11px] text-text-subtle">
+          Dica Linux: No seletor de arquivos, pastas que começam com ponto (<code className="text-text-muted">.ssh</code>)
+          são ocultadas por padrão. Pressione <kbd className="rounded border border-border-strong bg-bg-deep px-1 py-0.5 text-[10px] text-text">Ctrl+H</kbd> na janela do seletor para exibir pastas ocultas, ou use o botão <strong>Digitar caminho</strong> abaixo.
         </p>
       </InfoCard>
 
       {notice && (
-        <div className="rounded border border-[#2d3139] bg-[#1c1f26] px-3 py-2 text-[11px] text-[#8bb4f0]">
+        <div className="rounded border border-border bg-bg-secondary px-3 py-2 text-[11px] text-primary-text">
           {notice}
         </div>
       )}
 
       {sshDir && (
-        <div className="rounded border border-[#2d3139] bg-[#12141a] px-3 py-2 text-[11px] text-[#8b909a]">
-          Pasta ~/.ssh identificada: <code className="font-mono text-[#c8ccd4]">{sshDir}</code>
+        <div className="rounded border border-border bg-bg-deep px-3 py-2 text-[11px] text-text-muted">
+          Pasta ~/.ssh identificada: <code className="font-mono text-text">{sshDir}</code>
         </div>
       )}
 
       <div className="space-y-2">
-        <div className="text-[11px] font-medium uppercase tracking-wide text-[#6b7280]">
+        <div className="text-[11px] font-medium uppercase tracking-wide text-text-subtle">
           Detectadas em ~/.ssh
         </div>
         {discovered.length === 0 ? (
-          <p className="text-[12px] text-[#6b7280]">
+          <p className="text-[12px] text-text-subtle">
             Nenhuma chave privada encontrada automaticamente. Se instalou via Snap, certifique-se de conectar a interface:{" "}
-            <code className="text-[#8b909a]">sudo snap connect gitorade:ssh-keys</code> e reabra o
+            <code className="text-text-muted">sudo snap connect gitorade:ssh-keys</code> e reabra o
             app. Você também pode digitar o caminho manualmente abaixo.
           </p>
         ) : (
@@ -430,7 +433,7 @@ function SshSection() {
             {discovered.map((path) => (
               <li
                 key={path}
-                className="rounded border border-[#2d3139] bg-[#1c1f26] px-3 py-2 font-mono text-[11px] text-[#c8ccd4]"
+                className="rounded border border-border bg-bg-secondary px-3 py-2 font-mono text-[11px] text-text"
               >
                 <div className="truncate">{path}</div>
               </li>
@@ -440,11 +443,11 @@ function SshSection() {
       </div>
 
       <div className="space-y-2">
-        <div className="text-[11px] font-medium uppercase tracking-wide text-[#6b7280]">
+        <div className="text-[11px] font-medium uppercase tracking-wide text-text-subtle">
           Chaves por perfil
         </div>
         {profiles.length === 0 ? (
-          <p className="text-[12px] text-[#6b7280]">
+          <p className="text-[12px] text-text-subtle">
             Crie um perfil em Credenciais para vincular uma chave.
           </p>
         ) : (
@@ -453,12 +456,12 @@ function SshSection() {
             return (
               <div
                 key={p.id}
-                className="space-y-2 rounded border border-[#2d3139] bg-[#1c1f26] p-3"
+                className="space-y-2 rounded border border-border bg-bg-secondary p-3"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[12px] font-medium text-[#e8eaed]">{p.name}</div>
-                    <div className="truncate font-mono text-[10px] text-[#8b909a]">
+                    <div className="truncate text-[12px] font-medium text-text-strong">{p.name}</div>
+                    <div className="truncate font-mono text-[10px] text-text-muted">
                       {p.sshKeyPath ?? "Nenhuma chave associada"}
                     </div>
                   </div>
@@ -467,7 +470,7 @@ function SshSection() {
                     <>
                       {discovered.length > 0 && (
                         <select
-                          className="max-w-[180px] rounded border border-[#2d3139] bg-[#12141a] px-1.5 py-1 text-[10px] text-[#c8ccd4] disabled:opacity-40"
+                          className="max-w-[180px] rounded border border-border bg-bg-deep px-1.5 py-1 text-[10px] text-text disabled:opacity-40"
                           disabled={busy}
                           defaultValue=""
                           aria-label={`Chave detectada para ${p.name}`}
@@ -492,7 +495,7 @@ function SshSection() {
                       <button
                         type="button"
                         disabled={busy}
-                        className="shrink-0 rounded border border-[#2d3139] px-2 py-1 text-[10px] text-[#c8ccd4] hover:bg-[#252830] disabled:opacity-40"
+                        className="shrink-0 rounded border border-border px-2 py-1 text-[10px] text-text hover:bg-surface disabled:opacity-40"
                         onClick={() => void pickKey(p.id)}
                         title="Abrir seletor de arquivos (pressione Ctrl+H se a pasta .ssh estiver oculta)"
                       >
@@ -502,7 +505,7 @@ function SshSection() {
                       <button
                         type="button"
                         disabled={busy}
-                        className="shrink-0 rounded border border-[#2d3139] px-2 py-1 text-[10px] text-[#c8ccd4] hover:bg-[#252830] disabled:opacity-40"
+                        className="shrink-0 rounded border border-border px-2 py-1 text-[10px] text-text hover:bg-surface disabled:opacity-40"
                         onClick={() => {
                           setManualProfileId(p.id);
                           setManualPathInput(p.sshKeyPath ?? "");
@@ -515,7 +518,7 @@ function SshSection() {
                         <button
                           type="button"
                           disabled={busy}
-                          className="shrink-0 rounded border border-[#f85149]/30 px-2 py-1 text-[10px] text-[#f85149] hover:bg-[#f85149]/10 disabled:opacity-40"
+                          className="shrink-0 rounded border border-danger/30 px-2 py-1 text-[10px] text-danger hover:bg-danger/10 disabled:opacity-40"
                           onClick={() => void assignKey(p.id, null)}
                         >
                           Desvincular
@@ -526,10 +529,10 @@ function SshSection() {
                 </div>
 
                 {isEditing && (
-                  <div className="mt-2 flex flex-wrap items-center gap-2 pt-2 border-t border-[#2d3139]/60">
+                  <div className="mt-2 flex flex-wrap items-center gap-2 pt-2 border-t border-border/60">
                     <input
                       type="text"
-                      className="min-w-0 flex-1 rounded border border-[#2d3139] bg-[#12141a] px-2 py-1 font-mono text-[11px] text-[#e8eaed] placeholder-[#5c6370] focus:border-[#388bfd] focus:outline-none"
+                      className="min-w-0 flex-1 rounded border border-border bg-bg-deep px-2 py-1 font-mono text-[11px] text-text-strong placeholder-text-subtle focus:border-primary focus:outline-none"
                       placeholder="Ex: ~/.ssh/id_ed25519 ou /home/usuario/.ssh/id_rsa"
                       value={manualPathInput}
                       onChange={(e) => setManualPathInput(e.target.value)}
@@ -546,7 +549,7 @@ function SshSection() {
                     <button
                       type="button"
                       disabled={busy}
-                      className="rounded bg-[#238636] px-2.5 py-1 text-[10px] font-medium text-white hover:bg-[#2ea043] disabled:opacity-40"
+                      className="rounded bg-success px-2.5 py-1 text-[10px] font-medium text-white hover:bg-success-hover disabled:opacity-40"
                       onClick={() => handleManualSubmit(p.id)}
                     >
                       Salvar
@@ -554,7 +557,7 @@ function SshSection() {
                     <button
                       type="button"
                       disabled={busy}
-                      className="rounded border border-[#2d3139] px-2 py-1 text-[10px] text-[#8b909a] hover:bg-[#252830] hover:text-[#c8ccd4]"
+                      className="rounded border border-border px-2 py-1 text-[10px] text-text-muted hover:bg-surface hover:text-text"
                       onClick={() => setManualProfileId(null)}
                     >
                       Cancelar
@@ -569,7 +572,7 @@ function SshSection() {
 
       <button
         type="button"
-        className="text-[12px] text-[#3d8bfd] hover:underline"
+        className="text-[12px] text-primary hover:underline"
         onClick={() => setAppView("credentials")}
       >
         Gerenciar perfis →
@@ -579,12 +582,7 @@ function SshSection() {
 }
 
 function PluginsSection() {
-  const t = useT();
-  return (
-    <InfoCard title={t("settings.plugins.title")}>
-      <p>{t("settings.plugins.soon")}</p>
-    </InfoCard>
-  );
+  return <PluginsManager />;
 }
 
 function UpdatesCard() {
@@ -602,19 +600,19 @@ function UpdatesCard() {
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
             {info?.available ? (
-              <p className="text-[#3dd68c]">
+              <p className="text-branch-current">
                 {t("settings.updates.available", { version: info.latestVersion })}
               </p>
             ) : info ? (
               <p>{t("settings.updates.upToDate")}</p>
             ) : (
-              <p className="text-[#8b909a]">{t("settings.updates.desc")}</p>
+              <p className="text-text-muted">{t("settings.updates.desc")}</p>
             )}
             {snap && (
-              <p className="mt-0.5 text-[11px] text-[#8b909a]">{t("settings.updates.snap")}</p>
+              <p className="mt-0.5 text-[11px] text-text-muted">{t("settings.updates.snap")}</p>
             )}
             {lastCheckedAt && (
-              <p className="mt-0.5 text-[10px] text-[#6b7280]">
+              <p className="mt-0.5 text-[10px] text-text-subtle">
                 {t("settings.updates.lastChecked", {
                   time: new Date(lastCheckedAt).toLocaleTimeString(),
                 })}
@@ -625,7 +623,7 @@ function UpdatesCard() {
             type="button"
             disabled={checking}
             onClick={() => void checkNow()}
-            className="shrink-0 rounded border border-[#a371f7] bg-[#a371f7]/15 px-3 py-1 text-[11px] font-medium text-[#e8eaed] hover:bg-[#a371f7]/25 disabled:opacity-40"
+            className="shrink-0 rounded border border-accent bg-accent/15 px-3 py-1 text-[11px] font-medium text-text-strong hover:bg-accent/25 disabled:opacity-40"
           >
             {checking ? t("settings.updates.checking") : t("settings.updates.check")}
           </button>
@@ -656,13 +654,13 @@ function AboutSection() {
       <div className="flex flex-col items-center gap-4 self-center text-center">
         <img src={logo} alt="" className="h-28 w-28 object-contain" aria-hidden />
         <div>
-          <div className="text-[28px] font-semibold tracking-tight text-[#f0f1f4]">gitorade</div>
-          <p className="mt-1 text-[14px] text-[#8b909a]">{t("dash.tagline")}</p>
+          <div className="text-[28px] font-semibold tracking-tight text-text-strong">gitorade</div>
+          <p className="mt-1 text-[14px] text-text-muted">{t("dash.tagline")}</p>
         </div>
       </div>
       <InfoCard title={t("settings.about.title")}>
         <p>{t("settings.about.version", { version: health?.appVersion ?? "0.1.0" })}</p>
-        <p className="mt-2 text-[12px] text-[#8b909a]">{t("settings.about.desc")}</p>
+        <p className="mt-2 text-[12px] text-text-muted">{t("settings.about.desc")}</p>
       </InfoCard>
       <UpdatesCard />
     </>
@@ -672,19 +670,19 @@ function AboutSection() {
 function Header({ title, desc }: { title: string; desc: string }) {
   return (
     <div>
-      <h1 className="text-[14px] font-medium text-[#e8eaed]">{title}</h1>
-      <p className="mt-0.5 text-[11px] leading-snug text-[#6b7280]">{desc}</p>
+      <h1 className="text-[14px] font-medium text-text-strong">{title}</h1>
+      <p className="mt-0.5 text-[11px] leading-snug text-text-subtle">{desc}</p>
     </div>
   );
 }
 
 function InfoCard({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="rounded border border-[#2d3139] bg-[#1c1f26] px-2.5 py-2">
-      <div className="mb-1 text-[9px] font-medium uppercase tracking-wide text-[#6b7280]">
+    <div className="rounded border border-border bg-bg-secondary px-2.5 py-2">
+      <div className="mb-1 text-[9px] font-medium uppercase tracking-wide text-text-subtle">
         {title}
       </div>
-      <div className="text-[11px] leading-snug text-[#c8ccd4]">{children}</div>
+      <div className="text-[11px] leading-snug text-text">{children}</div>
     </div>
   );
 }
@@ -701,14 +699,14 @@ function ToggleRow({
   onChange: (v: boolean) => void;
 }) {
   return (
-    <label className="flex cursor-pointer items-start justify-between gap-3 rounded border border-[#2d3139] bg-[#1c1f26] px-2.5 py-2">
+    <label className="flex cursor-pointer items-start justify-between gap-3 rounded border border-border bg-bg-secondary px-2.5 py-2">
       <div className="min-w-0">
-        <div className="text-[11px] leading-snug text-[#e8eaed]">{label}</div>
-        {hint && <div className="mt-0.5 text-[10px] leading-snug text-[#6b7280]">{hint}</div>}
+        <div className="text-[11px] leading-snug text-text-strong">{label}</div>
+        {hint && <div className="mt-0.5 text-[10px] leading-snug text-text-subtle">{hint}</div>}
       </div>
       <input
         type="checkbox"
-        className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#3d8bfd]"
+        className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-primary"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
       />
@@ -728,10 +726,10 @@ function SelectRow({
   onChange: (v: string) => void;
 }) {
   return (
-    <div className="rounded border border-[#2d3139] bg-[#1c1f26] px-2.5 py-2">
-      <div className="mb-1 text-[11px] text-[#e8eaed]">{label}</div>
+    <div className="rounded border border-border bg-bg-secondary px-2.5 py-2">
+      <div className="mb-1 text-[11px] text-text-strong">{label}</div>
       <select
-        className="w-full rounded border border-[#2d3139] bg-[#12141a] px-2 py-1 text-[11px] text-[#d8dbe2] outline-none focus:border-[#3d8bfd]"
+        className="w-full rounded border border-border bg-bg-deep px-2 py-1 text-[11px] text-text outline-none focus:border-primary"
         value={value}
         onChange={(e) => onChange(e.target.value)}
       >
@@ -763,15 +761,15 @@ function NumberRow({
   onChange: (v: number) => void;
 }) {
   return (
-    <div className="rounded border border-[#2d3139] bg-[#1c1f26] px-2.5 py-2">
+    <div className="rounded border border-border bg-bg-secondary px-2.5 py-2">
       <div className="mb-1 flex items-center justify-between gap-2">
-        <div className="text-[11px] text-[#e8eaed]">{label}</div>
-        <span className="font-mono text-[10px] text-[#8b909a]">{value}</span>
+        <div className="text-[11px] text-text-strong">{label}</div>
+        <span className="font-mono text-[10px] text-text-muted">{value}</span>
       </div>
-      {hint && <div className="mb-1.5 text-[10px] leading-snug text-[#6b7280]">{hint}</div>}
+      {hint && <div className="mb-1.5 text-[10px] leading-snug text-text-subtle">{hint}</div>}
       <input
         type="range"
-        className="w-full accent-[#3d8bfd]"
+        className="w-full accent-primary"
         min={min}
         max={max}
         step={step}

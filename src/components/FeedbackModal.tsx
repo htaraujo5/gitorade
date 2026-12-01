@@ -53,20 +53,20 @@ export function FeedbackModal({ onClose }: { onClose: () => void }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-lg border border-[#3a3f4b] bg-[#1c1f26] shadow-2xl shadow-black/50"
+        className="w-full max-w-lg rounded-lg border border-border-strong bg-bg-secondary shadow-2xl shadow-black/50"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start gap-3 border-b border-[#2d3139] px-4 py-3">
+        <div className="flex items-start gap-3 border-b border-border px-4 py-3">
           <img src={logo} alt="" className="mt-0.5 h-8 w-8 object-contain" />
           <div className="min-w-0 flex-1">
-            <h2 id="feedback-title" className="text-[15px] font-semibold text-[#f0f1f4]">
+            <h2 id="feedback-title" className="text-[15px] font-semibold text-text-strong">
               {t("feedback.title")}
             </h2>
-            <p className="mt-0.5 text-[12px] text-[#8b909a]">{t("feedback.desc")}</p>
+            <p className="mt-0.5 text-[12px] text-text-muted">{t("feedback.desc")}</p>
           </div>
           <button
             type="button"
-            className="rounded px-1.5 text-[16px] leading-none text-[#6b7280] hover:bg-[#252830] hover:text-[#e8eaed]"
+            className="rounded px-1.5 text-[16px] leading-none text-text-subtle hover:bg-surface hover:text-text-strong"
             onClick={onClose}
             aria-label={t("common.close")}
           >
@@ -79,7 +79,7 @@ export function FeedbackModal({ onClose }: { onClose: () => void }) {
               autoFocus
               value={brief}
               onChange={(e) => setBrief(e.target.value)}
-              className="h-9 w-full rounded border border-[#3a3f4b] bg-[#12141a] px-3 text-[13px] text-[#f0f1f4] outline-none placeholder:text-[#5c6370] focus:border-[#a371f7]"
+              className="h-9 w-full rounded border border-border-strong bg-bg-deep px-3 text-[13px] text-text-strong outline-none placeholder:text-text-subtle focus:border-accent"
             />
           </Field>
           <Field label={t("feedback.details")}>
@@ -87,7 +87,7 @@ export function FeedbackModal({ onClose }: { onClose: () => void }) {
               value={details}
               onChange={(e) => setDetails(e.target.value)}
               rows={5}
-              className="w-full resize-y rounded border border-[#3a3f4b] bg-[#12141a] px-3 py-2 text-[13px] text-[#f0f1f4] outline-none placeholder:text-[#5c6370] focus:border-[#a371f7]"
+              className="w-full resize-y rounded border border-border-strong bg-bg-deep px-3 py-2 text-[13px] text-text-strong outline-none placeholder:text-text-subtle focus:border-accent"
             />
           </Field>
           <Field label={t("feedback.email")}>
@@ -95,15 +95,15 @@ export function FeedbackModal({ onClose }: { onClose: () => void }) {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="h-9 w-full rounded border border-[#3a3f4b] bg-[#12141a] px-3 text-[13px] text-[#f0f1f4] outline-none placeholder:text-[#5c6370] focus:border-[#a371f7]"
+              className="h-9 w-full rounded border border-border-strong bg-bg-deep px-3 text-[13px] text-text-strong outline-none placeholder:text-text-subtle focus:border-accent"
             />
           </Field>
         </div>
-        <div className="flex justify-end gap-2 border-t border-[#2d3139] px-4 py-2.5">
+        <div className="flex justify-end gap-2 border-t border-border px-4 py-2.5">
           <button
             type="button"
             onClick={onClose}
-            className="h-8 rounded border border-[#3a3f4b] px-4 text-[12px] text-[#c8ccd4] hover:bg-[#252830]"
+            className="h-8 rounded border border-border-strong px-4 text-[12px] text-text hover:bg-surface"
           >
             {t("common.cancel")}
           </button>
@@ -111,7 +111,7 @@ export function FeedbackModal({ onClose }: { onClose: () => void }) {
             type="button"
             disabled={!canSend || busy}
             onClick={() => void send()}
-            className="h-8 rounded border border-[#a371f7] bg-[#a371f7]/20 px-4 text-[12px] font-medium text-[#e8eaed] hover:bg-[#a371f7]/30 disabled:opacity-40"
+            className="h-8 rounded border border-accent bg-accent/20 px-4 text-[12px] font-medium text-text-strong hover:bg-accent/30 disabled:opacity-40"
           >
             {t("feedback.send")}
           </button>
@@ -123,7 +123,7 @@ export function FeedbackModal({ onClose }: { onClose: () => void }) {
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <label className="block text-[11px] font-medium text-[#8b909a]">
+    <label className="block text-[11px] font-medium text-text-muted">
       {label}
       <div className="mt-1">{children}</div>
     </label>

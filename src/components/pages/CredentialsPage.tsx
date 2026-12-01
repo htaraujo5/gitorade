@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useAppStore } from "../../stores/appStore";
 import type { Profile } from "../../lib/api";
@@ -129,12 +129,12 @@ export function CredentialsPage() {
   const showForm = mode === "create" || mode === "edit";
 
   return (
-    <div className="flex min-h-0 flex-1 overflow-hidden bg-[#171a20]">
-      <aside className="flex w-[260px] shrink-0 flex-col border-r border-[#2d3139] bg-[#1c1f26]">
-        <div className="flex items-center justify-between gap-2 border-b border-[#2d3139] px-3 py-2.5">
+    <div className="flex min-h-0 flex-1 overflow-hidden bg-bg">
+      <aside className="flex w-[260px] shrink-0 flex-col border-r border-border bg-bg-secondary">
+        <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2.5">
           <div className="min-w-0">
-            <div className="text-[12px] font-medium text-[#e8eaed]">Identidades</div>
-            <div className="text-[10px] text-[#6b7280]">
+            <div className="text-[12px] font-medium text-text-strong">Identidades</div>
+            <div className="text-[10px] text-text-subtle">
               {profiles.length === 0
                 ? "Nenhuma ainda"
                 : `${profiles.length} perfil${profiles.length === 1 ? "" : "es"}`}
@@ -143,7 +143,7 @@ export function CredentialsPage() {
           <button
             type="button"
             title="Nova identidade"
-            className="inline-flex h-7 items-center gap-1 rounded border border-[#2d3139] px-2 text-[11px] text-[#c8ccd4] hover:bg-[#252830] hover:text-[#e8eaed]"
+            className="inline-flex h-7 items-center gap-1 rounded border border-border px-2 text-[11px] text-text hover:bg-surface hover:text-text-strong"
             onClick={startCreate}
           >
             <IconPlus className="h-3 w-3" />
@@ -153,7 +153,7 @@ export function CredentialsPage() {
 
         <ul className="min-h-0 flex-1 space-y-0.5 overflow-auto p-2">
           {profiles.length === 0 ? (
-            <li className="px-2 py-8 text-center text-[11px] leading-relaxed text-[#5c6370]">
+            <li className="px-2 py-8 text-center text-[11px] leading-relaxed text-text-subtle">
               Crie sua primeira identidade no painel ao lado.
             </li>
           ) : (
@@ -292,12 +292,12 @@ function ProfileForm({
             gradientFallback
           />
           <div className="min-w-0 flex-1">
-            <h1 className="text-[18px] font-semibold tracking-tight text-[#f0f1f4]">{title}</h1>
-            <p className="mt-1 text-[12px] leading-relaxed text-[#8b909a]">{subtitle}</p>
+            <h1 className="text-[18px] font-semibold tracking-tight text-text-strong">{title}</h1>
+            <p className="mt-1 text-[12px] leading-relaxed text-text-muted">{subtitle}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               <button
                 type="button"
-                className="rounded border border-[#3a3f4a] px-2.5 py-1 text-[11px] text-[#c8ccd4] hover:bg-[#252830]"
+                className="rounded border border-border-strong px-2.5 py-1 text-[11px] text-text hover:bg-surface"
                 onClick={() => fileRef.current?.click()}
               >
                 Escolher foto…
@@ -305,7 +305,7 @@ function ProfileForm({
               {avatarData && (
                 <button
                   type="button"
-                  className="rounded border border-[#3a3f4a] px-2.5 py-1 text-[11px] text-[#f85149] hover:bg-[#252830]"
+                  className="rounded border border-border-strong px-2.5 py-1 text-[11px] text-danger hover:bg-surface"
                   onClick={() => onAvatarData(null)}
                 >
                   Remover foto
@@ -326,9 +326,9 @@ function ProfileForm({
         </div>
 
         <label className="block">
-          <span className="mb-1.5 block text-[12px] text-[#c8ccd4]">Nome</span>
+          <span className="mb-1.5 block text-[12px] text-text">Nome</span>
           <input
-            className="h-10 w-full rounded border border-[#2d3139] bg-[#12141a] px-3 text-[13px] text-[#e8eaed] outline-none placeholder:text-[#5c6370] focus:border-[#a371f7] focus:ring-1 focus:ring-[#a371f7]/35"
+            className="h-10 w-full rounded border border-border bg-bg-deep px-3 text-[13px] text-text-strong outline-none placeholder:text-text-subtle focus:border-accent focus:ring-1 focus:ring-accent/35"
             value={name}
             onChange={(e) => onName(e.target.value)}
             placeholder="Seu nome completo"
@@ -338,10 +338,10 @@ function ProfileForm({
         </label>
 
         <label className="mt-4 block">
-          <span className="mb-1.5 block text-[12px] text-[#c8ccd4]">Email</span>
+          <span className="mb-1.5 block text-[12px] text-text">Email</span>
           <input
             type="email"
-            className="h-10 w-full rounded border border-[#2d3139] bg-[#12141a] px-3 text-[13px] text-[#e8eaed] outline-none placeholder:text-[#5c6370] focus:border-[#a371f7] focus:ring-1 focus:ring-[#a371f7]/35"
+            className="h-10 w-full rounded border border-border bg-bg-deep px-3 text-[13px] text-text-strong outline-none placeholder:text-text-subtle focus:border-accent focus:ring-1 focus:ring-accent/35"
             value={email}
             onChange={(e) => onEmail(e.target.value)}
             placeholder="voce@empresa.com"
@@ -349,14 +349,14 @@ function ProfileForm({
           />
         </label>
 
-        <div className="mt-2 rounded border border-[#2d3139] bg-[#12141a] px-3 py-2.5 text-[11px] leading-snug text-[#8b909a]">
+        <div className="mt-2 rounded border border-border bg-bg-deep px-3 py-2.5 text-[11px] leading-snug text-text-muted">
           <p>
-            Sem foto própria, usamos o <span className="text-[#c8ccd4]">Gravatar</span> deste
+            Sem foto própria, usamos o <span className="text-text">Gravatar</span> deste
             e-mail. O campo Provedor não altera o avatar.
           </p>
           <button
             type="button"
-            className="mt-1.5 text-[11px] text-[#79b8ff] hover:underline"
+            className="mt-1.5 text-[11px] text-primary-text hover:underline"
             onClick={() => void openGravatarSite()}
           >
             Abrir Gravatar →
@@ -364,9 +364,9 @@ function ProfileForm({
         </div>
 
         <label className="mt-4 block">
-          <span className="mb-1.5 block text-[12px] text-[#c8ccd4]">Provedor</span>
+          <span className="mb-1.5 block text-[12px] text-text">Provedor</span>
           <select
-            className="h-10 w-full rounded border border-[#2d3139] bg-[#12141a] px-3 text-[13px] text-[#e8eaed] outline-none focus:border-[#a371f7] focus:ring-1 focus:ring-[#a371f7]/35"
+            className="h-10 w-full rounded border border-border bg-bg-deep px-3 text-[13px] text-text-strong outline-none focus:border-accent focus:ring-1 focus:ring-accent/35"
             value={provider}
             onChange={(e) => onProvider(e.target.value)}
           >
@@ -377,13 +377,13 @@ function ProfileForm({
             <option value="Azure DevOps">Azure DevOps</option>
             <option value="Outro">Outro</option>
           </select>
-          <span className="mt-1 block text-[10px] text-[#5c6370]">
+          <span className="mt-1 block text-[10px] text-text-subtle">
             Só identifica o host Git (GitHub, GitLab…). Não altera o avatar.
           </span>
         </label>
 
         {error && (
-          <p className="mt-3 text-[12px] text-[#f85149]" role="alert">
+          <p className="mt-3 text-[12px] text-danger" role="alert">
             {error}
           </p>
         )}
@@ -392,7 +392,7 @@ function ProfileForm({
           {showCancel && (
             <button
               type="button"
-              className="h-9 min-w-[96px] rounded border border-[#3a3f4a] px-4 text-[12px] text-[#e8eaed] hover:bg-[#252830]"
+              className="h-9 min-w-[96px] rounded border border-border-strong px-4 text-[12px] text-text-strong hover:bg-surface"
               onClick={onCancel}
             >
               Cancelar
@@ -401,7 +401,7 @@ function ProfileForm({
           <button
             type="submit"
             disabled={busy}
-            className="h-9 min-w-[128px] rounded border border-[#a371f7] bg-[#a371f7]/15 px-4 text-[12px] font-medium text-[#e8eaed] hover:bg-[#a371f7]/25 disabled:opacity-40"
+            className="h-9 min-w-[128px] rounded border border-accent bg-accent/15 px-4 text-[12px] font-medium text-text-strong hover:bg-accent/25 disabled:opacity-40"
           >
             {busy ? "Salvando…" : submitLabel}
           </button>
@@ -444,30 +444,30 @@ function ProfileDetail({
           gradientFallback
         />
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-[20px] font-semibold tracking-tight text-[#f0f1f4]">
+          <h1 className="truncate text-[20px] font-semibold tracking-tight text-text-strong">
             {profile.name}
           </h1>
-          <p className="mt-0.5 truncate text-[13px] text-[#8b909a]">{profile.email}</p>
-          <p className="mt-2 text-[11px] leading-snug text-[#6b7280]">
+          <p className="mt-0.5 truncate text-[13px] text-text-muted">{profile.email}</p>
+          <p className="mt-2 text-[11px] leading-snug text-text-subtle">
             {profile.avatarData
               ? "Foto personalizada neste perfil."
               : "Avatar via Gravatar deste e-mail (ou inicial). Edite para escolher uma foto."}
           </p>
           <button
             type="button"
-            className="mt-1 text-[11px] text-[#79b8ff] hover:underline"
+            className="mt-1 text-[11px] text-primary-text hover:underline"
             onClick={() => void openGravatarSite()}
           >
             Abrir Gravatar →
           </button>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {profile.provider && (
-              <span className="rounded bg-[#252830] px-2 py-0.5 text-[10px] text-[#a8adb8]">
+              <span className="rounded bg-surface px-2 py-0.5 text-[10px] text-text-muted">
                 {profile.provider}
               </span>
             )}
             {isRepoDefault && (
-              <span className="rounded bg-[#238636]/20 px-2 py-0.5 text-[10px] text-[#3dd68c]">
+              <span className="rounded bg-success/20 px-2 py-0.5 text-[10px] text-branch-current">
                 Ativo no repo
               </span>
             )}
@@ -475,14 +475,14 @@ function ProfileDetail({
         </div>
         <button
           type="button"
-          className="shrink-0 rounded border border-[#2d3139] px-3 py-1.5 text-[11px] text-[#c8ccd4] hover:bg-[#252830]"
+          className="shrink-0 rounded border border-border px-3 py-1.5 text-[11px] text-text hover:bg-surface"
           onClick={onEdit}
         >
           Editar
         </button>
       </div>
 
-      <dl className="mt-6 space-y-0 rounded-lg border border-[#2d3139] bg-[#1c1f26] px-4">
+      <dl className="mt-6 space-y-0 rounded-lg border border-border bg-bg-secondary px-4">
         <Detail label="Nome" value={profile.name} />
         <Detail label="Email" value={profile.email} />
         <Detail label="Provedor" value={profile.provider ?? "Local"} />
@@ -499,14 +499,14 @@ function ProfileDetail({
         <button
           type="button"
           disabled={!canAssociate || busy || isRepoDefault}
-          className="rounded border border-[#a371f7] bg-[#a371f7]/15 px-3.5 py-2 text-[12px] font-medium text-[#e8eaed] hover:bg-[#a371f7]/25 disabled:opacity-40"
+          className="rounded border border-accent bg-accent/15 px-3.5 py-2 text-[12px] font-medium text-text-strong hover:bg-accent/25 disabled:opacity-40"
           onClick={onAssociate}
         >
           Usar no repo ativo
         </button>
         <button
           type="button"
-          className="inline-flex items-center gap-1.5 rounded border border-[#2d3139] px-3.5 py-2 text-[12px] text-[#c8ccd4] hover:bg-[#252830]"
+          className="inline-flex items-center gap-1.5 rounded border border-border px-3.5 py-2 text-[12px] text-text hover:bg-surface"
           onClick={onSsh}
         >
           <IconKey className="h-3.5 w-3.5" />
@@ -515,14 +515,14 @@ function ProfileDetail({
         <button
           type="button"
           disabled={busy}
-          className="rounded border border-[#f85149]/35 px-3.5 py-2 text-[12px] text-[#f85149] hover:bg-[#f85149]/10 disabled:opacity-40"
+          className="rounded border border-danger/35 px-3.5 py-2 text-[12px] text-danger hover:bg-danger/10 disabled:opacity-40"
           onClick={onDelete}
         >
           Remover
         </button>
       </div>
 
-      <p className="mt-8 text-[11px] leading-relaxed text-[#5c6370]">
+      <p className="mt-8 text-[11px] leading-relaxed text-text-subtle">
         Cada repositório pode usar um perfil diferente. O seletor no canto superior direito define a
         assinatura do próximo commit.
       </p>
@@ -533,14 +533,14 @@ function ProfileDetail({
 function EmptyHint({ onCreate }: { onCreate: () => void }) {
   return (
     <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-      <IconCredentials className="mb-3 h-10 w-10 text-[#5c6370]" />
-      <p className="text-[14px] text-[#c8ccd4]">Nenhuma identidade selecionada</p>
-      <p className="mt-1 max-w-sm text-[12px] text-[#6b7280]">
+      <IconCredentials className="mb-3 h-10 w-10 text-text-subtle" />
+      <p className="text-[14px] text-text">Nenhuma identidade selecionada</p>
+      <p className="mt-1 max-w-sm text-[12px] text-text-subtle">
         Crie um perfil para assinar commits por repositório.
       </p>
       <button
         type="button"
-        className="mt-5 rounded border border-[#a371f7] bg-[#a371f7]/15 px-4 py-2 text-[12px] text-[#e8eaed] hover:bg-[#a371f7]/25"
+        className="mt-5 rounded border border-accent bg-accent/15 px-4 py-2 text-[12px] text-text-strong hover:bg-accent/25"
         onClick={onCreate}
       >
         Nova identidade
@@ -565,7 +565,7 @@ function ProfileRow({
       type="button"
       onClick={onSelect}
       className={`flex w-full items-center gap-2.5 rounded-md px-2 py-2 text-left transition ${
-        selected ? "bg-[#1e3a5f] ring-1 ring-[#3d8bfd]/40" : "hover:bg-[#252830]"
+        selected ? "bg-primary-soft ring-1 ring-primary/40" : "hover:bg-surface"
       }`}
     >
       <UserAvatar
@@ -578,14 +578,14 @@ function ProfileRow({
       />
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1.5">
-          <span className="truncate text-[12px] text-[#e8eaed]">{profile.name}</span>
+          <span className="truncate text-[12px] text-text-strong">{profile.name}</span>
           {active && (
-            <span className="shrink-0 rounded bg-[#238636]/25 px-1 text-[9px] text-[#3dd68c]">
+            <span className="shrink-0 rounded bg-success/25 px-1 text-[9px] text-branch-current">
               ativo
             </span>
           )}
         </span>
-        <span className="block truncate text-[10px] text-[#6b7280]">{profile.email}</span>
+        <span className="block truncate text-[10px] text-text-subtle">{profile.email}</span>
       </span>
     </button>
   );
@@ -593,9 +593,9 @@ function ProfileRow({
 
 function Detail({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-start justify-between gap-4 border-b border-[#2d3139]/70 py-3 last:border-0">
-      <dt className="shrink-0 text-[10px] uppercase tracking-wide text-[#6b7280]">{label}</dt>
-      <dd className="min-w-0 break-all text-right text-[12px] text-[#d8dbe2]">{value}</dd>
+    <div className="flex items-start justify-between gap-4 border-b border-border/70 py-3 last:border-0">
+      <dt className="shrink-0 text-[10px] uppercase tracking-wide text-text-subtle">{label}</dt>
+      <dd className="min-w-0 break-all text-right text-[12px] text-text">{value}</dd>
     </div>
   );
 }

@@ -104,23 +104,23 @@ function DialogView({ req }: { req: DialogRequest }) {
       <form
         onSubmit={onSubmit}
         onMouseDown={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-lg border border-[#3a3f4b] bg-[#1c1f26] shadow-2xl shadow-black/50"
+        className="w-full max-w-md rounded-lg border border-border-strong bg-bg-secondary shadow-2xl shadow-black/50"
       >
-        <div className="flex items-start gap-3 border-b border-[#2d3139] px-4 py-3">
+        <div className="flex items-start gap-3 border-b border-border px-4 py-3">
           {(danger || isError) && (
-            <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f85149]/20 text-[12px] font-bold text-[#f85149]">
+            <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-danger/20 text-[12px] font-bold text-danger">
               !
             </span>
           )}
           <h2
             id={`gitorade-dialog-${req.id}`}
-            className="min-w-0 flex-1 pt-0.5 text-[14px] font-medium text-[#f0f1f4]"
+            className="min-w-0 flex-1 pt-0.5 text-[14px] font-medium text-text-strong"
           >
             {req.title}
           </h2>
           <button
             type="button"
-            className="rounded px-1.5 text-[16px] leading-none text-[#6b7280] hover:bg-[#252830] hover:text-[#e8eaed]"
+            className="rounded px-1.5 text-[16px] leading-none text-text-subtle hover:bg-surface hover:text-text-strong"
             onClick={() => finish(false)}
             aria-label={t("common.close")}
           >
@@ -130,7 +130,7 @@ function DialogView({ req }: { req: DialogRequest }) {
 
         <div className="space-y-3 px-4 py-3">
           {req.message && (
-            <p className="whitespace-pre-line text-[13px] leading-relaxed text-[#c8ccd4]">
+            <p className="whitespace-pre-line text-[13px] leading-relaxed text-text">
               {req.message}
             </p>
           )}
@@ -143,12 +143,12 @@ function DialogView({ req }: { req: DialogRequest }) {
                 placeholder: field.placeholder,
                 onChange: (e: { target: { value: string } }) =>
                   setValues((prev) => ({ ...prev, [field.name]: e.target.value })),
-                className: `w-full rounded border bg-[#12141a] px-3 text-[13px] text-[#f0f1f4] outline-none placeholder:text-[#5c6370] focus:border-[#a371f7] ${
-                  err ? "border-[#f85149]" : "border-[#3a3f4b]"
+                className: `w-full rounded border bg-bg-deep px-3 text-[13px] text-text-strong outline-none placeholder:text-text-subtle focus:border-accent ${
+                  err ? "border-danger" : "border-border-strong"
                 }`,
               };
               return (
-                <label key={field.name} className="block text-[11px] font-medium text-[#8b909a]">
+                <label key={field.name} className="block text-[11px] font-medium text-text-muted">
                   {field.label}
                   <div className="mt-1">
                     {field.multiline ? (
@@ -167,9 +167,9 @@ function DialogView({ req }: { req: DialogRequest }) {
                     )}
                   </div>
                   {err ? (
-                    <span className="mt-1 block text-[10px] font-normal text-[#f85149]">{err}</span>
+                    <span className="mt-1 block text-[10px] font-normal text-danger">{err}</span>
                   ) : field.hint ? (
-                    <span className="mt-1 block text-[10px] font-normal text-[#6b7280]">
+                    <span className="mt-1 block text-[10px] font-normal text-text-subtle">
                       {field.hint}
                     </span>
                   ) : null}
@@ -184,8 +184,8 @@ function DialogView({ req }: { req: DialogRequest }) {
                   key={c.id}
                   className={`flex cursor-pointer items-start gap-2 rounded border px-2.5 py-2 text-[12px] ${
                     choice === c.id
-                      ? "border-[#a371f7]/70 bg-[#a371f7]/10"
-                      : "border-[#2d3139] hover:bg-[#252830]"
+                      ? "border-accent/70 bg-accent/10"
+                      : "border-border hover:bg-surface"
                   }`}
                 >
                   <input
@@ -193,14 +193,14 @@ function DialogView({ req }: { req: DialogRequest }) {
                     name={`dialog-choice-${req.id}`}
                     checked={choice === c.id}
                     onChange={() => setChoice(c.id)}
-                    className="mt-0.5 h-3.5 w-3.5 accent-[#a371f7]"
+                    className="mt-0.5 h-3.5 w-3.5 accent-accent"
                   />
                   <span className="min-w-0">
-                    <span className={c.danger ? "text-[#f85149]" : "text-[#e8eaed]"}>
+                    <span className={c.danger ? "text-danger" : "text-text-strong"}>
                       {c.label}
                     </span>
                     {c.description && (
-                      <span className="mt-0.5 block text-[11px] text-[#8b909a]">
+                      <span className="mt-0.5 block text-[11px] text-text-muted">
                         {c.description}
                       </span>
                     )}
@@ -211,12 +211,12 @@ function DialogView({ req }: { req: DialogRequest }) {
           )}
         </div>
 
-        <div className="flex justify-end gap-2 border-t border-[#2d3139] px-4 py-2.5">
+        <div className="flex justify-end gap-2 border-t border-border px-4 py-2.5">
           {req.kind !== "alert" && (
             <button
               type="button"
               onClick={() => finish(false)}
-              className="h-8 min-w-[88px] rounded border border-[#3a3f4b] px-4 text-[12px] text-[#c8ccd4] hover:bg-[#252830]"
+              className="h-8 min-w-[88px] rounded border border-border-strong px-4 text-[12px] text-text hover:bg-surface"
             >
               {req.kind === "confirm" && req.cancelLabel ? req.cancelLabel : t("common.cancel")}
             </button>
@@ -225,10 +225,10 @@ function DialogView({ req }: { req: DialogRequest }) {
             ref={confirmRef}
             type="submit"
             disabled={touched && req.kind === "prompt" && hasErrors}
-            className={`h-8 min-w-[88px] rounded border px-4 text-[12px] font-medium text-[#e8eaed] disabled:opacity-40 ${
+            className={`h-8 min-w-[88px] rounded border px-4 text-[12px] font-medium text-text-strong disabled:opacity-40 ${
               danger
-                ? "border-[#f85149] bg-[#f85149]/20 hover:bg-[#f85149]/30"
-                : "border-[#a371f7] bg-[#a371f7]/15 hover:bg-[#a371f7]/25"
+                ? "border-danger bg-danger/20 hover:bg-danger/30"
+                : "border-accent bg-accent/15 hover:bg-accent/25"
             }`}
           >
             {confirmLabel}

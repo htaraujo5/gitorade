@@ -173,12 +173,12 @@ export function MergeConflictView() {
   const conflictCount = hunks.length;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-[#0d1117]">
-      <div className="flex shrink-0 items-center gap-2 border-b border-[#2d3139] bg-[#161b22] px-3 py-1.5">
-        <span className="min-w-0 flex-1 truncate text-[12px] text-[#e6edf3]">
+    <div className="flex min-h-0 flex-1 flex-col bg-code-bg">
+      <div className="flex shrink-0 items-center gap-2 border-b border-border bg-bg-secondary px-3 py-1.5">
+        <span className="min-w-0 flex-1 truncate text-[12px] text-text-strong">
           {conflictPath}
           {conflictCount > 0 && (
-            <span className="ml-1.5 text-[#e3b341]">
+            <span className="ml-1.5 text-warning">
               ({conflictCount} conflict{conflictCount === 1 ? "" : "s"})
             </span>
           )}
@@ -186,7 +186,7 @@ export function MergeConflictView() {
 
         {conflicts.length > 1 && (
           <select
-            className="max-w-[220px] truncate rounded border border-[#30363d] bg-[#0d1117] px-2 py-1 text-[11px] text-[#c9d1d9] outline-none"
+            className="max-w-[220px] truncate rounded border border-border bg-code-bg px-2 py-1 text-[11px] text-text outline-none"
             value={conflictPath}
             onChange={(e) => void loadConflictFile(e.target.value)}
             aria-label="Conflicted file"
@@ -208,7 +208,7 @@ export function MergeConflictView() {
             setConflictDraft(next);
             setChoices({});
           }}
-          className="rounded border border-[#388bfd]/40 px-2 py-1 text-[11px] text-[#58a6ff] hover:bg-[#388bfd]/15 disabled:opacity-40"
+          className="rounded border border-primary/40 px-2 py-1 text-[11px] text-primary hover:bg-primary/15 disabled:opacity-40"
         >
           Take Ours
         </button>
@@ -221,7 +221,7 @@ export function MergeConflictView() {
             setConflictDraft(next);
             setChoices({});
           }}
-          className="rounded border border-[#e3b341]/40 px-2 py-1 text-[11px] text-[#e8c547] hover:bg-[#e3b341]/10 disabled:opacity-40"
+          className="rounded border border-warning/40 px-2 py-1 text-[11px] text-warning hover:bg-warning/10 disabled:opacity-40"
         >
           Take Theirs
         </button>
@@ -229,13 +229,13 @@ export function MergeConflictView() {
           type="button"
           disabled={busy}
           onClick={() => void resolveConflict(conflictPath, "content", conflictDraft)}
-          className="rounded bg-[#238636] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#2ea043] disabled:opacity-40"
+          className="rounded bg-success px-2.5 py-1 text-[11px] font-medium text-white hover:bg-success-hover disabled:opacity-40"
         >
           Save
         </button>
         <button
           type="button"
-          className="px-1.5 text-[14px] text-[#8b909a] hover:text-[#e8eaed]"
+          className="px-1.5 text-[14px] text-text-muted hover:text-text-strong"
           aria-label="Close"
           onClick={() => clearConflictView()}
         >
@@ -243,7 +243,7 @@ export function MergeConflictView() {
         </button>
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_minmax(0,1fr)] gap-px bg-[#21262d]">
+      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_minmax(0,1fr)] gap-px bg-surface">
         <div className="grid min-h-0 grid-cols-2 gap-px">
           <AlignedPane
             title={`[A] Ours · ${branch}`}
@@ -269,17 +269,17 @@ export function MergeConflictView() {
           />
         </div>
 
-        <div className="flex min-h-0 flex-col bg-[#0d1117]">
-          <div className="flex shrink-0 items-center justify-between border-b border-[#21262d] bg-[#161b22] px-2 py-1">
-            <span className="text-[11px] font-medium text-[#c9d1d9]">Output</span>
+        <div className="flex min-h-0 flex-col bg-code-bg">
+          <div className="flex shrink-0 items-center justify-between border-b border-surface bg-bg-secondary px-2 py-1">
+            <span className="text-[11px] font-medium text-text">Output</span>
             {conflictCount > 0 && (
-              <div className="flex items-center gap-1 text-[11px] text-[#8b909a]">
+              <div className="flex items-center gap-1 text-[11px] text-text-muted">
                 <span>
                   conflict {Math.min(activeConflict + 1, conflictCount)} of {conflictCount}
                 </span>
                 <button
                   type="button"
-                  className="rounded border border-[#30363d] px-1.5 hover:bg-[#21262d]"
+                  className="rounded border border-border px-1.5 hover:bg-surface"
                   onClick={() => jumpToConflict(activeConflict - 1)}
                   aria-label="Previous conflict"
                 >
@@ -287,7 +287,7 @@ export function MergeConflictView() {
                 </button>
                 <button
                   type="button"
-                  className="rounded border border-[#30363d] px-1.5 hover:bg-[#21262d]"
+                  className="rounded border border-border px-1.5 hover:bg-surface"
                   onClick={() => jumpToConflict(activeConflict + 1)}
                   aria-label="Next conflict"
                 >
@@ -349,7 +349,7 @@ function AlignedPane({
   onScroll: (e: UIEvent<HTMLDivElement>) => void;
 }) {
   const header =
-    accent === "ours" ? "bg-[#1f6feb]/15 text-[#58a6ff]" : "bg-[#9e6a03]/20 text-[#e3b341]";
+    accent === "ours" ? "bg-[#1f6feb]/15 text-primary" : "bg-[#9e6a03]/20 text-warning";
 
   const checkboxAtRow = useMemo(() => {
     const map = new Map<number, number>();
@@ -358,9 +358,9 @@ function AlignedPane({
   }, [checkboxRows]);
 
   return (
-    <div className="flex min-h-0 flex-col bg-[#0d1117]">
+    <div className="flex min-h-0 flex-col bg-code-bg">
       <div
-        className={`shrink-0 border-b border-[#21262d] px-2 py-1 text-[11px] font-medium ${header}`}
+        className={`shrink-0 border-b border-surface px-2 py-1 text-[11px] font-medium ${header}`}
       >
         {title}
       </div>
@@ -416,13 +416,13 @@ function AlignedPane({
             return (
               <div key={i} className="flex" style={{ height: LINE_H, background: bg }}>
                 <div
-                  className="flex w-[52px] shrink-0 select-none items-center justify-end gap-1 border-r border-[#21262d] bg-[#0d1117]/80 pr-1.5 text-[10px] text-[#484f58]"
+                  className="flex w-[52px] shrink-0 select-none items-center justify-end gap-1 border-r border-surface bg-code-bg/80 pr-1.5 text-[10px] text-border-strong"
                   style={{ height: LINE_H }}
                 >
                   {conflictIndex !== undefined ? (
                     <input
                       type="checkbox"
-                      className="h-3 w-3 accent-[#58a6ff]"
+                      className="h-3 w-3 accent-primary"
                       checked={checked}
                       onChange={() => onToggle(conflictIndex)}
                       title={
@@ -453,7 +453,7 @@ function AlignedPane({
               </div>
             );
           })}
-          {rows.length === 0 && <div className="px-3 py-2 text-[11px] text-[#8b909a]">(vazio)</div>}
+          {rows.length === 0 && <div className="px-3 py-2 text-[11px] text-text-muted">(vazio)</div>}
         </div>
       </div>
     </div>
@@ -485,7 +485,7 @@ function OutputHighlightLayer({
         return (
           <div key={i} className="flex" style={{ height: LINE_H, background: bg }}>
             <div
-              className="flex w-[52px] shrink-0 select-none items-center justify-end border-r border-[#21262d] bg-[#0d1117]/80 pr-2 text-[10px] tabular-nums text-[#484f58]"
+              className="flex w-[52px] shrink-0 select-none items-center justify-end border-r border-surface bg-code-bg/80 pr-2 text-[10px] tabular-nums text-border-strong"
               style={{ height: LINE_H }}
             >
               {i + 1}

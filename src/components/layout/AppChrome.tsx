@@ -53,7 +53,7 @@ export function AppChrome({ onFeedback }: { onFeedback: () => void }) {
   const appWin = () => getCurrentWindow();
 
   return (
-    <header className="shrink-0 border-b border-[#2d3139] bg-[#1a1d24]">
+    <header className="shrink-0 border-b border-border bg-bg">
       {/* Title row — drag only on empty fillers + brand (menus/buttons stay clickable). */}
       <div className="grid h-9 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
         <div className={`flex h-full min-w-0 items-center ${mac ? "pl-[76px]" : "pl-1"}`}>
@@ -67,7 +67,7 @@ export function AppChrome({ onFeedback }: { onFeedback: () => void }) {
             data-tauri-drag-region
           >
             <img src={logo} alt="" className="h-4 w-4 object-contain" aria-hidden />
-            <span className="text-[12px] font-semibold tracking-wide text-[#e8eaed]">gitorade</span>
+            <span className="text-[12px] font-semibold tracking-wide text-text-strong">gitorade</span>
           </div>
         </div>
 
@@ -120,7 +120,7 @@ export function AppChrome({ onFeedback }: { onFeedback: () => void }) {
       </div>
 
       {/* Tab row — flush left under the title bar */}
-      <div className="flex h-8 items-stretch border-t border-[#2d3139]/80 bg-[#161920]">
+      <div className="flex h-8 items-stretch border-t border-border/80 bg-bg">
         <div className="flex min-w-0 flex-1 items-stretch overflow-x-auto pl-1">
           {visibleTabs.map((tab) => (
             <ShellTabChip
@@ -134,13 +134,13 @@ export function AppChrome({ onFeedback }: { onFeedback: () => void }) {
           <button
             type="button"
             title="Nova aba"
-            className="flex w-7 shrink-0 items-center justify-center text-[#6b7280] hover:bg-[#1c1f26] hover:text-[#d8dbe2]"
+            className="flex w-7 shrink-0 items-center justify-center text-text-subtle hover:bg-bg-secondary hover:text-text"
             onClick={() => openStartTab()}
           >
             <IconPlus className="h-3.5 w-3.5" />
           </button>
         </div>
-        <div className="flex shrink-0 items-center gap-0.5 border-l border-[#2d3139] px-1">
+        <div className="flex shrink-0 items-center gap-0.5 border-l border-border px-1">
           <IconBtn title="Abrir repositório" onClick={() => void openRepositoryDialog()}>
             <IconRepos className="h-3.5 w-3.5" />
           </IconBtn>
@@ -168,8 +168,8 @@ function ShellTabChip({
     <div
       className={`group flex max-w-[180px] items-stretch ${
         active
-          ? "border-b-2 border-[#3d8bfd] bg-[#1c1f26] text-[#e8eaed]"
-          : "border-b-2 border-transparent text-[#8b909a] hover:bg-[#1a1d24] hover:text-[#c5c9d2]"
+          ? "border-b-2 border-primary bg-bg-secondary text-text-strong"
+          : "border-b-2 border-transparent text-text-muted hover:bg-bg hover:text-text"
       }`}
     >
       <button
@@ -184,7 +184,7 @@ function ShellTabChip({
         type="button"
         title="Fechar aba"
         className={`flex w-6 shrink-0 items-center justify-center opacity-0 group-hover:opacity-100 ${
-          active ? "opacity-70 hover:text-white" : "hover:text-[#e8eaed]"
+          active ? "opacity-70 hover:text-white" : "hover:text-text-strong"
         }`}
         onClick={(e) => {
           e.stopPropagation();
@@ -198,7 +198,7 @@ function ShellTabChip({
 }
 
 function TabIcon({ kind }: { kind: ShellTab["kind"] }) {
-  if (kind === "repo") return <IconBranch className="h-3 w-3 text-[#3dd68c]" />;
+  if (kind === "repo") return <IconBranch className="h-3 w-3 text-branch-current" />;
   if (kind === "settings") return <IconSettings className="h-3 w-3" />;
   if (kind === "start") return <IconDashboard className="h-3 w-3" />;
   if (kind === "ssh") return <IconKey className="h-3 w-3" />;
@@ -220,7 +220,7 @@ function IconBtn({
       type="button"
       title={title}
       onClick={onClick}
-      className="rounded p-1.5 text-[#8b909a] hover:bg-[#252830] hover:text-[#e8eaed]"
+      className="rounded p-1.5 text-text-muted hover:bg-surface hover:text-text-strong"
     >
       {children}
     </button>
@@ -243,8 +243,8 @@ function WinBtn({
       type="button"
       title={title}
       onClick={onClick}
-      className={`flex h-full w-10 items-center justify-center text-[#9aa0ab] ${
-        danger ? "hover:bg-[#e81123] hover:text-white" : "hover:bg-[#252830] hover:text-[#e8eaed]"
+      className={`flex h-full w-10 items-center justify-center text-text-muted ${
+        danger ? "hover:bg-[#e81123] hover:text-white" : "hover:bg-surface hover:text-text-strong"
       }`}
     >
       {children}

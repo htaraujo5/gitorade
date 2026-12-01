@@ -4,6 +4,7 @@ pub mod domain;
 pub mod error;
 pub mod git;
 mod ops;
+mod plugins;
 mod process_util;
 mod storage;
 mod terminal;
@@ -109,6 +110,15 @@ pub fn run() {
             commands::terminal_kill,
             commands::terminal_set_enabled,
             commands::terminal_kill_all,
+            commands::list_plugins,
+            commands::set_plugin_enabled,
+            commands::set_plugin_config,
+            commands::install_plugin_folder,
+            commands::uninstall_plugin,
+            commands::plugins_dir,
+            commands::list_git_hooks,
+            commands::save_git_hook,
+            commands::delete_git_hook,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -1,4 +1,4 @@
-﻿import { useMemo, useRef, useEffect, useState, type MouseEvent } from "react";
+import { useMemo, useRef, useEffect, useState, type MouseEvent } from "react";
 import { useAppStore } from "../../stores/appStore";
 import { usePrefsStore } from "../../stores/prefsStore";
 import type { CommitSummary } from "../../lib/api";
@@ -13,7 +13,15 @@ import { ContextMenu, type ContextMenuItem } from "../layout/ContextMenu";
 /** Alias kept for graph call sites. */
 const AuthorAvatar = UserAvatar;
 
-const LANE_COLORS = ["#3dd68c", "#3d8bfd", "#e3b341", "#a371f7", "#f778ba", "#f85149", "#56d4dd"];
+const LANE_COLORS = [
+  "var(--graph-lane-0)",
+  "var(--graph-lane-1)",
+  "var(--graph-lane-2)",
+  "var(--graph-lane-3)",
+  "var(--graph-lane-4)",
+  "var(--graph-lane-5)",
+  "var(--graph-lane-6)",
+];
 const ROW_H = 32;
 const LANE_W = 16;
 const NODE_R = 7;
@@ -162,7 +170,7 @@ function GraphColumn({
 function Stat({ kind, n }: { kind: "add" | "mod" | "del"; n: number }) {
   if (n <= 0) return null;
   const color =
-    kind === "add" ? "text-[#3dd68c]" : kind === "del" ? "text-[#f85149]" : "text-[#e3b341]";
+    kind === "add" ? "text-branch-current" : kind === "del" ? "text-danger" : "text-warning";
   const mark = kind === "add" ? "+" : kind === "del" ? "−" : "/";
   return (
     <span className={`inline-flex items-center gap-0.5 font-mono text-[11px] ${color}`}>
@@ -447,9 +455,9 @@ export function GraphView() {
   };
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col bg-[#171a20]">
-      <div className="flex items-center gap-2 border-b border-[#2d3139] bg-[#1c1f26] px-2 py-1">
-        <div className="flex min-w-0 flex-1 items-center gap-2 text-[8px] font-normal uppercase tracking-[0.1em] text-[#5c6370]">
+    <div className="relative flex min-h-0 flex-1 flex-col bg-bg">
+      <div className="flex items-center gap-2 border-b border-border bg-bg-secondary px-2 py-1">
+        <div className="flex min-w-0 flex-1 items-center gap-2 text-[8px] font-normal uppercase tracking-[0.1em] text-text-subtle">
           <div className="shrink-0" style={{ width: REF_COL_W }}>
             Branch / Tag
           </div>
@@ -465,11 +473,11 @@ export function GraphView() {
 
       {commitSearchOpen && (
         <div className="pointer-events-none absolute left-1/2 top-9 z-30 flex w-[min(520px,calc(100%-24px))] -translate-x-1/2 justify-center">
-          <div className="pointer-events-auto flex w-full items-center gap-2 rounded-md border border-[#3d8bfd]/50 bg-[#1e3a5f] px-3 py-2 shadow-xl shadow-black/40">
-            <IconSearch className="h-4 w-4 shrink-0 text-[#8bb4f0]" />
+          <div className="pointer-events-auto flex w-full items-center gap-2 rounded-md border border-primary/50 bg-primary-soft px-3 py-2 shadow-xl shadow-black/40">
+            <IconSearch className="h-4 w-4 shrink-0 text-primary-text" />
             <input
               ref={searchInputRef}
-              className="h-6 min-w-0 flex-1 bg-transparent text-[12px] text-[#e8eaed] outline-none placeholder:text-[#8bb4f0]/70"
+              className="h-6 min-w-0 flex-1 bg-transparent text-[12px] text-text-strong outline-none placeholder:text-primary-text/70"
               placeholder={t("graph.search")}
               value={commitQuery}
               onChange={(e) => setCommitQuery(e.target.value)}
@@ -486,7 +494,7 @@ export function GraphView() {
                 if (e.key === "Escape") void clearCommitSearch();
               }}
             />
-            <span className="shrink-0 whitespace-nowrap text-[11px] text-[#8bb4f0]">
+            <span className="shrink-0 whitespace-nowrap text-[11px] text-primary-text">
               {searching
                 ? resultCount === 0
                   ? "0 results"
@@ -499,7 +507,7 @@ export function GraphView() {
               type="button"
               title="Anterior"
               disabled={!searching || resultCount === 0}
-              className="rounded px-1.5 py-0.5 text-[12px] text-[#c8ccd4] hover:bg-[#2a4a7a] disabled:opacity-30"
+              className="rounded px-1.5 py-0.5 text-[12px] text-text hover:bg-primary-soft disabled:opacity-30"
               onClick={() => goResult(-1)}
             >
               ↑
@@ -508,7 +516,7 @@ export function GraphView() {
               type="button"
               title="Próximo"
               disabled={!searching || resultCount === 0}
-              className="rounded px-1.5 py-0.5 text-[12px] text-[#c8ccd4] hover:bg-[#2a4a7a] disabled:opacity-30"
+              className="rounded px-1.5 py-0.5 text-[12px] text-text hover:bg-primary-soft disabled:opacity-30"
               onClick={() => goResult(1)}
             >
               ↓
@@ -516,7 +524,7 @@ export function GraphView() {
             <button
               type="button"
               title="Fechar busca"
-              className="rounded p-1 text-[#c8ccd4] hover:bg-[#2a4a7a]"
+              className="rounded p-1 text-text hover:bg-primary-soft"
               onClick={() => void clearCommitSearch()}
             >
               <IconClose className="h-3.5 w-3.5" />
@@ -529,14 +537,14 @@ export function GraphView() {
         <button
           type="button"
           onClick={() => void selectCommit(null)}
-          className={`flex w-full items-center border-b border-[#2d3139]/50 px-2 text-left ${
+          className={`flex w-full items-center border-b border-border/50 px-2 text-left ${
             hasConflicts
               ? wipActive
-                ? "bg-[#e3b341]/18"
-                : "bg-[#e3b341]/08 hover:bg-[#e3b341]/14"
+                ? "bg-warning/18"
+                : "bg-warning/08 hover:bg-warning/14"
               : wipActive
-                ? "bg-[#1e3a5f]/45"
-                : "hover:bg-[#1c1f26]"
+                ? "bg-primary-soft/45"
+                : "hover:bg-bg-secondary"
           }`}
           style={{ height: ROW_H }}
           title={
@@ -547,11 +555,11 @@ export function GraphView() {
         >
           <div className="flex shrink-0 items-center gap-1" style={{ width: REF_COL_W }}>
             {hasConflicts ? (
-              <span className="inline-flex items-center gap-1 truncate rounded bg-[#e3b341]/25 px-1.5 py-px text-[9px] font-medium text-[#e8c547]">
+              <span className="inline-flex items-center gap-1 truncate rounded bg-warning/25 px-1.5 py-px text-[9px] font-medium text-warning">
                 ⚠ {integrateLabel ?? "Conflict"}
               </span>
             ) : (
-              <span className="font-mono text-[11px] font-normal text-[#e3b341]">
+              <span className="font-mono text-[11px] font-normal text-warning">
                 {t("graph.wip")}
               </span>
             )}
@@ -562,22 +570,22 @@ export function GraphView() {
           >
             {hasConflicts ? (
               <>
-                <span className="inline-block h-[12px] w-[12px] rounded-full border-2 border-[#e3b341] bg-[#e3b341]/35" />
+                <span className="inline-block h-[12px] w-[12px] rounded-full border-2 border-warning bg-warning/35" />
                 <span
-                  className="absolute -right-0.5 -top-0.5 flex h-3 min-w-3 items-center justify-center rounded-full bg-[#e3b341] px-0.5 text-[7px] font-bold leading-none text-[#1a1d24]"
+                  className="absolute -right-0.5 -top-0.5 flex h-3 min-w-3 items-center justify-center rounded-full bg-warning px-0.5 text-[7px] font-bold leading-none text-bg"
                   aria-hidden
                 >
                   {conflictCount > 9 ? "!" : conflictCount}
                 </span>
               </>
             ) : (
-              <span className="inline-block h-[12px] w-[12px] rounded-full border-2 border-dashed border-[#e3b341]" />
+              <span className="inline-block h-[12px] w-[12px] rounded-full border-2 border-dashed border-warning" />
             )}
           </div>
           <div className="flex min-w-0 flex-1 items-center gap-2 pl-2">
             {hasConflicts ? (
               <>
-                <span className="truncate text-[12px] font-medium text-[#e8c547]">
+                <span className="truncate text-[12px] font-medium text-warning">
                   {conflictCount} file conflict{conflictCount === 1 ? "" : "s"}
                   {integrateLabel ? ` · ${integrateLabel} in progress` : ""}
                 </span>
@@ -590,10 +598,10 @@ export function GraphView() {
                 )}
               </>
             ) : changeCount === 0 ? (
-              <span className="text-[11px] text-[#5c6370]">Working directory clean</span>
+              <span className="text-[11px] text-text-subtle">Working directory clean</span>
             ) : (
               <>
-                <span className="font-mono text-[11px] text-[#e3b341]">{t("graph.wip")}</span>
+                <span className="font-mono text-[11px] text-warning">{t("graph.wip")}</span>
                 <Stat kind="mod" n={modified} />
                 <Stat kind="add" n={added} />
                 <Stat kind="del" n={deleted} />
@@ -634,18 +642,18 @@ export function GraphView() {
                         onDoubleClick={(e) => onRefDblClick(e, pill.primaryRef)}
                         className={`inline-flex max-w-[128px] items-center gap-1 truncate rounded px-1.5 py-px text-[9px] font-normal transition-shadow ${
                           isSelectedTip
-                            ? "ring-2 ring-[#3d8bfd] ring-offset-1 ring-offset-[#171a20]"
+                            ? "ring-2 ring-primary ring-offset-1 ring-offset-[#171a20]"
                             : ""
                         } ${
                           pill.isTag
-                            ? "bg-[#1e3a5f] text-[#79b8ff] hover:bg-[#254a73]"
+                            ? "bg-primary-soft text-primary-text hover:bg-[#254a73]"
                             : pill.isHead && pill.label === "HEAD"
-                              ? "bg-[#e3b341] text-[#1c1408]"
+                              ? "bg-warning text-[#1c1408]"
                               : pill.isHead
-                                ? "bg-[#238636] text-white"
+                                ? "bg-success text-white"
                                 : pill.isLocal
-                                  ? "bg-[#238636]/20 text-[#3dd68c] hover:bg-[#238636]/35"
-                                  : "bg-[#252830] text-[#8b909a] hover:bg-[#2f3440]"
+                                  ? "bg-success/20 text-branch-current hover:bg-success/35"
+                                  : "bg-surface text-text-muted hover:bg-surface-hover"
                         }`}
                       >
                         {pill.isHead && <span className="text-[8px]">✓</span>}
@@ -701,13 +709,13 @@ export function GraphView() {
                     }}
                     className={`flex h-full w-full items-center gap-2 px-2 text-left ${
                       isSel
-                        ? "bg-[#1e3a5f]"
+                        ? "bg-primary-soft"
                         : isBranchTip
-                          ? "bg-[#1e3a5f]/35 hover:bg-[#1e3a5f]/55"
-                          : "hover:bg-[#1c1f26]"
+                          ? "bg-primary-soft/35 hover:bg-primary-soft/55"
+                          : "hover:bg-bg-secondary"
                     }`}
                   >
-                    <div className="min-w-0 flex-1 truncate text-[12px] font-normal text-[#d0d4dc]">
+                    <div className="min-w-0 flex-1 truncate text-[12px] font-normal text-text">
                       {commit.subject}
                     </div>
                     <div className="hidden w-40 shrink-0 items-center gap-1.5 xl:flex">
@@ -719,16 +727,16 @@ export function GraphView() {
                           size={22}
                         />
                       )}
-                      <span className="min-w-0 truncate text-[10px] font-normal text-[#8b909a]">
+                      <span className="min-w-0 truncate text-[10px] font-normal text-text-muted">
                         {commit.authorName}
                       </span>
                     </div>
-                    <div className="w-16 shrink-0 text-right text-[10px] font-normal text-[#5c6370]">
+                    <div className="w-16 shrink-0 text-right text-[10px] font-normal text-text-subtle">
                       {relativeDates
                         ? relativeTime(commit.authoredAt, locale)
                         : new Date(commit.authoredAt).toLocaleDateString(dateLocale(locale))}
                     </div>
-                    <div className="w-16 shrink-0 font-mono text-[10px] font-normal text-[#5c6370]">
+                    <div className="w-16 shrink-0 font-mono text-[10px] font-normal text-text-subtle">
                       {commit.shortHash}
                     </div>
                   </button>
@@ -739,7 +747,7 @@ export function GraphView() {
         </div>
 
         {commits.length === 0 && (
-          <div className="p-6 text-center text-[12px] text-[#5c6370]">
+          <div className="p-6 text-center text-[12px] text-text-subtle">
             Nenhum commit no histórico.
           </div>
         )}

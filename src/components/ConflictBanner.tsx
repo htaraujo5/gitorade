@@ -23,14 +23,14 @@ export function ConflictBanner() {
 
   return (
     <div
-      className="flex items-center gap-2 border border-[#e3b341]/35 bg-[#e3b341]/12 px-3 py-1.5 text-[12px] text-[#e8c547]"
+      className="flex items-center gap-2 border border-warning/35 bg-warning/12 px-3 py-1.5 text-[12px] text-warning"
       role="status"
     >
       <span aria-hidden>⚠</span>
       <span className="min-w-0 flex-1 truncate">{msg}</span>
       <button
         type="button"
-        className="shrink-0 px-1 text-[#8b909a] hover:text-[#e8eaed]"
+        className="shrink-0 px-1 text-text-muted hover:text-text-strong"
         aria-label="Dismiss"
         onClick={() => setDismissed(true)}
       >

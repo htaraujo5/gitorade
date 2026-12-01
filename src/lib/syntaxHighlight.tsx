@@ -199,18 +199,18 @@ function tokenize(line: string): Tok[] {
   return tokens;
 }
 
-/** GitHub-dark inspired token colors */
+/** Theme-aware token colors backed by CSS custom properties */
 const COLOR: Record<TokKind, string> = {
-  comment: "#8b949e",
-  string: "#a5d6ff",
-  keyword: "#ff7b72",
-  number: "#79c0ff",
-  punct: "#c9d1d9",
-  tag: "#7ee787",
-  attr: "#79c0ff",
-  type: "#ffa657",
-  func: "#d2a8ff",
-  plain: "#e6edf3",
+  comment: "var(--syntax-comment)",
+  string: "var(--syntax-string)",
+  keyword: "var(--syntax-keyword)",
+  number: "var(--syntax-number)",
+  punct: "var(--syntax-punct)",
+  tag: "var(--syntax-tag)",
+  attr: "var(--syntax-attr)",
+  type: "var(--syntax-type)",
+  func: "var(--syntax-func)",
+  plain: "var(--syntax-plain)",
 };
 
 /** Lightweight syntax coloring (no editor dependency). */

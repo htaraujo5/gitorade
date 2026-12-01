@@ -1,4 +1,4 @@
-﻿import { useMemo, useState, type MouseEvent, type ReactNode } from "react";
+import { useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import { useAppStore } from "../../stores/appStore";
 import { promptText } from "../../stores/dialogStore";
 import { validateRefName } from "../../lib/refName";
@@ -404,14 +404,14 @@ export function BranchSidebar() {
           <button
             type="button"
             onClick={() => toggleFolder(key)}
-            className="flex h-6 w-full items-center gap-1 text-left text-[11px] text-[#8b909a] hover:bg-[#1c1f26] hover:text-[#d8dbe2]"
+            className="flex h-6 w-full items-center gap-1 text-left text-[11px] text-text-muted hover:bg-bg-secondary hover:text-text"
             style={{ paddingLeft: rowPad(depth), paddingRight: 8 }}
             title={`${node.name}/ (${node.count})`}
           >
             <Chevron open={open} />
             <IconFolder className="h-3 w-3 shrink-0 opacity-70" />
             <span className="min-w-0 flex-1 truncate font-medium">{node.name}</span>
-            <span className="tabular-nums text-[9px] text-[#5c6370]">{node.count}</span>
+            <span className="tabular-nums text-[9px] text-text-subtle">{node.count}</span>
           </button>
           {open && renderTree(node.children, key, isRemote, depth + 1)}
         </div>
@@ -420,7 +420,7 @@ export function BranchSidebar() {
 
   return (
     <aside
-      className="flex w-[220px] shrink-0 flex-col border-r border-[#2d3139] bg-[#171a20]"
+      className="flex w-[220px] shrink-0 flex-col border-r border-border bg-bg"
       onContextMenu={(e) => {
         // Empty sidebar / group chrome: offer create branch (Tauri blocks window.prompt).
         if ((e.target as HTMLElement).closest("button,[role='menuitem']")) return;
@@ -433,16 +433,16 @@ export function BranchSidebar() {
         });
       }}
     >
-      <div className="flex items-center gap-1 border-b border-[#2d3139] px-2 py-1.5">
+      <div className="flex items-center gap-1 border-b border-border px-2 py-1.5">
         <input
-          className="h-6 min-w-0 flex-1 rounded border border-[#2d3139] bg-[#1c1f26] px-2 text-[11px] text-[#e8eaed] outline-none placeholder:text-[#5c6370] focus:border-[#3d8bfd]"
+          className="h-6 min-w-0 flex-1 rounded border border-border bg-bg-secondary px-2 text-[11px] text-text-strong outline-none placeholder:text-text-subtle focus:border-primary"
           placeholder="Filter (Ctrl+Alt+F)"
           value={branchFilter}
           onChange={(e) => setBranchFilter(e.target.value)}
         />
         <button
           type="button"
-          className="shrink-0 rounded px-1.5 py-0.5 text-[12px] leading-none text-[#6b7280] hover:bg-[#252830] hover:text-[#3dd68c]"
+          className="shrink-0 rounded px-1.5 py-0.5 text-[12px] leading-none text-text-subtle hover:bg-surface hover:text-branch-current"
           title="Nova branch"
           onClick={() => {
             setCreateFrom(undefined);
@@ -456,7 +456,7 @@ export function BranchSidebar() {
 
       {adding && (
         <form
-          className="flex gap-1 border-b border-[#2d3139] px-2 py-1.5"
+          className="flex gap-1 border-b border-border px-2 py-1.5"
           onSubmit={(e) => {
             e.preventDefault();
             if (!newName.trim()) return;
@@ -468,7 +468,7 @@ export function BranchSidebar() {
         >
           <input
             autoFocus
-            className="min-w-0 flex-1 rounded border border-[#2d3139] bg-[#1c1f26] px-1.5 py-0.5 text-[11px] outline-none focus:border-[#3d8bfd]"
+            className="min-w-0 flex-1 rounded border border-border bg-bg-secondary px-1.5 py-0.5 text-[11px] outline-none focus:border-primary"
             placeholder={createFrom ? `a partir de ${createFrom}` : "feat/minha-branch"}
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
@@ -482,7 +482,7 @@ export function BranchSidebar() {
           <button
             type="submit"
             disabled={busy || !newName.trim()}
-            className="rounded bg-[#238636] px-1.5 text-[10px] font-semibold text-white disabled:opacity-40"
+            className="rounded bg-success px-1.5 text-[10px] font-semibold text-white disabled:opacity-40"
           >
             +
           </button>
@@ -490,7 +490,7 @@ export function BranchSidebar() {
       )}
 
       <div className="min-h-0 flex-1 overflow-auto">
-        <p className="px-2.5 pb-1 pt-1.5 text-[9px] leading-snug text-[#5c6370]">
+        <p className="px-2.5 pb-1 pt-1.5 text-[9px] leading-snug text-text-subtle">
           1 clique seleciona · 2 cliques checkout · arraste p/ merge
         </p>
 
@@ -510,8 +510,8 @@ export function BranchSidebar() {
               }
               className={`flex h-7 w-full items-center gap-1.5 text-left text-[11px] ${
                 selectedBranchName === "HEAD" || !current
-                  ? "bg-[#5c4012]/80 text-[#e3b341]"
-                  : "text-[#e3b341] hover:bg-[#1c1f26]"
+                  ? "bg-[#5c4012]/80 text-warning"
+                  : "text-warning hover:bg-bg-secondary"
               }`}
               style={{ paddingLeft: rowPad(0), paddingRight: 8 }}
               title="HEAD detached — 2 cliques: criar branch aqui"
@@ -539,7 +539,7 @@ export function BranchSidebar() {
           action={
             <button
               type="button"
-              className="rounded px-1 text-[11px] leading-none text-[#6b7280] hover:bg-[#252830] hover:text-[#3dd68c]"
+              className="rounded px-1 text-[11px] leading-none text-text-subtle hover:bg-surface hover:text-branch-current"
               title="Adicionar remote"
               disabled={busy}
               onClick={(e) => {
@@ -552,7 +552,7 @@ export function BranchSidebar() {
           }
         >
           {remotes.length === 0 ? (
-            <div className="space-y-1 px-2.5 py-1.5 text-[10px] leading-snug text-[#5c6370]">
+            <div className="space-y-1 px-2.5 py-1.5 text-[10px] leading-snug text-text-subtle">
               <p>Nenhum remote no .git/config deste repo.</p>
               <p>Clique em + para adicionar um remote.</p>
             </div>
@@ -581,20 +581,20 @@ export function BranchSidebar() {
                         url: r.fetchUrl ?? r.pushUrl ?? null,
                       });
                     }}
-                    className="flex h-6 w-full items-center gap-1 text-left text-[11px] text-[#c8ccd4] hover:bg-[#1c1f26]"
+                    className="flex h-6 w-full items-center gap-1 text-left text-[11px] text-text hover:bg-bg-secondary"
                     style={{ paddingLeft: rowPad(0), paddingRight: 8 }}
                     title={`${r.name} · ${r.fetchUrl ?? r.pushUrl ?? ""}\nClique direito: gerenciar remote`}
                   >
                     <Chevron open={remoteOpenRow} />
                     <span className="min-w-0 flex-1 truncate font-medium">{r.name}</span>
-                    <span className="tabular-nums text-[9px] text-[#5c6370]">
+                    <span className="tabular-nums text-[9px] text-text-subtle">
                       {tracking.length}
                     </span>
                   </button>
                   {remoteOpenRow &&
                     (tracking.length === 0 ? (
                       <p
-                        className="py-1 text-[9px] text-[#5c6370]"
+                        className="py-1 text-[9px] text-text-subtle"
                         style={{ paddingLeft: rowPad(1), paddingRight: 8 }}
                       >
                         {t("branches.empty")}
@@ -619,7 +619,7 @@ export function BranchSidebar() {
               {tags.length > 0 && defaultRemote && (
                 <button
                   type="button"
-                  className="rounded px-1 text-[11px] leading-none text-[#6b7280] hover:bg-[#252830] hover:text-[#3d8bfd]"
+                  className="rounded px-1 text-[11px] leading-none text-text-subtle hover:bg-surface hover:text-primary"
                   title={`Push de todas as tags para ${defaultRemote}`}
                   disabled={busy}
                   onClick={(e) => {
@@ -632,7 +632,7 @@ export function BranchSidebar() {
               )}
               <button
                 type="button"
-                className="rounded px-1 text-[11px] leading-none text-[#6b7280] hover:bg-[#252830] hover:text-[#3dd68c]"
+                className="rounded px-1 text-[11px] leading-none text-text-subtle hover:bg-surface hover:text-branch-current"
                 title="Nova tag no HEAD"
                 disabled={busy}
                 onClick={(e) => {
@@ -646,7 +646,7 @@ export function BranchSidebar() {
           }
         >
           {filteredTags.length === 0 ? (
-            <p className="px-2.5 py-1.5 text-[10px] text-[#5c6370]">{t("branches.emptyTags")}</p>
+            <p className="px-2.5 py-1.5 text-[10px] text-text-subtle">{t("branches.emptyTags")}</p>
           ) : (
             filteredTags.map((tag) => {
               const isSelected = selectedBranchName === tag.name;
@@ -667,8 +667,8 @@ export function BranchSidebar() {
                   }}
                   className={`flex h-6 w-full items-center gap-1.5 text-left text-[11px] ${
                     isSelected
-                      ? "bg-[#1e3a5f]/70 text-[#d8dbe2]"
-                      : "text-[#8b909a] hover:bg-[#1c1f26] hover:text-[#d8dbe2]"
+                      ? "bg-primary-soft/70 text-text"
+                      : "text-text-muted hover:bg-bg-secondary hover:text-text"
                   }`}
                   style={{ paddingLeft: rowPad(0), paddingRight: 8 }}
                   title={tag.tipHash ? `${tag.name} @ ${tag.tipHash}` : tag.name}
@@ -701,7 +701,7 @@ function rowPad(depth: number): number {
 function Chevron({ open }: { open: boolean }) {
   return (
     <span
-      className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center text-[10px] font-bold leading-none text-[#a0a6b0]"
+      className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center text-[10px] font-bold leading-none text-text-muted"
       aria-hidden
     >
       {open ? "▾" : "▸"}
@@ -807,14 +807,14 @@ function BranchRow({
         busy ? "cursor-wait opacity-60" : ""
       } ${
         dragOver
-          ? "bg-[#1e3a5f] text-[#d8dbe2] ring-1 ring-inset ring-[#3d8bfd]"
+          ? "bg-primary-soft text-text ring-1 ring-inset ring-primary"
           : isCurrent
-            ? "bg-[#1a3d2a] text-[#3dd68c]"
+            ? "bg-[#1a3d2a] text-branch-current"
             : isSelected
-              ? "bg-[#1e3a5f]/70 text-[#d8dbe2]"
+              ? "bg-primary-soft/70 text-text"
               : dragging
                 ? "opacity-40"
-                : "text-[#8b909a] hover:bg-[#1c1f26] hover:text-[#d8dbe2]"
+                : "text-text-muted hover:bg-bg-secondary hover:text-text"
       }`}
       style={{ paddingLeft: rowPad(depth), paddingRight: 8 }}
     >
@@ -853,12 +853,12 @@ function Group({
         <button
           type="button"
           onClick={onToggle}
-          className="flex min-w-0 flex-1 items-center gap-1.5 text-[9px] font-medium tracking-[0.08em] text-[#8b909a] hover:text-[#d8dbe2]"
+          className="flex min-w-0 flex-1 items-center gap-1.5 text-[9px] font-medium tracking-[0.08em] text-text-muted hover:text-text"
         >
           <Chevron open={open} />
           {icon && <span className="inline-flex shrink-0 opacity-80">{icon}</span>}
           <span className="flex-1 text-left uppercase">{title}</span>
-          {count !== undefined && <span className="tabular-nums text-[#3d8bfd]">{count}</span>}
+          {count !== undefined && <span className="tabular-nums text-primary">{count}</span>}
         </button>
         {action}
       </div>

@@ -28,6 +28,8 @@ import { UPDATE_CHECK_INTERVAL_MS, useUpdateStore } from "./stores/updateStore";
 import { applyMainWindow, applySetupWindow, applySplashWindow } from "./lib/windowLayout";
 import { applyPlatformDataset, isMacOS } from "./lib/platform";
 import { useNativeAppMenu } from "./lib/nativeMenu";
+import { useThemeSync } from "./themes/useActiveTheme";
+import { usePluginStore } from "./stores/pluginStore";
 
 function App() {
   const t = useT();
@@ -64,6 +66,7 @@ function App() {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   useNativeAppMenu(isMacOS());
+  useThemeSync();
 
   useEffect(() => {
     applyPlatformDataset();
@@ -88,6 +91,7 @@ function App() {
   useEffect(() => {
     if (!prefsReady) return;
     void bootstrap();
+    void usePluginStore.getState().loadPlugins();
   }, [prefsReady, bootstrap]);
 
   useEffect(() => {
@@ -201,9 +205,9 @@ function App() {
 
   if (bootError) {
     return (
-      <div className="flex h-full min-h-0 flex-col items-center justify-center gap-3 bg-[#12141a] px-8 text-center">
-        <p className="text-[14px] text-[#f0f1f4]">{t("boot.failed")}</p>
-        <p className="max-w-md text-[12px] text-[#f85149]">{bootError}</p>
+      <div className="flex h-full min-h-0 flex-col items-center justify-center gap-3 bg-bg-deep px-8 text-center">
+        <p className="text-[14px] text-text-strong">{t("boot.failed")}</p>
+        <p className="max-w-md text-[12px] text-danger">{bootError}</p>
       </div>
     );
   }
@@ -236,7 +240,7 @@ function App() {
   else if (appView === "about") main = <AboutPage />;
 
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden bg-[#171a20]">
+    <div className="flex h-full min-h-0 flex-col overflow-hidden bg-bg">
       <AppChrome onFeedback={() => setFeedbackOpen(true)} />
       {inRepo && <RepoToolbar />}
       <div className="flex min-h-0 flex-1 flex-col">
@@ -245,10 +249,10 @@ function App() {
             <main aria-label="Workspace" className="flex min-h-0 min-w-0 flex-1">
               {main}
             </main>
-            <footer className="flex h-5 shrink-0 items-center justify-between border-t border-[#2d3139] bg-[#12141a] px-2.5 text-[10px] text-[#5c6370]">
+            <footer className="flex h-5 shrink-0 items-center justify-between border-t border-border bg-bg-deep px-2.5 text-[10px] text-text-subtle">
               <div className="flex items-center gap-2.5">
-                <span className="text-[#c8ccd4]">{repo?.name}</span>
-                <span className="text-[#3dd68c]">{status?.branch ?? "—"}</span>
+                <span className="text-text">{repo?.name}</span>
+                <span className="text-branch-current">{status?.branch ?? "—"}</span>
                 <span>
                   {remotes.length === 0 ? t("ws.noRemote") : remotes.map((r) => r.name).join(", ")}
                 </span>
@@ -262,14 +266,14 @@ function App() {
                 {enableTerminal && (
                   <button
                     type="button"
-                    className={`inline-flex items-center gap-1 hover:text-[#e8eaed] ${
-                      terminalOpen ? "text-[#e8eaed]" : ""
+                    className={`inline-flex items-center gap-1 hover:text-text-strong ${
+                      terminalOpen ? "text-text-strong" : ""
                     }`}
                     onClick={() => setTerminalOpen(!terminalOpen)}
                   >
                     <IconTerminal className="h-3.5 w-3.5" />
                     {t("ws.terminal")}
-                    <kbd className="rounded border border-[#2d3139] px-0.5 text-[8px]">Ctrl+`</kbd>
+                    <kbd className="rounded border border-border px-0.5 text-[8px]">Ctrl+`</kbd>
                   </button>
                 )}
                 <span>v{health?.appVersion ?? "0.1.0"}</span>

@@ -48,6 +48,16 @@ impl Database {
             if !has_avatar {
                 conn.execute("ALTER TABLE profiles ADD COLUMN avatar_data TEXT", [])?;
             }
+            conn.execute(
+                "CREATE TABLE IF NOT EXISTS plugin_states (
+                    plugin_id TEXT PRIMARY KEY,
+                    enabled INTEGER NOT NULL DEFAULT 0,
+                    config_json TEXT NOT NULL DEFAULT '{}',
+                    granted_permissions_json TEXT NOT NULL DEFAULT '[]',
+                    updated_at TEXT NOT NULL
+                )",
+                [],
+            )?;
             Ok(())
         })
     }
@@ -306,6 +316,69 @@ impl Database {
             Ok(())
         })
     }
+
+    pub fn list_plugin_states(&self) -> AppResult<Vec<crate::plugins::PluginStateRecord>> {
+        self.with_conn(|conn| {
+            let mut stmt = conn.prepare(
+                "SELECT plugin_id, enabled, config_json, granted_permissions_json, updated_at
+                 FROM plugin_states ORDER BY plugin_id",
+            )?;
+            let rows = stmt
+                .query_map([], |row| {
+                    Ok(crate::plugins::PluginStateRecord {
+                        plugin_id: row.get(0)?,
+                        enabled: row.get::<_, i64>(1)? != 0,
+                        config_json: row.get(2)?,
+                        granted_permissions_json: row.get(3)?,
+                        updated_at: row.get(4)?,
+                    })
+                })?
+                .collect::<Result<Vec<_>, _>>()?;
+            Ok(rows)
+        })
+    }
+
+    pub fn set_plugin_enabled(&self, plugin_id: &str, enabled: bool) -> AppResult<()> {
+        crate::plugins::validate_plugin_id(plugin_id)?;
+        let now = Utc::now().to_rfc3339();
+        self.with_conn(|conn| {
+            conn.execute(
+                "INSERT INTO plugin_states (plugin_id, enabled, config_json, granted_permissions_json, updated_at)
+                 VALUES (?1, ?2, '{}', '[]', ?3)
+                 ON CONFLICT(plugin_id) DO UPDATE SET enabled = excluded.enabled, updated_at = excluded.updated_at",
+                params![plugin_id, if enabled { 1 } else { 0 }, now],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn set_plugin_config(&self, plugin_id: &str, config_json: &str) -> AppResult<()> {
+        crate::plugins::validate_plugin_id(plugin_id)?;
+        // Validate JSON syntax before storing
+        serde_json::from_str::<serde_json::Value>(config_json)
+            .map_err(|_| AppError::Message("Configuração de plugin JSON inválida.".into()))?;
+        let now = Utc::now().to_rfc3339();
+        self.with_conn(|conn| {
+            conn.execute(
+                "INSERT INTO plugin_states (plugin_id, enabled, config_json, granted_permissions_json, updated_at)
+                 VALUES (?1, 0, ?2, '[]', ?3)
+                 ON CONFLICT(plugin_id) DO UPDATE SET config_json = excluded.config_json, updated_at = excluded.updated_at",
+                params![plugin_id, config_json, now],
+            )?;
+            Ok(())
+        })
+    }
+
+    pub fn delete_plugin_state(&self, plugin_id: &str) -> AppResult<()> {
+        crate::plugins::validate_plugin_id(plugin_id)?;
+        self.with_conn(|conn| {
+            conn.execute(
+                "DELETE FROM plugin_states WHERE plugin_id = ?1",
+                params![plugin_id],
+            )?;
+            Ok(())
+        })
+    }
 }
 
 fn enrich_repository(db: &Database, repo: &mut Repository) -> AppResult<()> {
@@ -390,7 +463,7 @@ fn path_to_string(path: &std::path::Path) -> String {
     s.strip_prefix(r"\\?\").unwrap_or(&s).to_string()
 }
 
-fn app_data_dir() -> AppResult<PathBuf> {
+pub fn app_data_dir() -> AppResult<PathBuf> {
     let base = dirs::data_dir().ok_or_else(|| {
         AppError::Message("Não foi possível resolver o diretório de dados do app.".into())
     })?;

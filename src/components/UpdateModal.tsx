@@ -38,19 +38,19 @@ export function UpdateModal() {
       onClick={closeModal}
     >
       <div
-        className="w-full max-w-lg rounded-lg border border-[#3a3f4b] bg-[#1c1f26] shadow-2xl shadow-black/50"
+        className="w-full max-w-lg rounded-lg border border-border-strong bg-bg-secondary shadow-2xl shadow-black/50"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start gap-3 border-b border-[#2d3139] px-4 py-3">
-          <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#a371f7]/20 text-[12px] font-bold text-[#a371f7]">
+        <div className="flex items-start gap-3 border-b border-border px-4 py-3">
+          <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/20 text-[12px] font-bold text-accent">
             ↑
           </span>
           <div className="min-w-0 flex-1">
-            <h2 id="gitorade-update-title" className="text-[14px] font-medium text-[#f0f1f4]">
+            <h2 id="gitorade-update-title" className="text-[14px] font-medium text-text-strong">
               {title}
             </h2>
             {info && (
-              <p className="mt-0.5 text-[11px] text-[#8b909a]">
+              <p className="mt-0.5 text-[11px] text-text-muted">
                 Versão atual {info.currentVersion}
                 {available ? ` · nova ${info.latestVersion}` : ""}
                 {info.publishedAt
@@ -62,7 +62,7 @@ export function UpdateModal() {
           {!working && (
             <button
               type="button"
-              className="rounded px-1.5 text-[16px] leading-none text-[#6b7280] hover:bg-[#252830] hover:text-[#e8eaed]"
+              className="rounded px-1.5 text-[16px] leading-none text-text-subtle hover:bg-surface hover:text-text-strong"
               onClick={closeModal}
               aria-label="Fechar"
             >
@@ -71,20 +71,20 @@ export function UpdateModal() {
           )}
         </div>
 
-        <div className="space-y-3 px-4 py-3 text-[13px] leading-relaxed text-[#c8ccd4]">
-          {phase === "checking" && <p className="text-[#8b909a]">Procurando novas versões…</p>}
+        <div className="space-y-3 px-4 py-3 text-[13px] leading-relaxed text-text">
+          {phase === "checking" && <p className="text-text-muted">Procurando novas versões…</p>}
 
-          {phase === "error" && <p className="whitespace-pre-line text-[#ffb4b0]">{error}</p>}
+          {phase === "error" && <p className="whitespace-pre-line text-danger">{error}</p>}
 
           {working && (
             <div>
-              <div className="h-2 overflow-hidden rounded bg-[#12141a]">
+              <div className="h-2 overflow-hidden rounded bg-bg-deep">
                 <div
-                  className={`h-full bg-[#a371f7] transition-all ${percent === null ? "animate-pulse" : ""}`}
+                  className={`h-full bg-accent transition-all ${percent === null ? "animate-pulse" : ""}`}
                   style={{ width: `${phase === "installing" ? 100 : (percent ?? 30)}%` }}
                 />
               </div>
-              <p className="mt-1.5 text-[11px] text-[#8b909a]">
+              <p className="mt-1.5 text-[11px] text-text-muted">
                 {phase === "installing"
                   ? "Instalando… o sistema pode pedir sua senha de administrador. O app reinicia ao terminar."
                   : progress
@@ -104,13 +104,13 @@ export function UpdateModal() {
           )}
 
           {phase === "idle" && available && info?.notes.trim() && (
-            <div className="max-h-64 overflow-auto rounded border border-[#2d3139] bg-[#12141a] px-3 py-2 text-[12px] whitespace-pre-wrap text-[#c8ccd4]">
+            <div className="max-h-64 overflow-auto rounded border border-border bg-bg-deep px-3 py-2 text-[12px] whitespace-pre-wrap text-text">
               {info.notes.trim()}
             </div>
           )}
 
           {phase === "idle" && available && !snap && !info?.assetName && (
-            <p className="text-[12px] text-[#e3b341]">
+            <p className="text-[12px] text-warning">
               Esta release não tem instalador para o seu sistema — baixe manualmente pelo GitHub.
             </p>
           )}
@@ -123,21 +123,21 @@ export function UpdateModal() {
           )}
 
           {phase === "idle" && snap && !available && (
-            <p className="text-[#8b909a]">
+            <p className="text-text-muted">
               Instalado pela Snap Store — o sistema também aplica as atualizações automaticamente.
             </p>
           )}
 
           {phase === "idle" && info && !available && !snap && (
-            <p className="text-[#8b909a]">Nenhuma atualização disponível.</p>
+            <p className="text-text-muted">Nenhuma atualização disponível.</p>
           )}
         </div>
 
-        <div className="flex items-center gap-2 border-t border-[#2d3139] px-4 py-2.5">
+        <div className="flex items-center gap-2 border-t border-border px-4 py-2.5">
           {info && !working && !snap && (
             <button
               type="button"
-              className="text-[11px] text-[#8b909a] hover:text-[#e8eaed] hover:underline"
+              className="text-[11px] text-text-muted hover:text-text-strong hover:underline"
               onClick={() => void openUrl(info.releaseUrl)}
             >
               Ver no GitHub
@@ -147,7 +147,7 @@ export function UpdateModal() {
             {phase === "idle" && available && (
               <button
                 type="button"
-                className="h-8 rounded border border-[#2d3139] px-3 text-[12px] text-[#8b909a] hover:bg-[#252830]"
+                className="h-8 rounded border border-border px-3 text-[12px] text-text-muted hover:bg-surface"
                 onClick={skipVersion}
               >
                 Pular esta versão
@@ -156,7 +156,7 @@ export function UpdateModal() {
             {!working && (
               <button
                 type="button"
-                className="h-8 rounded border border-[#2d3139] px-3 text-[12px] text-[#c8ccd4] hover:bg-[#252830]"
+                className="h-8 rounded border border-border px-3 text-[12px] text-text hover:bg-surface"
                 onClick={closeModal}
               >
                 {available && phase === "idle" ? "Depois" : "Fechar"}
@@ -166,7 +166,7 @@ export function UpdateModal() {
               <button
                 type="button"
                 autoFocus
-                className="h-8 min-w-[120px] rounded border border-[#a371f7] bg-[#a371f7]/15 px-4 text-[12px] font-medium text-[#e8eaed] hover:bg-[#a371f7]/25"
+                className="h-8 min-w-[120px] rounded border border-accent bg-accent/15 px-4 text-[12px] font-medium text-text-strong hover:bg-accent/25"
                 onClick={() => {
                   closeModal();
                   void openStore();
@@ -181,7 +181,7 @@ export function UpdateModal() {
                 <button
                   type="button"
                   autoFocus
-                  className="h-8 min-w-[120px] rounded border border-[#a371f7] bg-[#a371f7]/15 px-4 text-[12px] font-medium text-[#e8eaed] hover:bg-[#a371f7]/25"
+                  className="h-8 min-w-[120px] rounded border border-accent bg-accent/15 px-4 text-[12px] font-medium text-text-strong hover:bg-accent/25"
                   onClick={() => void install()}
                 >
                   {phase === "error" ? "Tentar de novo" : "Atualizar agora"}

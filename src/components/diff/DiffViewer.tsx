@@ -51,7 +51,7 @@ export function DiffViewer({
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-auto rounded-[var(--radius-md)] border border-border bg-[#0d1117]">
+      <div className="min-h-0 flex-1 overflow-auto rounded-[var(--radius-md)] border border-border bg-code-bg">
         {!selectedFile ? (
           <div className="p-6 text-sm text-text-muted">
             Selecione um arquivo no painel Changes para ver o diff.
@@ -98,13 +98,13 @@ export function UnifiedView({ rows }: { rows: ReturnType<typeof parseUnifiedDiff
     <pre className="p-0 font-mono text-[12px] leading-5" aria-label="Diff unificado">
       {rows.map((row, i) => (
         <div key={i} className={`flex ${rowClass(row.kind)}`}>
-          <span className="w-10 shrink-0 select-none px-1 text-right text-[#484f58]">
+          <span className="w-10 shrink-0 select-none px-1 text-right text-border-strong">
             {row.oldLine ?? ""}
           </span>
-          <span className="w-10 shrink-0 select-none px-1 text-right text-[#484f58]">
+          <span className="w-10 shrink-0 select-none px-1 text-right text-border-strong">
             {row.newLine ?? ""}
           </span>
-          <span className="w-4 shrink-0 select-none text-center text-[#8b909a]">
+          <span className="w-4 shrink-0 select-none text-center text-text-muted">
             {row.kind === "add" ? "+" : row.kind === "del" ? "−" : " "}
           </span>
           {row.kind === "hunk" || row.kind === "meta" ? (
@@ -121,8 +121,8 @@ export function UnifiedView({ rows }: { rows: ReturnType<typeof parseUnifiedDiff
 function SplitView({ rows }: { rows: ReturnType<typeof toSplitRows> }) {
   return (
     <div className="grid grid-cols-2 font-mono text-[12px] leading-5" aria-label="Diff lado a lado">
-      <div className="border-r border-[#2d3139]">
-        <div className="sticky top-0 z-10 border-b border-[#2d3139] bg-[#161b22] px-3 py-1 text-[10px] uppercase tracking-wide text-[#8b909a]">
+      <div className="border-r border-border">
+        <div className="sticky top-0 z-10 border-b border-border bg-bg-secondary px-3 py-1 text-[10px] uppercase tracking-wide text-text-muted">
           Antes
         </div>
         {rows.map((row, i) => (
@@ -130,7 +130,7 @@ function SplitView({ rows }: { rows: ReturnType<typeof toSplitRows> }) {
         ))}
       </div>
       <div>
-        <div className="sticky top-0 z-10 border-b border-[#2d3139] bg-[#161b22] px-3 py-1 text-[10px] uppercase tracking-wide text-[#8b909a]">
+        <div className="sticky top-0 z-10 border-b border-border bg-bg-secondary px-3 py-1 text-[10px] uppercase tracking-wide text-text-muted">
           Depois
         </div>
         {rows.map((row, i) => (
@@ -149,11 +149,11 @@ function SplitCell({
   lineKey: string;
 }) {
   if (!cell) {
-    return <div className="min-h-[20px] bg-[#010409]/50 px-2">&nbsp;</div>;
+    return <div className="min-h-[20px] bg-bg-deep/50 px-2">&nbsp;</div>;
   }
   return (
     <div className={`flex min-h-[20px] ${rowClass(cell.kind)}`}>
-      <span className="w-10 shrink-0 select-none px-1 text-right text-[#484f58]">
+      <span className="w-10 shrink-0 select-none px-1 text-right text-border-strong">
         {cell.line ?? ""}
       </span>
       {cell.kind === "hunk" || cell.kind === "meta" ? (
@@ -172,13 +172,13 @@ function SplitCell({
 function rowClass(kind: DiffRowKind): string {
   switch (kind) {
     case "add":
-      return "bg-[#238636]/15";
+      return "bg-success/15";
     case "del":
-      return "bg-[#da3633]/15";
+      return "bg-danger/15";
     case "hunk":
-      return "bg-[#1e3a5f]/40 text-[#8bb4f0]";
+      return "bg-primary-soft/40 text-primary-text";
     case "meta":
-      return "text-[#5c6370]";
+      return "text-text-subtle";
     default:
       return "";
   }

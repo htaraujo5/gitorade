@@ -30,7 +30,7 @@ export function TitleBar({ onFeedback }: { onFeedback: () => void }) {
   const appWin = () => getCurrentWindow();
 
   return (
-    <div className="grid h-10 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-[#2d3139] bg-[#1a1d24]">
+    <div className="grid h-10 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-border bg-bg">
       {/* Left — menus */}
       <div
         className={`flex h-full min-w-0 items-center overflow-hidden ${mac ? "pl-[76px]" : "pl-0.5"}`}
@@ -46,7 +46,7 @@ export function TitleBar({ onFeedback }: { onFeedback: () => void }) {
           data-tauri-drag-region
         >
           <img src={logo} alt="" className="h-4 w-4 object-contain" aria-hidden />
-          <span className="text-[12px] font-semibold tracking-wide text-[#e8eaed]">gitorade</span>
+          <span className="text-[12px] font-semibold tracking-wide text-text-strong">gitorade</span>
         </div>
       </div>
 
@@ -110,8 +110,8 @@ function WinBtn({
       type="button"
       title={title}
       onClick={onClick}
-      className={`flex h-full w-10 items-center justify-center text-[#9aa0ab] ${
-        danger ? "hover:bg-[#e81123] hover:text-white" : "hover:bg-[#252830] hover:text-[#e8eaed]"
+      className={`flex h-full w-10 items-center justify-center text-text-muted ${
+        danger ? "hover:bg-[#e81123] hover:text-white" : "hover:bg-surface hover:text-text-strong"
       }`}
     >
       {children}

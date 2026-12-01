@@ -179,7 +179,7 @@ export function OperationOverlay() {
                     ? "bg-success"
                     : "bg-danger"
                   : waitingSsh
-                    ? "bg-[#a371f7]/70"
+                    ? "bg-accent/70"
                     : "brand-gradient"
               }`}
               style={{
@@ -201,22 +201,22 @@ export function OperationOverlay() {
 
         {waitingSsh && sshCopy && (
           <form
-            className="mb-3 rounded-[var(--radius-sm)] border border-[#a371f7]/35 bg-[#a371f7]/8 p-3"
+            className="mb-3 rounded-[var(--radius-sm)] border border-accent/35 bg-accent/8 p-3"
             onSubmit={(e) => {
               e.preventDefault();
               void submitAskpass(false);
             }}
           >
-            <p className="text-[12px] font-medium text-[#e8eaed]">{sshCopy.title}</p>
+            <p className="text-[12px] font-medium text-text-strong">{sshCopy.title}</p>
             {sshCopy.detail && (
               <p
-                className="mt-1 truncate font-mono text-[11px] text-[#8b909a]"
+                className="mt-1 truncate font-mono text-[11px] text-text-muted"
                 title={sshCopy.detail}
               >
                 {sshCopy.detail}
               </p>
             )}
-            <label className="mt-2.5 block text-[10px] font-medium uppercase tracking-wide text-[#6b7280]">
+            <label className="mt-2.5 block text-[10px] font-medium uppercase tracking-wide text-text-subtle">
               Passphrase
               <input
                 ref={passRef}
@@ -225,10 +225,10 @@ export function OperationOverlay() {
                 value={passphrase}
                 disabled={askBusy}
                 onChange={(e) => onPassphraseChange(e.target.value)}
-                className="mt-1 h-9 w-full rounded border border-border bg-bg px-3 text-[13px] text-[#f0f1f4] outline-none focus:border-[#a371f7]"
+                className="mt-1 h-9 w-full rounded border border-border bg-bg px-3 text-[13px] text-text-strong outline-none focus:border-accent"
               />
             </label>
-            <label className="mt-2.5 flex cursor-pointer items-center gap-2 text-[12px] text-[#c8ccd4]">
+            <label className="mt-2.5 flex cursor-pointer items-center gap-2 text-[12px] text-text">
               <input
                 type="checkbox"
                 checked={dontAskAgain}
@@ -238,7 +238,7 @@ export function OperationOverlay() {
                   setDontAskAgain(checked);
                   if (keyId) rememberPassphrase(keyId, passphrase, checked);
                 }}
-                className="h-3.5 w-3.5 accent-[#a371f7]"
+                className="h-3.5 w-3.5 accent-accent"
               />
               Não perguntar novamente nesta sessão
             </label>
@@ -254,7 +254,7 @@ export function OperationOverlay() {
               <button
                 type="submit"
                 disabled={askBusy}
-                className="rounded-[var(--radius-sm)] border border-[#a371f7] bg-[#a371f7]/20 px-3 py-1.5 text-xs font-medium text-[#e8eaed] hover:bg-[#a371f7]/30"
+                className="rounded-[var(--radius-sm)] border border-accent bg-accent/20 px-3 py-1.5 text-xs font-medium text-text-strong hover:bg-accent/30"
               >
                 Confirmar
               </button>

@@ -786,3 +786,87 @@ export async function terminalSetEnabled(enabled: boolean): Promise<void> {
 export async function terminalKillAll(): Promise<void> {
   await invoke("terminal_kill_all");
 }
+
+// ---------- Plugins & Git Hooks ----------
+
+const pluginManifestSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  version: z.string(),
+  description: z.string().default(""),
+  author: z.string().default(""),
+  minAppVersion: z.string().nullable().optional(),
+  permissions: z.array(z.string()).default([]),
+  contributes: z.unknown().default({}),
+});
+
+const installedPluginInfoSchema = z.object({
+  manifest: pluginManifestSchema,
+  path: z.string(),
+});
+
+const pluginStateRecordSchema = z.object({
+  pluginId: z.string(),
+  enabled: z.boolean(),
+  configJson: z.string(),
+  grantedPermissionsJson: z.string(),
+  updatedAt: z.string(),
+});
+
+const gitHookEntrySchema = z.object({
+  name: z.string(),
+  exists: z.boolean(),
+  enabled: z.boolean(),
+  content: z.string(),
+});
+
+export type InstalledPluginInfo = z.infer<typeof installedPluginInfoSchema>;
+export type PluginStateRecord = z.infer<typeof pluginStateRecordSchema>;
+export type GitHookEntry = z.infer<typeof gitHookEntrySchema>;
+
+export async function listPlugins(): Promise<[InstalledPluginInfo[], PluginStateRecord[]]> {
+  return z
+    .tuple([z.array(installedPluginInfoSchema), z.array(pluginStateRecordSchema)])
+    .parse(await invoke("list_plugins"));
+}
+
+export async function setPluginEnabled(pluginId: string, enabled: boolean): Promise<void> {
+  await invoke("set_plugin_enabled", { pluginId, enabled });
+}
+
+export async function setPluginConfig(pluginId: string, configJson: string): Promise<void> {
+  await invoke("set_plugin_config", { pluginId, configJson });
+}
+
+export async function installPluginFolder(sourceFolder: string): Promise<InstalledPluginInfo> {
+  return installedPluginInfoSchema.parse(
+    await invoke("install_plugin_folder", { sourceFolder }),
+  );
+}
+
+export async function uninstallPlugin(pluginId: string): Promise<void> {
+  await invoke("uninstall_plugin", { pluginId });
+}
+
+export async function pluginsDir(): Promise<string> {
+  return z.string().parse(await invoke("plugins_dir"));
+}
+
+export async function listGitHooks(repositoryId: string): Promise<GitHookEntry[]> {
+  return z.array(gitHookEntrySchema).parse(await invoke("list_git_hooks", { repositoryId }));
+}
+
+export async function saveGitHook(
+  repositoryId: string,
+  hookName: string,
+  content: string,
+  enabled: boolean,
+): Promise<GitHookEntry> {
+  return gitHookEntrySchema.parse(
+    await invoke("save_git_hook", { repositoryId, hookName, content, enabled }),
+  );
+}
+
+export async function deleteGitHook(repositoryId: string, hookName: string): Promise<void> {
+  await invoke("delete_git_hook", { repositoryId, hookName });
+}

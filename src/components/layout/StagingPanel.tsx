@@ -1,9 +1,10 @@
-﻿import { useMemo, useState, type MouseEvent, type ReactNode } from "react";
+import { useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import { useAppStore } from "../../stores/appStore";
 import * as api from "../../lib/api";
 import type { FileChange } from "../../lib/api";
 import { requireDangerousConfirm } from "../../lib/dangerousConfirm";
 import { IconBranch, IconStash } from "../Icons";
+import { ConventionalCommitBar } from "../plugins/ConventionalCommitBar";
 import { ContextMenu, type ContextMenuItem } from "./ContextMenu";
 
 type ViewMode = "path" | "tree";
@@ -205,11 +206,11 @@ export function StagingPanel() {
   };
 
   return (
-    <aside className="flex w-[300px] shrink-0 flex-col border-l border-[#2d3139] bg-[#1c1f26]">
-      <div className="flex items-center justify-between gap-2 border-b border-[#2d3139] px-2.5 py-2">
-        <div className="min-w-0 text-[11px] font-normal leading-snug text-[#a0a6b0]">
-          <span className="text-[#d8dbe2]">{total.toLocaleString()}</span> file changes
-          {status?.branch ? <span className="text-[#6b7280]"> on {status.branch}</span> : null}
+    <aside className="flex w-[300px] shrink-0 flex-col border-l border-border bg-bg-secondary">
+      <div className="flex items-center justify-between gap-2 border-b border-border px-2.5 py-2">
+        <div className="min-w-0 text-[11px] font-normal leading-snug text-text-muted">
+          <span className="text-text">{total.toLocaleString()}</span> file changes
+          {status?.branch ? <span className="text-text-subtle"> on {status.branch}</span> : null}
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {total > 0 && (
@@ -218,12 +219,12 @@ export function StagingPanel() {
               disabled={busy}
               title="Descartar todas as alterações"
               onClick={() => void discardAllChanges()}
-              className="rounded border border-[#da3633]/50 px-1.5 py-0.5 text-[9px] font-medium text-[#f85149] hover:bg-[#da3633]/15 disabled:opacity-40"
+              className="rounded border border-danger/50 px-1.5 py-0.5 text-[9px] font-medium text-danger hover:bg-danger/15 disabled:opacity-40"
             >
               Discard all
             </button>
           )}
-          <div className="flex rounded border border-[#2d3139] p-px text-[9px]">
+          <div className="flex rounded border border-border p-px text-[9px]">
             <ToggleBtn active={viewMode === "path"} onClick={() => setViewMode("path")}>
               Path
             </ToggleBtn>
@@ -279,9 +280,9 @@ export function StagingPanel() {
         />
       )}
 
-      <div className="shrink-0 border-t border-[#2d3139] bg-[#171a20] p-2">
-        <div className="overflow-hidden rounded-md border border-[#2d3139] bg-[#1c1f26]">
-          <div className="flex border-b border-[#2d3139]">
+      <div className="shrink-0 border-t border-border bg-bg p-2">
+        <div className="overflow-hidden rounded-md border border-border bg-bg-secondary">
+          <div className="flex border-b border-border">
             <PanelTab
               active={mode === "commit"}
               onClick={() => setStagingPanelMode("commit")}
@@ -303,27 +304,33 @@ export function StagingPanel() {
           <div className="max-h-[280px] space-y-2 overflow-auto p-2.5">
             {mode === "commit" && (
               <>
-                <label className="flex items-center gap-1.5 text-[10px] text-[#8b909a]">
+                <label className="flex items-center gap-1.5 text-[10px] text-text-muted">
                   <input
                     type="checkbox"
                     checked={amend}
                     disabled={!repo || busy}
                     onChange={(e) => void toggleAmend(e.target.checked)}
-                    className="h-3 w-3 rounded border-[#2d3139]"
+                    className="h-3 w-3 rounded border-border"
                   />
                   Amend previous commit
                 </label>
 
-                <div className="relative overflow-hidden rounded border border-[#2d3139] bg-[#12141a]">
+                <ConventionalCommitBar
+                  commitMessage={commitMessage}
+                  onChangeMessage={setCommitMessage}
+                  disabled={!repo || busy}
+                />
+
+                <div className="relative overflow-hidden rounded border border-border bg-bg-deep">
                   <span
                     className={`pointer-events-none absolute right-2 top-2 text-[9px] tabular-nums ${
-                      summaryLen > 72 ? "text-[#e3b341]" : "text-[#5c6370]"
+                      summaryLen > 72 ? "text-warning" : "text-text-subtle"
                     }`}
                   >
                     {Math.max(0, 72 - summaryLen)}
                   </span>
                   <input
-                    className="h-9 w-full bg-transparent px-2 pr-8 text-[13px] leading-snug text-[#e8eaed] outline-none ring-0 placeholder:text-[#5c6370] focus:outline-none focus:ring-0"
+                    className="h-9 w-full bg-transparent px-2 pr-8 text-[13px] leading-snug text-text-strong outline-none ring-0 placeholder:text-text-subtle focus:outline-none focus:ring-0"
                     placeholder="Commit summary"
                     value={commitMessage}
                     disabled={!repo || busy}
@@ -331,7 +338,7 @@ export function StagingPanel() {
                     onChange={(e) => setCommitMessage(e.target.value)}
                   />
                   <textarea
-                    className="h-16 w-full resize-none bg-transparent px-2 pb-1.5 text-[11px] leading-snug text-[#e8eaed] outline-none ring-0 placeholder:text-[#5c6370] focus:outline-none focus:ring-0"
+                    className="h-16 w-full resize-none bg-transparent px-2 pb-1.5 text-[11px] leading-snug text-text-strong outline-none ring-0 placeholder:text-text-subtle focus:outline-none focus:ring-0"
                     placeholder="Description"
                     value={description}
                     disabled={!repo || busy}
@@ -343,18 +350,18 @@ export function StagingPanel() {
                   <button
                     type="button"
                     onClick={() => setOptionsOpen((v) => !v)}
-                    className="flex w-full items-center gap-1 text-[10px] text-[#8b909a] hover:text-[#c8ccd4]"
+                    className="flex w-full items-center gap-1 text-[10px] text-text-muted hover:text-text"
                   >
                     <span className="text-[8px] opacity-70">{optionsOpen ? "▾" : "▸"}</span>
                     Commit options
                   </button>
                   {optionsOpen && (
-                    <label className="mt-1.5 flex items-center gap-1.5 pl-3 text-[10px] text-[#8b909a]">
+                    <label className="mt-1.5 flex items-center gap-1.5 pl-3 text-[10px] text-text-muted">
                       <input
                         type="checkbox"
                         checked={pushAfter}
                         onChange={(e) => setPushAfter(e.target.checked)}
-                        className="h-3 w-3 rounded border-[#2d3139]"
+                        className="h-3 w-3 rounded border-border"
                       />
                       Push after committing
                     </label>
@@ -365,7 +372,7 @@ export function StagingPanel() {
                   type="button"
                   disabled={primaryDisabled}
                   onClick={() => void runCommit()}
-                  className="flex w-full items-center justify-center gap-1.5 rounded border border-[#238636] bg-[#238636]/15 py-2 text-[12px] font-medium text-[#3dd68c] hover:bg-[#238636]/25 disabled:cursor-not-allowed disabled:opacity-35"
+                  className="flex w-full items-center justify-center gap-1.5 rounded border border-success bg-success/15 py-2 text-[12px] font-medium text-branch-current hover:bg-success/25 disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   <IconBranch className="h-3.5 w-3.5" />
                   {amend
@@ -376,12 +383,12 @@ export function StagingPanel() {
                 </button>
 
                 {!activeProfile && (
-                  <p className="text-[10px] text-[#e3b341]">
+                  <p className="text-[10px] text-warning">
                     Selecione um perfil no menu do canto superior direito.
                   </p>
                 )}
                 {amend && (
-                  <p className="text-[10px] leading-snug text-[#8b909a]">
+                  <p className="text-[10px] leading-snug text-text-muted">
                     Substitui o último commit com os arquivos staged e a mensagem acima (vazia
                     mantém a atual).
                     {pushAfter ? " O push será feito com --force-with-lease." : ""}
@@ -392,16 +399,16 @@ export function StagingPanel() {
 
             {mode === "stash" && (
               <>
-                <div className="overflow-hidden rounded border border-[#2d3139] bg-[#12141a]">
+                <div className="overflow-hidden rounded border border-border bg-bg-deep">
                   <input
-                    className="h-9 w-full bg-transparent px-2 text-[13px] leading-snug text-[#e8eaed] outline-none ring-0 placeholder:text-[#5c6370] focus:outline-none focus:ring-0"
+                    className="h-9 w-full bg-transparent px-2 text-[13px] leading-snug text-text-strong outline-none ring-0 placeholder:text-text-subtle focus:outline-none focus:ring-0"
                     placeholder="Stash title"
                     value={stashMessage}
                     disabled={!canStashPush && total === 0}
                     onChange={(e) => setStashMessage(e.target.value)}
                   />
                   <textarea
-                    className="h-16 w-full resize-none bg-transparent px-2 pb-1.5 text-[11px] leading-snug text-[#e8eaed] outline-none ring-0 placeholder:text-[#5c6370] focus:outline-none focus:ring-0"
+                    className="h-16 w-full resize-none bg-transparent px-2 pb-1.5 text-[11px] leading-snug text-text-strong outline-none ring-0 placeholder:text-text-subtle focus:outline-none focus:ring-0"
                     placeholder="Description"
                     value={stashDescription}
                     disabled={!canStashPush && total === 0}
@@ -423,15 +430,15 @@ export function StagingPanel() {
                     setStashMessage("");
                     setStashDescription("");
                   }}
-                  className="flex w-full items-center justify-center gap-1.5 rounded border border-[#238636] bg-[#238636]/15 py-2 text-[12px] font-medium text-[#3dd68c] hover:bg-[#238636]/25 disabled:cursor-not-allowed disabled:opacity-35"
+                  className="flex w-full items-center justify-center gap-1.5 rounded border border-success bg-success/15 py-2 text-[12px] font-medium text-branch-current hover:bg-success/25 disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   <IconStash className="h-3.5 w-3.5" />
                   Stage Changes to Stash
                 </button>
 
-                <div className="max-h-28 overflow-auto rounded border border-[#2d3139]/80">
+                <div className="max-h-28 overflow-auto rounded border border-border/80">
                   {stash.length === 0 ? (
-                    <p className="px-2 py-2 text-[10px] text-[#5c6370]">
+                    <p className="px-2 py-2 text-[10px] text-text-subtle">
                       {total === 0
                         ? "Nenhum stash · working tree limpo"
                         : `${total} alteração(ões) prontas para stash`}
@@ -441,12 +448,12 @@ export function StagingPanel() {
                       {stash.map((entry) => (
                         <li
                           key={entry.selector}
-                          className="border-b border-[#2d3139]/50 px-2 py-1.5 last:border-0"
+                          className="border-b border-border/50 px-2 py-1.5 last:border-0"
                         >
-                          <div className="truncate text-[11px] text-[#e8eaed]">
+                          <div className="truncate text-[11px] text-text-strong">
                             {entry.message || entry.selector}
                           </div>
-                          <div className="mt-0.5 font-mono text-[9px] text-[#5c6370]">
+                          <div className="mt-0.5 font-mono text-[9px] text-text-subtle">
                             {entry.selector}
                             {entry.authoredAt ? ` · ${relativeTime(entry.authoredAt)}` : ""}
                           </div>
@@ -454,7 +461,7 @@ export function StagingPanel() {
                             <button
                               type="button"
                               disabled={busy}
-                              className="text-[10px] text-[#3d8bfd] hover:underline disabled:opacity-40"
+                              className="text-[10px] text-primary hover:underline disabled:opacity-40"
                               onClick={() => void applyStash(entry.selector, false)}
                             >
                               Apply
@@ -462,7 +469,7 @@ export function StagingPanel() {
                             <button
                               type="button"
                               disabled={busy}
-                              className="text-[10px] text-[#3d8bfd] hover:underline disabled:opacity-40"
+                              className="text-[10px] text-primary hover:underline disabled:opacity-40"
                               onClick={() => void applyStash(entry.selector, true)}
                             >
                               Pop
@@ -470,7 +477,7 @@ export function StagingPanel() {
                             <button
                               type="button"
                               disabled={busy}
-                              className="text-[10px] text-[#f85149] hover:underline disabled:opacity-40"
+                              className="text-[10px] text-danger hover:underline disabled:opacity-40"
                               onClick={async () => {
                                 if (
                                   await requireDangerousConfirm(`Remover ${entry.selector}?`, {
@@ -517,8 +524,8 @@ function PanelTab({
       onClick={onClick}
       className={`flex min-w-0 flex-1 items-center justify-center gap-1 border-b-2 px-1 py-1.5 text-[10px] font-medium ${
         active
-          ? "border-[#3d8bfd] bg-[#1e3a5f]/35 text-[#e8eaed]"
-          : "border-transparent text-[#6b7280] hover:bg-[#252830] hover:text-[#c8ccd4]"
+          ? "border-primary bg-primary-soft/35 text-text-strong"
+          : "border-transparent text-text-subtle hover:bg-surface hover:text-text"
       }`}
     >
       {children}
@@ -540,7 +547,7 @@ function ToggleBtn({
       type="button"
       onClick={onClick}
       className={`rounded px-1.5 py-0.5 ${
-        active ? "bg-[#2a2e38] text-[#e8eaed]" : "text-[#6b7280]"
+        active ? "bg-surface-hover text-text-strong" : "text-text-subtle"
       }`}
     >
       {children}
@@ -589,8 +596,8 @@ function FileSection({
   const rest = display.length - visible.length;
 
   return (
-    <div className="border-b border-[#2d3139]/80">
-      <div className="px-2.5 py-1.5 text-[9px] font-normal uppercase tracking-[0.08em] text-[#6b7280]">
+    <div className="border-b border-border/80">
+      <div className="px-2.5 py-1.5 text-[9px] font-normal uppercase tracking-[0.08em] text-text-subtle">
         {title} ({files.length.toLocaleString()})
       </div>
       {files.length > 0 && (
@@ -601,8 +608,8 @@ function FileSection({
             onClick={onAll}
             className={`w-full rounded py-1.5 text-[11px] font-normal disabled:opacity-40 ${
               allAccent === "success"
-                ? "bg-[#238636] text-white hover:bg-[#2ea043]"
-                : "border border-[#2d3139] text-[#c8ccd4] hover:bg-[#2a2e38]"
+                ? "bg-success text-white hover:bg-success-hover"
+                : "border border-border text-text hover:bg-surface-hover"
             }`}
           >
             {allLabel}
@@ -612,7 +619,7 @@ function FileSection({
               type="button"
               disabled={disabled}
               onClick={onDiscardAll}
-              className="w-full rounded border border-[#da3633]/40 py-1 text-[10px] font-medium text-[#f85149] hover:bg-[#da3633]/12 disabled:opacity-40"
+              className="w-full rounded border border-danger/40 py-1 text-[10px] font-medium text-danger hover:bg-danger/12 disabled:opacity-40"
             >
               Discard {allAccent === "success" ? "Unstaged" : "Staged"}
             </button>
@@ -620,7 +627,7 @@ function FileSection({
         </div>
       )}
       {files.length === 0 ? (
-        <p className="px-2.5 pb-2 text-[10px] text-[#5c6370]">No files</p>
+        <p className="px-2.5 pb-2 text-[10px] text-text-subtle">No files</p>
       ) : (
         <ul className="pb-1">
           {visible.map((file) => {
@@ -635,7 +642,7 @@ function FileSection({
               <li key={`${file.staged}-${file.path}`}>
                 <div
                   className={`group flex h-6 items-center gap-1 px-1.5 ${
-                    isSel ? "bg-[#1e3a5f]" : "hover:bg-[#252830]"
+                    isSel ? "bg-primary-soft" : "hover:bg-surface"
                   }`}
                   onContextMenu={(e) => onContextMenu(file, e)}
                 >
@@ -646,10 +653,10 @@ function FileSection({
                     title={file.path}
                   >
                     <StatusGlyph status={file.status} />
-                    <span className="min-w-0 truncate font-mono text-[11px] leading-none text-[#c8ccd4]">
+                    <span className="min-w-0 truncate font-mono text-[11px] leading-none text-text">
                       {viewMode === "tree" && dir ? (
                         <>
-                          <span className="text-[#5c6370]">{dir}/</span>
+                          <span className="text-text-subtle">{dir}/</span>
                           {base}
                         </>
                       ) : (
@@ -662,7 +669,7 @@ function FileSection({
                       type="button"
                       disabled={disabled}
                       title="Discard"
-                      className="invisible shrink-0 rounded px-1 text-[9px] font-medium text-[#f85149] group-hover:visible hover:bg-[#2a2e38] disabled:opacity-40"
+                      className="invisible shrink-0 rounded px-1 text-[9px] font-medium text-danger group-hover:visible hover:bg-surface-hover disabled:opacity-40"
                       onClick={() => onDiscard(file.path)}
                     >
                       ✕
@@ -672,7 +679,7 @@ function FileSection({
                     type="button"
                     disabled={disabled}
                     title={allAccent === "success" ? "Stage" : "Unstage"}
-                    className="invisible shrink-0 rounded px-1 text-[9px] font-medium text-[#3d8bfd] group-hover:visible hover:bg-[#2a2e38] disabled:opacity-40"
+                    className="invisible shrink-0 rounded px-1 text-[9px] font-medium text-primary group-hover:visible hover:bg-surface-hover disabled:opacity-40"
                     onClick={() => onOne(file.path)}
                   >
                     {allAccent === "success" ? "+" : "−"}
@@ -682,7 +689,7 @@ function FileSection({
             );
           })}
           {rest > 0 && (
-            <li className="px-2.5 py-1.5 text-[10px] text-[#5c6370]">
+            <li className="px-2.5 py-1.5 text-[10px] text-text-subtle">
               +{rest.toLocaleString()} more
             </li>
           )}
@@ -695,20 +702,20 @@ function FileSection({
 function StatusGlyph({ status }: { status: string }) {
   if (status === "added" || status === "untracked") {
     return (
-      <span className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center text-[11px] font-bold leading-none text-[#3dd68c]">
+      <span className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center text-[11px] font-bold leading-none text-branch-current">
         +
       </span>
     );
   }
   if (status === "deleted") {
     return (
-      <span className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center text-[11px] font-bold leading-none text-[#f85149]">
+      <span className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center text-[11px] font-bold leading-none text-danger">
         −
       </span>
     );
   }
   return (
-    <span className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center text-[10px] font-bold leading-none text-[#e3b341]">
+    <span className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center text-[10px] font-bold leading-none text-warning">
       /
     </span>
   );
@@ -723,8 +730,8 @@ function RemoteQuickAdd({
 }) {
   const [url, setUrl] = useState("");
   return (
-    <div className="m-2 rounded border border-[#e3b341]/30 bg-[#e3b341]/8 p-2">
-      <div className="mb-1 text-[9px] font-bold uppercase tracking-wide text-[#e3b341]">
+    <div className="m-2 rounded border border-warning/30 bg-warning/8 p-2">
+      <div className="mb-1 text-[9px] font-bold uppercase tracking-wide text-warning">
         Sem remote
       </div>
       <p className="mb-1.5 text-[10px] leading-snug text-[#a89050]">
@@ -741,7 +748,7 @@ function RemoteQuickAdd({
         }}
       >
         <input
-          className="min-w-0 flex-1 rounded border border-[#2d3139] bg-[#171a20] px-1.5 py-1 text-[10px] outline-none focus:border-[#3d8bfd]"
+          className="min-w-0 flex-1 rounded border border-border bg-bg px-1.5 py-1 text-[10px] outline-none focus:border-primary"
           placeholder="https://… ou git@…"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
@@ -749,7 +756,7 @@ function RemoteQuickAdd({
         <button
           type="submit"
           disabled={busy || !url.trim()}
-          className="rounded bg-[#e3b341] px-1.5 py-1 text-[9px] font-semibold text-black disabled:opacity-40"
+          className="rounded bg-warning px-1.5 py-1 text-[9px] font-semibold text-black disabled:opacity-40"
         >
           Add
         </button>

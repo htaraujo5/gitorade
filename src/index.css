@@ -1,30 +1,61 @@
 @import "tailwindcss";
 
 @theme {
+  --color-bg-deep: #12141a;
   --color-bg: #171a20;
   --color-bg-secondary: #1c1f26;
   --color-surface: #252830;
+  --color-surface-hover: #2a2e38;
   --color-border: #2d3139;
+  --color-border-strong: #3a3f4b;
   --color-primary: #3d8bfd;
   --color-primary-hover: #5ba0ff;
+  --color-primary-soft: #1e3a5f;
+  --color-primary-text: #8bb4f0;
   --color-accent: #a371f7;
   --color-brand-from: #6b5cff;
   --color-brand-to: #e040a0;
   --color-success: #238636;
+  --color-success-hover: #2ea043;
   --color-danger: #f85149;
   --color-warning: #e3b341;
   --color-info: #3d8bfd;
+  --color-text-strong: #e8eaed;
   --color-text: #d8dbe2;
   --color-text-muted: #8b909a;
+  --color-text-subtle: #6b7280;
   --color-branch-current: #3dd68c;
   --color-branch-secondary: #3d8bfd;
   --color-merge: #238636;
   --color-rebase: #e3b341;
+  --color-code-bg: #0d1117;
   /* Light UI type — avoid heavy weights that look "grosseiro" */
   --font-sans: "Inter", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
   --radius-sm: 3px;
   --radius-md: 5px;
+}
+
+:root {
+  --color-scrollbar: #3a3f4b;
+  --color-scrollbar-hover: #4a5060;
+  --syntax-comment: #8b949e;
+  --syntax-string: #a5d6ff;
+  --syntax-keyword: #ff7b72;
+  --syntax-number: #79c0ff;
+  --syntax-punct: #c9d1d9;
+  --syntax-tag: #7ee787;
+  --syntax-attr: #79c0ff;
+  --syntax-type: #ffa657;
+  --syntax-func: #d2a8ff;
+  --syntax-plain: #e6edf3;
+  --graph-lane-0: #3dd68c;
+  --graph-lane-1: #3d8bfd;
+  --graph-lane-2: #e3b341;
+  --graph-lane-3: #a371f7;
+  --graph-lane-4: #f778ba;
+  --graph-lane-5: #f85149;
+  --graph-lane-6: #56d4dd;
 }
 
 * {
@@ -97,10 +128,10 @@ select {
   }
 }
 
-/* Scrollbars: overlay-style on macOS, subtle dark chrome elsewhere */
+/* Scrollbars: overlay-style on macOS, theme-aware chrome elsewhere */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #3a3f4b transparent;
+  scrollbar-color: var(--color-scrollbar) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -113,14 +144,14 @@ select {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: #3a3f4b;
+  background: var(--color-scrollbar);
   border: 2px solid transparent;
   background-clip: content-box;
   border-radius: 999px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: #4a5060;
+  background: var(--color-scrollbar-hover);
   border: 2px solid transparent;
   background-clip: content-box;
 }
@@ -185,8 +216,8 @@ html[data-platform="macos"] *::-webkit-scrollbar-thumb:hover {
 
 .gk-open-ring {
   border: 2px solid transparent;
-  border-top-color: #a371f7;
-  border-right-color: #e040a0;
+  border-top-color: var(--color-brand-from);
+  border-right-color: var(--color-brand-to);
   animation: gk-spin 0.85s linear infinite;
 }
 

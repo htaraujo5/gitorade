@@ -7,6 +7,8 @@ import * as api from "../lib/api";
 import { useAppStore } from "../stores/appStore";
 import { usePrefsStore } from "../stores/prefsStore";
 import { translate, useT } from "../i18n";
+import { resolveTheme } from "../themes/engine";
+import { useThemeSync } from "../themes/useActiveTheme";
 import { IconTerminal } from "./Icons";
 
 type TerminalPayload = {
@@ -22,6 +24,7 @@ export function TerminalPanel() {
   const repositories = useAppStore((s) => s.repositories);
   const setTerminalOpen = useAppStore((s) => s.setTerminalOpen);
   const fontSize = usePrefsStore((s) => s.terminalFontSize);
+  const activeTheme = useThemeSync();
   const hostRef = useRef<HTMLDivElement>(null);
   const fitRef = useRef<FitAddon | null>(null);
   const termRef = useRef<Terminal | null>(null);
@@ -34,6 +37,12 @@ export function TerminalPanel() {
   useEffect(() => {
     if (!hostRef.current) return;
 
+    const initialTheme = resolveTheme(
+      usePrefsStore.getState().themeId,
+      usePrefsStore.getState().systemDarkThemeId,
+      usePrefsStore.getState().systemLightThemeId,
+    ).terminal;
+
     const term = new Terminal({
       cursorBlink: true,
       cursorStyle: "bar",
@@ -43,30 +52,7 @@ export function TerminalPanel() {
       fontWeight: "400",
       lineHeight: 1.35,
       letterSpacing: 0,
-      theme: {
-        background: "#0e1015",
-        foreground: "#c9cdd4",
-        cursor: "#c9cdd4",
-        cursorAccent: "#0e1015",
-        selectionBackground: "#3d8bfd55",
-        selectionForeground: "#f0f1f4",
-        black: "#0e1015",
-        red: "#f85149",
-        green: "#3dd68c",
-        yellow: "#e3b341",
-        blue: "#58a6ff",
-        magenta: "#a371f7",
-        cyan: "#56d4dd",
-        white: "#d8dbe2",
-        brightBlack: "#6b7280",
-        brightRed: "#ff7b72",
-        brightGreen: "#56d364",
-        brightYellow: "#e3b341",
-        brightBlue: "#79c0ff",
-        brightMagenta: "#d2a8ff",
-        brightCyan: "#56d4dd",
-        brightWhite: "#f0f1f4",
-      },
+      theme: initialTheme,
       allowProposedApi: true,
       scrollback: 5000,
       convertEol: true,
@@ -137,6 +123,12 @@ export function TerminalPanel() {
   }, [activeRepoId, fontSize]);
 
   useEffect(() => {
+    if (termRef.current) {
+      termRef.current.options.theme = activeTheme.terminal;
+    }
+  }, [activeTheme]);
+
+  useEffect(() => {
     const onMove = (e: MouseEvent) => {
       if (!dragRef.current) return;
       const delta = dragRef.current.startY - e.clientY;
@@ -168,31 +160,31 @@ export function TerminalPanel() {
 
   return (
     <div
-      className="flex shrink-0 flex-col border-t border-[#2d3139] bg-[#0e1015]"
-      style={{ height }}
+      className="flex shrink-0 flex-col border-t border-border"
+      style={{ height, backgroundColor: activeTheme.terminal.background }}
     >
       <div
         role="separator"
         aria-orientation="horizontal"
         aria-label={t("terminal.resize")}
-        className="group flex h-1.5 shrink-0 cursor-ns-resize items-center justify-center hover:bg-[#3d8bfd]/25"
+        className="group flex h-1.5 shrink-0 cursor-ns-resize items-center justify-center hover:bg-primary/25"
         onMouseDown={(e) => {
           dragRef.current = { startY: e.clientY, startH: height };
           document.body.style.cursor = "ns-resize";
           document.body.style.userSelect = "none";
         }}
       >
-        <span className="h-0.5 w-8 rounded-full bg-[#3a3f4b] group-hover:bg-[#3d8bfd]/70" />
+        <span className="h-0.5 w-8 rounded-full bg-border-strong group-hover:bg-primary/70" />
       </div>
 
-      <div className="flex h-8 shrink-0 items-center justify-between border-b border-[#2d3139] bg-[#161920] px-2.5">
+      <div className="flex h-8 shrink-0 items-center justify-between border-b border-border bg-bg px-2.5">
         <div className="flex min-w-0 items-center gap-2">
-          <IconTerminal className="h-3.5 w-3.5 shrink-0 text-[#6b7280]" />
-          <span className="text-[11px] font-medium text-[#c8ccd4]">{t("terminal.title")}</span>
+          <IconTerminal className="h-3.5 w-3.5 shrink-0 text-text-subtle" />
+          <span className="text-[11px] font-medium text-text">{t("terminal.title")}</span>
           {repoName && (
             <>
-              <span className="text-[#3a3f4b]">·</span>
-              <span className="truncate font-mono text-[10px] text-[#6b7280]">{repoName}</span>
+              <span className="text-border-strong">·</span>
+              <span className="truncate font-mono text-[10px] text-text-subtle">{repoName}</span>
             </>
           )}
         </div>
@@ -200,7 +192,7 @@ export function TerminalPanel() {
           type="button"
           title={t("terminal.close")}
           aria-label={t("terminal.close")}
-          className="flex h-5 w-5 items-center justify-center rounded text-[13px] leading-none text-[#6b7280] hover:bg-[#2a2e38] hover:text-[#e8eaed]"
+          className="flex h-5 w-5 items-center justify-center rounded text-[13px] leading-none text-text-subtle hover:bg-surface-hover hover:text-text-strong"
           onClick={() => setTerminalOpen(false)}
         >
           ×

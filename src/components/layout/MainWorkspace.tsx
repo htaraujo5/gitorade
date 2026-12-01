@@ -14,6 +14,7 @@ import { ConflictSidePanel } from "./ConflictSidePanel";
 import { CommitDetailsPanel } from "./CommitDetailsPanel";
 import { ConflictBanner } from "../ConflictBanner";
 import { TerminalPanel } from "../TerminalPanel";
+import { GitHooksPanel } from "../plugins/GitHooksPanel";
 
 /**
  * GitKraken-inspired workspace:
@@ -40,7 +41,7 @@ export function MainWorkspace() {
   const enableTerminal = usePrefsStore((s) => s.enableTerminal);
   if (!repo) {
     return (
-      <div className="flex flex-1 items-center justify-center p-8 text-sm text-[#8b909a]">
+      <div className="flex flex-1 items-center justify-center p-8 text-sm text-text-muted">
         {t("ws.selectRepo")}
       </div>
     );
@@ -57,19 +58,20 @@ export function MainWorkspace() {
   let center: ReactNode;
   if (workspaceTab === "branches") center = <BranchesView />;
   else if (workspaceTab === "files") center = <FilesView />;
+  else if (workspaceTab === "hooks") center = <GitHooksPanel />;
   else if (showCommitFile) center = <CommitFileView />;
   else if (workspaceTab === "changes" || showWdFile) {
     center = (
-      <div className="flex min-h-0 flex-1 flex-col bg-[#171a20]">
-        <div className="flex items-center gap-2 border-b border-[#2d3139] bg-[#1c1f26] px-3 py-1.5 text-[11px]">
+      <div className="flex min-h-0 flex-1 flex-col bg-bg">
+        <div className="flex items-center gap-2 border-b border-border bg-bg-secondary px-3 py-1.5 text-[11px]">
           <button
             type="button"
-            className="text-[#3d8bfd] hover:underline"
+            className="text-primary hover:underline"
             onClick={() => void selectFile(null)}
           >
             ← Graph
           </button>
-          <span className="truncate text-[#6b7280]">
+          <span className="truncate text-text-subtle">
             {selectedFile ? selectedFile.path : "Diff"}
           </span>
         </div>
@@ -93,7 +95,7 @@ export function MainWorkspace() {
   else right = <StagingPanel />;
 
   return (
-    <section className="flex min-h-0 min-w-0 flex-1 flex-col bg-[#171a20]">
+    <section className="flex min-h-0 min-w-0 flex-1 flex-col bg-bg">
       {!showConflictEditor && (
         <div className="shrink-0 px-2 pt-1 empty:hidden">
           <ConflictBanner />
@@ -101,15 +103,15 @@ export function MainWorkspace() {
       )}
 
       {(workspaceTab === "branches" || workspaceTab === "files") && !showConflictEditor && (
-        <div className="flex items-center gap-2 border-b border-[#2d3139] bg-[#1c1f26] px-3 py-1.5 text-[11px]">
+        <div className="flex items-center gap-2 border-b border-border bg-bg-secondary px-3 py-1.5 text-[11px]">
           <button
             type="button"
-            className="text-[#3d8bfd] hover:underline"
+            className="text-primary hover:underline"
             onClick={() => setWorkspaceTab("graph")}
           >
             ← Graph
           </button>
-          <span className="text-[#8b909a]">
+          <span className="text-text-muted">
             {workspaceTab === "branches" ? "Branches" : "Files"}
           </span>
         </div>

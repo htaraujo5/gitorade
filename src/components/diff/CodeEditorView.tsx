@@ -21,21 +21,21 @@ export function CodeEditorView({
   className = "",
 }: Props) {
   if (!text) {
-    return <div className="p-6 text-[12px] text-[#6b7280]">{emptyMessage}</div>;
+    return <div className="p-6 text-[12px] text-text-subtle">{emptyMessage}</div>;
   }
 
   const lines = text.replace(/\r\n/g, "\n").split("\n");
 
   return (
-    <div className={`min-h-0 flex-1 overflow-auto bg-[#0d1117] ${className}`} aria-label={label}>
+    <div className={`min-h-0 flex-1 overflow-auto bg-code-bg ${className}`} aria-label={label}>
       <div className="min-w-max font-mono text-[12px]" style={{ fontFamily: FONT }}>
         {lines.map((line, i) => (
           <div
             key={i}
-            className="flex hover:bg-[#161b22]/80"
+            className="flex hover:bg-bg-secondary/80"
             style={{ minHeight: 20, lineHeight: "20px" }}
           >
-            <span className="sticky left-0 w-12 shrink-0 select-none border-r border-[#21262d] bg-[#0d1117] px-2 text-right text-[11px] text-[#484f58]">
+            <span className="sticky left-0 w-12 shrink-0 select-none border-r border-surface bg-code-bg px-2 text-right text-[11px] text-border-strong">
               {i + 1}
             </span>
             <pre

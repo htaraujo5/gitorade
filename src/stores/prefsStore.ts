@@ -1,5 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { ThemeDefinition } from "../themes/schema";
+import { DEFAULT_DARK_THEME_ID, DEFAULT_LIGHT_THEME_ID } from "../themes/presets";
 
 export type WorkspaceTabSession = {
   repositoryIds: string[];
@@ -8,6 +10,12 @@ export type WorkspaceTabSession = {
 
 export type AppPrefs = {
   language: "pt-BR" | "en";
+  /** Active theme ID, or `"system"` to follow OS dark/light preference. */
+  themeId: string;
+  systemDarkThemeId: string;
+  systemLightThemeId: string;
+  /** User-imported JSON themes persisted locally. */
+  customThemes: ThemeDefinition[];
   relativeDates: boolean;
   showAvatars: boolean;
   confirmDangerous: boolean;
@@ -34,6 +42,10 @@ export type AppPrefs = {
 
 const defaults: AppPrefs = {
   language: "pt-BR",
+  themeId: DEFAULT_DARK_THEME_ID,
+  systemDarkThemeId: DEFAULT_DARK_THEME_ID,
+  systemLightThemeId: DEFAULT_LIGHT_THEME_ID,
+  customThemes: [],
   relativeDates: true,
   showAvatars: true,
   confirmDangerous: true,

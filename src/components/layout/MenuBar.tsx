@@ -201,7 +201,7 @@ export function MenuBar({ embedded = false }: { embedded?: boolean }) {
       className={
         embedded
           ? "relative z-[45] flex h-full items-center gap-0.5 px-0.5"
-          : "relative z-[45] flex h-6 shrink-0 items-center border-b border-[#2d3139] bg-[#14161c] px-1"
+          : "relative z-[45] flex h-6 shrink-0 items-center border-b border-border bg-bg-deep px-1"
       }
       role="menubar"
     >
@@ -246,8 +246,8 @@ function MenuButton({
         aria-expanded={open}
         className={`rounded px-2 py-0.5 text-[11px] leading-none ${
           open
-            ? "bg-[#2a2e38] text-[#e8eaed]"
-            : "text-[#a8adb8] hover:bg-[#252830] hover:text-[#e8eaed]"
+            ? "bg-surface-hover text-text-strong"
+            : "text-text-muted hover:bg-surface hover:text-text-strong"
         }`}
         onClick={() => (open ? onClose() : onOpen())}
         onMouseEnter={onHoverOpen}
@@ -257,11 +257,11 @@ function MenuButton({
       {open && (
         <div
           role="menu"
-          className="absolute left-0 top-full z-50 min-w-[220px] overflow-hidden rounded-md border border-[#3a3f4b] bg-[#252830] py-1 shadow-2xl shadow-black/50"
+          className="absolute left-0 top-full z-50 min-w-[220px] overflow-hidden rounded-md border border-border-strong bg-surface py-1 shadow-2xl shadow-black/50"
         >
           {items.map((item) =>
             item.separator ? (
-              <div key={item.label} className="my-1 border-t border-[#3a3f4b]" />
+              <div key={item.label} className="my-1 border-t border-border-strong" />
             ) : (
               <button
                 key={item.label}
@@ -270,8 +270,8 @@ function MenuButton({
                 disabled={item.disabled}
                 className={`flex w-full items-center justify-between gap-6 px-3 py-1.5 text-left text-[11px] disabled:opacity-35 ${
                   item.danger
-                    ? "text-[#f85149] hover:bg-[#3a2228]"
-                    : "text-[#d0d4dc] hover:bg-[#2f3440]"
+                    ? "text-danger hover:bg-[#3a2228]"
+                    : "text-text hover:bg-surface-hover"
                 }`}
                 onClick={() => {
                   if (item.disabled) return;
@@ -281,7 +281,7 @@ function MenuButton({
               >
                 <span>{item.label}</span>
                 {item.shortcut && (
-                  <span className="text-[10px] text-[#6b7280]">{item.shortcut}</span>
+                  <span className="text-[10px] text-text-subtle">{item.shortcut}</span>
                 )}
               </button>
             ),

@@ -16,7 +16,7 @@ export function BootSplash({
 
   return (
     <div
-      className="relative flex h-full min-h-0 flex-col overflow-hidden bg-[#12141a]"
+      className="relative flex h-full min-h-0 flex-col overflow-hidden bg-bg-deep"
       role="status"
       aria-live="polite"
       aria-label={message}
@@ -33,17 +33,17 @@ export function BootSplash({
           />
         </div>
         <div className="min-w-0">
-          <div className="text-[28px] font-semibold leading-none tracking-tight text-[#f0f1f4]">
+          <div className="text-[28px] font-semibold leading-none tracking-tight text-text-strong">
             Gitorade
           </div>
-          <p className="mt-2 text-[13px] leading-snug text-[#8b909a]">
+          <p className="mt-2 text-[13px] leading-snug text-text-muted">
             um cliente Git rápido e amigável para Windows, macOS e Linux
           </p>
         </div>
       </div>
-      <div className="h-1.5 w-full bg-[#1c1f26]">
+      <div className="h-1.5 w-full bg-bg-secondary">
         <div
-          className="h-full bg-gradient-to-r from-[#6b5cff] to-[#e040a0] transition-[width] duration-500 ease-out"
+          className="h-full bg-gradient-to-r from-brand-from to-brand-to transition-[width] duration-500 ease-out"
           style={{ width: `${pct * 100}%` }}
         />
       </div>

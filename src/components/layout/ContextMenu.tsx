@@ -54,12 +54,12 @@ export function ContextMenu({ x, y, items, onClose }: Props) {
     <div
       ref={ref}
       role="menu"
-      className="fixed z-[100] min-w-[220px] overflow-hidden rounded-md border border-[#3a3f4b] bg-[#252830] py-1 shadow-2xl shadow-black/50"
+      className="fixed z-[100] min-w-[220px] overflow-hidden rounded-md border border-border-strong bg-surface py-1 shadow-2xl shadow-black/50"
       style={{ left: x, top: y }}
     >
       {items.map((item, i) => {
         if (item.type === "separator") {
-          return <div key={`sep-${i}`} className="my-1 border-t border-[#3a3f4b]" />;
+          return <div key={`sep-${i}`} className="my-1 border-t border-border-strong" />;
         }
         return (
           <button
@@ -69,8 +69,8 @@ export function ContextMenu({ x, y, items, onClose }: Props) {
             disabled={item.disabled}
             className={`flex w-full items-center px-3 py-1.5 text-left text-[12px] disabled:cursor-not-allowed disabled:opacity-35 ${
               item.danger
-                ? "text-[#f85149] hover:bg-[#3a1f24]"
-                : "text-[#e8eaed] hover:bg-[#2f3440]"
+                ? "text-danger hover:bg-[#3a1f24]"
+                : "text-text-strong hover:bg-surface-hover"
             }`}
             onClick={() => {
               if (item.disabled) return;
@@ -99,13 +99,13 @@ export function ToastBanner({
     <div
       className={`flex items-start gap-2 border-b px-3 py-2 text-[11px] leading-snug ${
         kind === "error"
-          ? "border-[#f85149]/25 bg-[#2a1518] text-[#ffb4b0]"
-          : "border-[#3dd68c]/25 bg-[#12241a] text-[#9be9b0]"
+          ? "border-danger/25 bg-[#2a1518] text-danger"
+          : "border-branch-current/25 bg-[#12241a] text-[#9be9b0]"
       }`}
     >
       <span
         className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
-          kind === "error" ? "bg-[#f85149]/30 text-[#f85149]" : "bg-[#3dd68c]/25 text-[#3dd68c]"
+          kind === "error" ? "bg-danger/30 text-danger" : "bg-branch-current/25 text-branch-current"
         }`}
       >
         {kind === "error" ? "!" : "✓"}

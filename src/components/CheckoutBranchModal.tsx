@@ -35,24 +35,24 @@ export function CheckoutBranchModal() {
       aria-modal="true"
       aria-labelledby="checkout-branch-title"
     >
-      <div className="w-full max-w-[420px] rounded-xl border border-[#3a3f4b] bg-[#252830] shadow-2xl shadow-black/60">
+      <div className="w-full max-w-[420px] rounded-xl border border-border-strong bg-surface shadow-2xl shadow-black/60">
         {/* Header — logo + title + close */}
         <div className="flex items-start gap-3 px-5 pb-1 pt-4">
           <img src={logo} alt="" className="mt-0.5 h-11 w-11 shrink-0 object-contain" />
           <div className="min-w-0 flex-1 pt-0.5">
             <h2
               id="checkout-branch-title"
-              className="text-[16px] font-semibold leading-tight text-[#f0f1f4]"
+              className="text-[16px] font-semibold leading-tight text-text-strong"
             >
               Checkout Branch
             </h2>
-            <p className="mt-0.5 text-[12px] text-[#8b909a]">Switch to another branch</p>
+            <p className="mt-0.5 text-[12px] text-text-muted">Switch to another branch</p>
           </div>
           <button
             type="button"
             disabled={busy}
             onClick={cancelCheckoutPrompt}
-            className="rounded p-1 text-[16px] leading-none text-[#6b7280] hover:bg-[#2f3440] hover:text-[#e8eaed]"
+            className="rounded p-1 text-[16px] leading-none text-text-subtle hover:bg-surface-hover hover:text-text-strong"
             aria-label="Fechar"
           >
             ×
@@ -62,21 +62,21 @@ export function CheckoutBranchModal() {
         <div className="space-y-4 px-5 py-4">
           {/* Switch to */}
           <div className="flex items-center gap-2 text-[13px]">
-            <span className="w-[7.5rem] shrink-0 text-[#8b909a]">Switch to:</span>
-            <span className="inline-flex min-w-0 items-center gap-1.5 text-[#e8eaed]">
-              <IconBranch className="h-3.5 w-3.5 shrink-0 text-[#8b909a]" />
+            <span className="w-[7.5rem] shrink-0 text-text-muted">Switch to:</span>
+            <span className="inline-flex min-w-0 items-center gap-1.5 text-text-strong">
+              <IconBranch className="h-3.5 w-3.5 shrink-0 text-text-muted" />
               <span className="truncate font-medium">{prompt.target}</span>
             </span>
           </div>
 
           {/* Local changes radios */}
           <div className="flex gap-2 text-[13px]">
-            <span className="w-[7.5rem] shrink-0 pt-0.5 text-[#8b909a]">Local changes:</span>
+            <span className="w-[7.5rem] shrink-0 pt-0.5 text-text-muted">Local changes:</span>
             <div className="flex flex-col gap-2" role="radiogroup" aria-label="Local changes">
               {OPTIONS.map((opt) => (
                 <label
                   key={opt.id}
-                  className="flex cursor-pointer items-center gap-2 text-[#d0d4dc]"
+                  className="flex cursor-pointer items-center gap-2 text-text"
                 >
                   <input
                     type="radio"
@@ -84,7 +84,7 @@ export function CheckoutBranchModal() {
                     checked={mode === opt.id}
                     disabled={busy}
                     onChange={() => setMode(opt.id)}
-                    className="h-3.5 w-3.5 accent-[#3d8bfd]"
+                    className="h-3.5 w-3.5 accent-primary"
                   />
                   <span>{opt.label}</span>
                 </label>
@@ -93,7 +93,7 @@ export function CheckoutBranchModal() {
           </div>
 
           {prompt.changeCount > 0 && (
-            <p className="pl-[7.5rem] text-[11px] text-[#6b7280]">
+            <p className="pl-[7.5rem] text-[11px] text-text-subtle">
               {prompt.changeCount} alteração(ões) no working tree
             </p>
           )}
@@ -105,7 +105,7 @@ export function CheckoutBranchModal() {
             type="button"
             disabled={busy}
             onClick={() => void confirmCheckout(mode)}
-            className="h-8 min-w-[88px] rounded-md bg-[#3d8bfd] px-4 text-[12px] font-medium text-white hover:bg-[#4b93ff] disabled:opacity-40"
+            className="h-8 min-w-[88px] rounded-md bg-primary px-4 text-[12px] font-medium text-white hover:bg-[#4b93ff] disabled:opacity-40"
           >
             Checkout
           </button>
@@ -113,7 +113,7 @@ export function CheckoutBranchModal() {
             type="button"
             disabled={busy}
             onClick={cancelCheckoutPrompt}
-            className="h-8 min-w-[88px] rounded-md border border-[#3a3f4b] bg-[#2a2e38] px-4 text-[12px] text-[#d0d4dc] hover:bg-[#323640] disabled:opacity-40"
+            className="h-8 min-w-[88px] rounded-md border border-border-strong bg-surface-hover px-4 text-[12px] text-text hover:bg-border-strong disabled:opacity-40"
           >
             Cancel
           </button>

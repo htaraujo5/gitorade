@@ -24,14 +24,14 @@ export function BrandMark({ compact = false, lockup = false }: BrandMarkProps) {
         <div
           className={
             compact
-              ? "text-[16px] font-semibold tracking-tight text-[#f0f1f4]"
-              : "text-lg font-semibold tracking-tight text-[#f0f1f4]"
+              ? "text-[16px] font-semibold tracking-tight text-text-strong"
+              : "text-lg font-semibold tracking-tight text-text-strong"
           }
         >
           gitorade
         </div>
         {!compact && (
-          <div className="text-[11px] text-[#6b7280]">Seu Git. Seu fluxo. Seu jeito.</div>
+          <div className="text-[11px] text-text-subtle">Seu Git. Seu fluxo. Seu jeito.</div>
         )}
       </div>
     </div>

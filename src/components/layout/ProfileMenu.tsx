@@ -42,8 +42,8 @@ export function ProfileMenu() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className={`flex items-center gap-1.5 rounded px-1.5 py-1 text-left hover:bg-[#2a2e38] ${
-          open ? "bg-[#2a2e38]" : ""
+        className={`flex items-center gap-1.5 rounded px-1.5 py-1 text-left hover:bg-surface-hover ${
+          open ? "bg-surface-hover" : ""
         }`}
       >
         <Avatar
@@ -52,17 +52,17 @@ export function ProfileMenu() {
           src={workspace?.avatarData}
           size={22}
         />
-        <span className="max-w-[110px] truncate text-[11px] font-normal text-[#d8dbe2]">
+        <span className="max-w-[110px] truncate text-[11px] font-normal text-text">
           {workspace?.name ?? "Workspace"}
         </span>
         <ChevronDown />
       </button>
 
       {open && (
-        <div className="absolute right-0 top-[calc(100%+6px)] z-50 w-[280px] overflow-hidden rounded-md border border-[#3a3f4b] bg-[#252830] shadow-2xl shadow-black/50">
+        <div className="absolute right-0 top-[calc(100%+6px)] z-50 w-[280px] overflow-hidden rounded-md border border-border-strong bg-surface shadow-2xl shadow-black/50">
           <Section title={t("profile.workspace")}>
             {profiles.length === 0 ? (
-              <p className="px-3 py-2 text-[11px] text-[#8b909a]">
+              <p className="px-3 py-2 text-[11px] text-text-muted">
                 Nenhum perfil. Crie um em Credenciais.
               </p>
             ) : (
@@ -72,8 +72,8 @@ export function ProfileMenu() {
                   <button
                     key={p.id}
                     type="button"
-                    className={`flex w-full items-center gap-2.5 px-3 py-2 text-left hover:bg-[#2f3440] ${
-                      selected ? "bg-[#1e3a5f]" : ""
+                    className={`flex w-full items-center gap-2.5 px-3 py-2 text-left hover:bg-surface-hover ${
+                      selected ? "bg-primary-soft" : ""
                     }`}
                     onClick={() => {
                       setWorkspaceProfileId(p.id);
@@ -82,12 +82,12 @@ export function ProfileMenu() {
                   >
                     <Avatar name={p.name} email={p.email} src={p.avatarData} size={26} />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[12px] font-medium text-[#f0f1f4]">
+                      <div className="truncate text-[12px] font-medium text-text-strong">
                         {p.name}
                       </div>
-                      <div className="truncate text-[10px] text-[#8b909a]">{p.email}</div>
+                      <div className="truncate text-[10px] text-text-muted">{p.email}</div>
                     </div>
-                    {selected && <span className="text-[10px] text-[#3dd68c]">✓</span>}
+                    {selected && <span className="text-[10px] text-branch-current">✓</span>}
                   </button>
                 );
               })
@@ -96,8 +96,8 @@ export function ProfileMenu() {
 
           <Section title="Commit signature">
             <div className="px-3 py-2">
-              <div className="text-[12px] text-[#f0f1f4]">{signature?.name ?? "—"}</div>
-              <div className="truncate text-[11px] text-[#8b909a]">
+              <div className="text-[12px] text-text-strong">{signature?.name ?? "—"}</div>
+              <div className="truncate text-[11px] text-text-muted">
                 {signature?.email ?? "sem email"}
               </div>
             </div>
@@ -134,8 +134,8 @@ export function ProfileMenu() {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="border-b border-[#3a3f4b] last:border-b-0">
-      <div className="px-3 pb-1 pt-2.5 text-[10px] font-semibold uppercase tracking-wide text-[#8b909a]">
+    <div className="border-b border-border-strong last:border-b-0">
+      <div className="px-3 pb-1 pt-2.5 text-[10px] font-semibold uppercase tracking-wide text-text-muted">
         {title}
       </div>
       {children}
@@ -148,7 +148,7 @@ function MenuItem({ label, onClick }: { label: string; onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full items-center px-3 py-2 text-left text-[12px] text-[#e8eaed] hover:bg-[#2f3440]"
+      className="flex w-full items-center px-3 py-2 text-left text-[12px] text-text-strong hover:bg-surface-hover"
     >
       {label}
     </button>
@@ -173,7 +173,7 @@ function Avatar({
 
 function ChevronDown() {
   return (
-    <svg width="10" height="10" viewBox="0 0 16 16" className="text-[#8b909a]" aria-hidden>
+    <svg width="10" height="10" viewBox="0 0 16 16" className="text-text-muted" aria-hidden>
       <path fill="currentColor" d="M4 6l4 4 4-4H4z" />
     </svg>
   );

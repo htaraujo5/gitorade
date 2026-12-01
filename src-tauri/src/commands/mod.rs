@@ -934,6 +934,89 @@ pub fn exit_app(app: AppHandle) {
     app.exit(0);
 }
 
+#[tauri::command]
+pub fn list_plugins(
+    db: State<'_, Database>,
+) -> AppResult<(
+    Vec<crate::plugins::InstalledPluginInfo>,
+    Vec<crate::plugins::PluginStateRecord>,
+)> {
+    let installed = crate::plugins::discover_installed_plugins()?;
+    let states = db.list_plugin_states()?;
+    Ok((installed, states))
+}
+
+#[tauri::command]
+pub fn set_plugin_enabled(
+    db: State<'_, Database>,
+    plugin_id: String,
+    enabled: bool,
+) -> AppResult<()> {
+    db.set_plugin_enabled(&plugin_id, enabled)
+}
+
+#[tauri::command]
+pub fn set_plugin_config(
+    db: State<'_, Database>,
+    plugin_id: String,
+    config_json: String,
+) -> AppResult<()> {
+    db.set_plugin_config(&plugin_id, &config_json)
+}
+
+#[tauri::command]
+pub fn install_plugin_folder(
+    db: State<'_, Database>,
+    source_folder: String,
+) -> AppResult<crate::plugins::InstalledPluginInfo> {
+    let info = crate::plugins::install_plugin_from_folder(&source_folder)?;
+    let _ = db.set_plugin_enabled(&info.manifest.id, true);
+    Ok(info)
+}
+
+#[tauri::command]
+pub fn uninstall_plugin(db: State<'_, Database>, plugin_id: String) -> AppResult<()> {
+    crate::plugins::uninstall_plugin(&plugin_id)?;
+    let _ = db.delete_plugin_state(&plugin_id);
+    Ok(())
+}
+
+#[tauri::command]
+pub fn plugins_dir() -> AppResult<String> {
+    Ok(crate::plugins::plugins_dir()?.to_string_lossy().to_string())
+}
+
+#[tauri::command]
+pub fn list_git_hooks(
+    db: State<'_, Database>,
+    repository_id: String,
+) -> AppResult<Vec<crate::plugins::GitHookEntry>> {
+    let repo = require_repo(&db, &repository_id)?;
+    crate::plugins::list_git_hooks(std::path::Path::new(&repo.path))
+}
+
+#[tauri::command]
+pub fn save_git_hook(
+    db: State<'_, Database>,
+    repository_id: String,
+    hook_name: String,
+    content: String,
+    enabled: bool,
+) -> AppResult<crate::plugins::GitHookEntry> {
+    let repo = require_repo(&db, &repository_id)?;
+    crate::plugins::save_git_hook(std::path::Path::new(&repo.path), &hook_name, &content, enabled)
+}
+
+#[tauri::command]
+pub fn delete_git_hook(
+    db: State<'_, Database>,
+    repository_id: String,
+    hook_name: String,
+) -> AppResult<()> {
+    let repo = require_repo(&db, &repository_id)?;
+    crate::plugins::delete_git_hook(std::path::Path::new(&repo.path), &hook_name)
+}
+
 fn require_repo(db: &Database, id: &str) -> AppResult<Repository> {
     db.get_repository(id)?
         .ok_or_else(|| AppError::Message("Repositório não encontrado.".into()))

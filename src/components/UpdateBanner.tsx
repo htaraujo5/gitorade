@@ -13,17 +13,17 @@ export function UpdateBanner() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed right-4 bottom-4 z-[110] w-[320px] rounded-lg border border-[#3a3f4b] bg-[#1c1f26] shadow-2xl shadow-black/50"
+      className="fixed right-4 bottom-4 z-[110] w-[320px] rounded-lg border border-border-strong bg-bg-secondary shadow-2xl shadow-black/50"
     >
       <div className="flex items-start gap-3 px-3.5 pt-3">
-        <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#a371f7]/20 text-[12px] font-bold text-[#a371f7]">
+        <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/20 text-[12px] font-bold text-accent">
           ↑
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[13px] font-medium text-[#f0f1f4]">
+          <p className="text-[13px] font-medium text-text-strong">
             Gitorade {info.latestVersion} disponível
           </p>
-          <p className="mt-0.5 text-[11px] leading-snug text-[#8b909a]">
+          <p className="mt-0.5 text-[11px] leading-snug text-text-muted">
             {snap
               ? `Você está na ${info.currentVersion}. Atualize pelo App Center do Ubuntu.`
               : `Você está na ${info.currentVersion}.`}
@@ -31,7 +31,7 @@ export function UpdateBanner() {
         </div>
         <button
           type="button"
-          className="rounded px-1.5 text-[16px] leading-none text-[#6b7280] hover:bg-[#252830] hover:text-[#e8eaed]"
+          className="rounded px-1.5 text-[16px] leading-none text-text-subtle hover:bg-surface hover:text-text-strong"
           onClick={dismissBanner}
           aria-label="Fechar"
         >
@@ -42,7 +42,7 @@ export function UpdateBanner() {
         {(snap || info.assetName) && (
           <button
             type="button"
-            className="h-7 rounded border border-[#2d3139] px-2.5 text-[11px] text-[#c8ccd4] hover:bg-[#252830]"
+            className="h-7 rounded border border-border px-2.5 text-[11px] text-text hover:bg-surface"
             onClick={openDetails}
           >
             Novidades
@@ -50,7 +50,7 @@ export function UpdateBanner() {
         )}
         <button
           type="button"
-          className="h-7 rounded border border-[#a371f7] bg-[#a371f7]/15 px-3 text-[11px] font-medium text-[#e8eaed] hover:bg-[#a371f7]/25"
+          className="h-7 rounded border border-accent bg-accent/15 px-3 text-[11px] font-medium text-text-strong hover:bg-accent/25"
           onClick={() => void update()}
         >
           {primary}

@@ -54,11 +54,11 @@ export function FileInspectorModal() {
       onClick={close}
     >
       <div
-        className="flex h-[min(760px,90vh)] w-[min(1100px,95vw)] flex-col overflow-hidden rounded-lg border border-[#3a3f4b] bg-[#1c1f26] shadow-2xl shadow-black/50"
+        className="flex h-[min(760px,90vh)] w-[min(1100px,95vw)] flex-col overflow-hidden rounded-lg border border-border-strong bg-bg-secondary shadow-2xl shadow-black/50"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-[#2d3139] px-4 py-2.5">
-          <div className="flex rounded border border-[#2d3139] p-px text-[11px]">
+        <div className="flex items-center gap-3 border-b border-border px-4 py-2.5">
+          <div className="flex rounded border border-border p-px text-[11px]">
             {(["history", "blame"] as const).map((m) => (
               <button
                 key={m}
@@ -66,8 +66,8 @@ export function FileInspectorModal() {
                 onClick={() => open(inspector.path, { rev: inspector.rev, mode: m })}
                 className={`rounded px-2.5 py-1 ${
                   inspector.mode === m
-                    ? "bg-[#a371f7]/20 text-[#e8eaed]"
-                    : "text-[#8b909a] hover:text-[#e8eaed]"
+                    ? "bg-accent/20 text-text-strong"
+                    : "text-text-muted hover:text-text-strong"
                 }`}
               >
                 {m === "history" ? "Histórico" : "Blame"}
@@ -76,17 +76,17 @@ export function FileInspectorModal() {
           </div>
           <h2
             id="gitorade-inspector-title"
-            className="min-w-0 flex-1 truncate font-mono text-[12px] text-[#e8eaed]"
+            className="min-w-0 flex-1 truncate font-mono text-[12px] text-text-strong"
             title={inspector.path}
           >
             {inspector.path}
             {inspector.mode === "blame" && inspector.rev ? (
-              <span className="text-[#6b7280]"> @ {inspector.rev.slice(0, 7)}</span>
+              <span className="text-text-subtle"> @ {inspector.rev.slice(0, 7)}</span>
             ) : null}
           </h2>
           <button
             type="button"
-            className="rounded px-1.5 text-[18px] leading-none text-[#6b7280] hover:bg-[#252830] hover:text-[#e8eaed]"
+            className="rounded px-1.5 text-[18px] leading-none text-text-subtle hover:bg-surface hover:text-text-strong"
             onClick={close}
             aria-label="Fechar"
           >
@@ -167,11 +167,11 @@ function HistoryPane({
 
   return (
     <div className="flex min-h-0 flex-1">
-      <ul className="w-[340px] shrink-0 overflow-auto border-r border-[#2d3139]">
-        {list.loading && <li className="px-3 py-3 text-[12px] text-[#6b7280]">Carregando…</li>}
-        {list.error && <li className="px-3 py-3 text-[12px] text-[#f85149]">{list.error}</li>}
+      <ul className="w-[340px] shrink-0 overflow-auto border-r border-border">
+        {list.loading && <li className="px-3 py-3 text-[12px] text-text-subtle">Carregando…</li>}
+        {list.error && <li className="px-3 py-3 text-[12px] text-danger">{list.error}</li>}
         {!list.loading && !list.error && list.data.length === 0 && (
-          <li className="px-3 py-3 text-[12px] text-[#6b7280]">Nenhum commit para este arquivo.</li>
+          <li className="px-3 py-3 text-[12px] text-text-subtle">Nenhum commit para este arquivo.</li>
         )}
         {list.data.map((entry) => {
           const active = selected?.hash === entry.hash;
@@ -180,19 +180,19 @@ function HistoryPane({
               <button
                 type="button"
                 onClick={() => setSelected(entry)}
-                className={`block w-full border-b border-[#2d3139]/60 px-3 py-2 text-left ${
-                  active ? "bg-[#1e3a5f]" : "hover:bg-[#252830]"
+                className={`block w-full border-b border-border/60 px-3 py-2 text-left ${
+                  active ? "bg-primary-soft" : "hover:bg-surface"
                 }`}
               >
-                <div className="truncate text-[12px] text-[#e8eaed]">{entry.subject}</div>
-                <div className="mt-0.5 flex items-center gap-2 text-[10px] text-[#6b7280]">
-                  <span className="font-mono text-[#a371f7]">{entry.shortHash}</span>
+                <div className="truncate text-[12px] text-text-strong">{entry.subject}</div>
+                <div className="mt-0.5 flex items-center gap-2 text-[10px] text-text-subtle">
+                  <span className="font-mono text-accent">{entry.shortHash}</span>
                   <span className="truncate">{entry.authorName}</span>
                   <span className="ml-auto shrink-0">{shortDate(entry.authoredAt)}</span>
                   <span className="shrink-0 font-mono">{entry.status.charAt(0) || "M"}</span>
                 </div>
                 {entry.path !== path && (
-                  <div className="mt-0.5 truncate font-mono text-[10px] text-[#5c6370]">
+                  <div className="mt-0.5 truncate font-mono text-[10px] text-text-subtle">
                     {entry.path}
                   </div>
                 )}
@@ -204,13 +204,13 @@ function HistoryPane({
 
       <div className="flex min-w-0 flex-1 flex-col">
         {selected && (
-          <div className="flex items-center gap-2 border-b border-[#2d3139] px-3 py-1.5 text-[11px]">
-            <span className="font-mono text-[#a371f7]">{selected.shortHash}</span>
-            <span className="min-w-0 flex-1 truncate text-[#c8ccd4]">{selected.subject}</span>
+          <div className="flex items-center gap-2 border-b border-border px-3 py-1.5 text-[11px]">
+            <span className="font-mono text-accent">{selected.shortHash}</span>
+            <span className="min-w-0 flex-1 truncate text-text">{selected.subject}</span>
             {!selected.status.startsWith("D") && (
               <button
                 type="button"
-                className="rounded border border-[#2d3139] px-2 py-0.5 text-[#c8ccd4] hover:bg-[#252830]"
+                className="rounded border border-border px-2 py-0.5 text-text hover:bg-surface"
                 onClick={() => onBlameAt(selected.hash, selected.path)}
               >
                 Blame nesta versão
@@ -218,20 +218,20 @@ function HistoryPane({
             )}
             <button
               type="button"
-              className="rounded border border-[#2d3139] px-2 py-0.5 text-[#c8ccd4] hover:bg-[#252830]"
+              className="rounded border border-border px-2 py-0.5 text-text hover:bg-surface"
               onClick={() => onGoToCommit(selected.hash)}
             >
               Ver no grafo
             </button>
           </div>
         )}
-        <div className="min-h-0 flex-1 overflow-auto bg-[#0d1117]">
+        <div className="min-h-0 flex-1 overflow-auto bg-code-bg">
           {diff.loading ? (
-            <p className="p-4 text-[12px] text-[#6b7280]">Carregando diff…</p>
+            <p className="p-4 text-[12px] text-text-subtle">Carregando diff…</p>
           ) : diff.error ? (
-            <p className="p-4 text-[12px] text-[#f85149]">{diff.error}</p>
+            <p className="p-4 text-[12px] text-danger">{diff.error}</p>
           ) : !selected ? null : diff.data.trim() === "" ? (
-            <p className="p-4 text-[12px] text-[#6b7280]">Sem diff textual (arquivo binário?).</p>
+            <p className="p-4 text-[12px] text-text-subtle">Sem diff textual (arquivo binário?).</p>
           ) : (
             <UnifiedView rows={rows} />
           )}
@@ -269,45 +269,45 @@ function BlamePane({
     };
   }, [repoId, path, rev]);
 
-  if (state.loading) return <p className="p-4 text-[12px] text-[#6b7280]">Carregando blame…</p>;
-  if (state.error) return <p className="p-4 text-[12px] text-[#f85149]">{state.error}</p>;
+  if (state.loading) return <p className="p-4 text-[12px] text-text-subtle">Carregando blame…</p>;
+  if (state.error) return <p className="p-4 text-[12px] text-danger">{state.error}</p>;
   if (state.data.length === 0) {
-    return <p className="p-4 text-[12px] text-[#6b7280]">Arquivo vazio.</p>;
+    return <p className="p-4 text-[12px] text-text-subtle">Arquivo vazio.</p>;
   }
 
   return (
-    <div className="min-h-0 flex-1 overflow-auto bg-[#0d1117] font-mono text-[12px] leading-5">
+    <div className="min-h-0 flex-1 overflow-auto bg-code-bg font-mono text-[12px] leading-5">
       {state.data.map((line, i) => {
         const first = i === 0 || state.data[i - 1].hash !== line.hash;
         const uncommitted = /^0+$/.test(line.hash);
         return (
           <div
             key={line.line}
-            className={`flex ${first && i > 0 ? "border-t border-[#2d3139]/70" : ""}`}
+            className={`flex ${first && i > 0 ? "border-t border-border/70" : ""}`}
           >
-            <div className="w-[300px] shrink-0 truncate border-r border-[#2d3139] px-2 text-[11px]">
+            <div className="w-[300px] shrink-0 truncate border-r border-border px-2 text-[11px]">
               {first ? (
                 <button
                   type="button"
                   disabled={uncommitted}
                   onClick={() => onGoToCommit(line.hash)}
                   title={`${line.summary}\n${line.authorName} <${line.authorEmail}>\n${line.authoredAt}`}
-                  className="flex w-full items-center gap-2 text-left hover:text-[#e8eaed] disabled:cursor-default"
+                  className="flex w-full items-center gap-2 text-left hover:text-text-strong disabled:cursor-default"
                 >
-                  <span className={uncommitted ? "text-[#e3b341]" : "text-[#a371f7]"}>
+                  <span className={uncommitted ? "text-warning" : "text-accent"}>
                     {uncommitted ? "working" : line.shortHash}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-[#8b909a]">{line.authorName}</span>
-                  <span className="shrink-0 text-[#5c6370]">
+                  <span className="min-w-0 flex-1 truncate text-text-muted">{line.authorName}</span>
+                  <span className="shrink-0 text-text-subtle">
                     {uncommitted ? "" : shortDate(line.authoredAt)}
                   </span>
                 </button>
               ) : null}
             </div>
-            <span className="w-12 shrink-0 select-none px-2 text-right text-[#484f58]">
+            <span className="w-12 shrink-0 select-none px-2 text-right text-border-strong">
               {line.line}
             </span>
-            <span className="min-w-0 flex-1 whitespace-pre pr-4 text-[#c8ccd4]">
+            <span className="min-w-0 flex-1 whitespace-pre pr-4 text-text">
               {line.content || " "}
             </span>
           </div>

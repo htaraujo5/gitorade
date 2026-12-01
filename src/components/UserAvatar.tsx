@@ -83,7 +83,7 @@ export function UserAvatar({
     <span
       title={tip}
       className={`inline-flex shrink-0 items-center justify-center font-medium text-white ${shape} ${
-        gradientFallback ? "bg-gradient-to-br from-[#6b5cff] to-[#e040a0] font-semibold" : ""
+        gradientFallback ? "bg-gradient-to-br from-brand-from to-brand-to font-semibold" : ""
       } ${className}`}
       style={{
         width: size,
