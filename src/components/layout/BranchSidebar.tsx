@@ -3,7 +3,14 @@ import { useAppStore } from "../../stores/appStore";
 import { promptText } from "../../stores/dialogStore";
 import { validateRefName } from "../../lib/refName";
 import { useT } from "../../i18n";
-import { IconBranch, IconCloud, IconGithub, IconLaptop, IconTag } from "../Icons";
+import {
+  IconBranch,
+  IconChevronRight,
+  IconCloud,
+  IconGithub,
+  IconLaptop,
+  IconTag,
+} from "../Icons";
 import { ContextMenu, type ContextMenuItem } from "./ContextMenu";
 import { buildBranchTree, type BranchTreeNode } from "../../lib/branchTree";
 import { remotesLookLikeGithub } from "../../lib/refDecorate";
@@ -700,12 +707,11 @@ function rowPad(depth: number): number {
 
 function Chevron({ open }: { open: boolean }) {
   return (
-    <span
-      className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center text-[10px] font-bold leading-none text-text-muted"
-      aria-hidden
-    >
-      {open ? "▾" : "▸"}
-    </span>
+    <IconChevronRight
+      className={`h-4 w-4 shrink-0 text-text-muted transition-transform duration-200 ${
+        open ? "rotate-90 text-text" : ""
+      }`}
+    />
   );
 }
 
@@ -803,7 +809,7 @@ function BranchRow({
         if (source && source !== name) onDrop?.(source);
       }}
       title={name}
-      className={`flex h-6 w-full items-center gap-1.5 text-left text-[11px] font-normal ${
+      className={`flex h-6 w-full items-center gap-1.5 text-left text-[11px] font-normal transition-colors duration-150 ${
         busy ? "cursor-wait opacity-60" : ""
       } ${
         dragOver
@@ -862,7 +868,9 @@ function Group({
         </button>
         {action}
       </div>
-      {open && children}
+      <div className="gk-collapse" data-open={open ? "true" : "false"}>
+        <div>{children}</div>
+      </div>
     </div>
   );
 }

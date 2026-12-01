@@ -54,7 +54,7 @@ export function ContextMenu({ x, y, items, onClose }: Props) {
     <div
       ref={ref}
       role="menu"
-      className="fixed z-[100] min-w-[220px] overflow-hidden rounded-md border border-border-strong bg-surface py-1 shadow-2xl shadow-black/50"
+      className="gk-pop fixed z-[100] min-w-[220px] overflow-hidden rounded-md border border-border-strong bg-surface py-1 shadow-2xl shadow-black/50"
       style={{ left: x, top: y }}
     >
       {items.map((item, i) => {

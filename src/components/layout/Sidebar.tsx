@@ -94,13 +94,18 @@ function NavItem({
       type="button"
       onClick={onClick}
       aria-current={active ? "page" : undefined}
-      className={`flex w-full items-center gap-2.5 rounded px-2.5 py-2 text-left transition ${
+      className={`group relative flex w-full items-center gap-2.5 rounded px-2.5 py-2 text-left transition-all duration-150 ${
         active
           ? "bg-primary-soft text-text-strong"
-          : "text-text-muted hover:bg-surface hover:text-text"
+          : "text-text-muted hover:translate-x-0.5 hover:bg-surface hover:text-text"
       }`}
     >
-      <span className="shrink-0 opacity-90">{icon}</span>
+      {active && (
+        <span className="absolute bottom-1.5 left-0 top-1.5 w-0.5 rounded-r bg-primary" />
+      )}
+      <span className="shrink-0 opacity-90 transition-transform duration-150 group-hover:scale-110">
+        {icon}
+      </span>
       {label}
     </button>
   );

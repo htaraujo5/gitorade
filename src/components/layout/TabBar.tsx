@@ -75,7 +75,7 @@ function ShellTabChip({
 }) {
   return (
     <div
-      className={`group flex max-w-[180px] items-stretch ${
+      className={`group flex max-w-[180px] items-stretch transition-colors duration-150 ${
         active
           ? "border-b-2 border-primary bg-bg-secondary text-text-strong"
           : "border-b-2 border-transparent text-text-muted hover:bg-bg hover:text-text"

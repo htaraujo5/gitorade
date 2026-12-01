@@ -5,14 +5,15 @@ import { usePluginStore } from "../../stores/pluginStore";
 import { PLUGIN_GIT_HOOKS, PLUGIN_REPO_INSIGHTS } from "../../plugins/builtin";
 import { usePrimaryRemoteHost } from "../plugins/RemoteHubActions";
 import {
-  IconAbout,
   IconBranch,
-  IconCloud,
+  IconChevronRight,
   IconCommit,
   IconFetch,
+  IconHook,
+  IconInsights,
   IconMerge,
-  IconPlugins,
   IconPull,
+  IconPullRequest,
   IconPush,
   IconRefresh,
   IconSearch,
@@ -90,7 +91,7 @@ export function RepoToolbar() {
               />
             }
           />
-          <span className="mb-1 text-[10px] leading-none text-text-subtle">›</span>
+          <IconChevronRight className="mb-1 h-3.5 w-3.5 text-text-subtle" />
           <Breadcrumb
             label="branch"
             value={
@@ -217,7 +218,7 @@ export function RepoToolbar() {
           {hooksPluginEnabled && (
             <Tool
               label="Hooks"
-              icon={<IconPlugins className="h-5 w-5" />}
+              icon={<IconHook className="h-5 w-5" />}
               disabled={disabled}
               active={workspaceTab === "hooks"}
               onClick={() => setWorkspaceTab(workspaceTab === "hooks" ? "graph" : "hooks")}
@@ -226,7 +227,7 @@ export function RepoToolbar() {
           {insightsPluginEnabled && (
             <Tool
               label="Insights"
-              icon={<IconAbout className="h-5 w-5" />}
+              icon={<IconInsights className="h-5 w-5" />}
               disabled={disabled}
               active={workspaceTab === "insights"}
               onClick={() => setWorkspaceTab(workspaceTab === "insights" ? "graph" : "insights")}
@@ -235,7 +236,7 @@ export function RepoToolbar() {
           {remoteHost && (
             <Tool
               label={remoteHost.provider === "gitlab" ? "MR" : "PR"}
-              icon={<IconCloud className="h-5 w-5" />}
+              icon={<IconPullRequest className="h-5 w-5" />}
               disabled={disabled || !branch || detached}
               onClick={() => {
                 if (branch) void openUrl(remoteHost.compareBranchUrl(branch));
@@ -341,17 +342,17 @@ function HeaderSelect({
       >
         <span className={`min-w-0 truncate text-[11px] font-normal ${tone}`}>{display}</span>
         <svg
-          width="10"
-          height="10"
+          width="14"
+          height="14"
           viewBox="0 0 16 16"
           fill="none"
-          className={`shrink-0 ${chevron}`}
+          className={`shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""} ${chevron}`}
           aria-hidden
         >
           <path
             d="M4 6l4 4 4-4"
             stroke="currentColor"
-            strokeWidth="1.5"
+            strokeWidth="1.75"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -360,7 +361,7 @@ function HeaderSelect({
 
       {open && (
         <div
-          className="absolute left-0 top-[calc(100%+4px)] z-[60] max-h-64 min-w-[160px] overflow-auto rounded-md border border-border-strong bg-surface py-1 shadow-2xl shadow-black/50"
+          className="gk-pop absolute left-0 top-[calc(100%+4px)] z-[60] max-h-64 min-w-[160px] overflow-auto rounded-md border border-border-strong bg-surface py-1 shadow-2xl shadow-black/50"
           style={{ width: Math.max(maxWidth, 180) }}
         >
           {options.length === 0 ? (
@@ -413,16 +414,21 @@ function Tool({
       disabled={disabled}
       onClick={onClick}
       title={label}
-      className={`flex w-[50px] flex-col items-center justify-center gap-0.5 rounded px-0.5 py-1 transition disabled:cursor-not-allowed disabled:opacity-28 ${
+      className={`group relative flex w-[50px] flex-col items-center justify-center gap-0.5 rounded px-0.5 py-1 transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-28 ${
         active
-          ? "bg-surface-hover text-text"
-          : "text-text-muted hover:bg-surface-hover hover:text-text"
+          ? "bg-surface-hover text-text-strong"
+          : "text-text-muted hover:bg-surface-hover hover:text-text-strong"
       }`}
     >
-      <span className="text-[8px] font-normal leading-none tracking-[0.04em] text-text-muted">
+      <span className="text-[8px] font-normal leading-none tracking-[0.04em] text-text-muted transition-colors group-hover:text-text">
         {label}
       </span>
-      <span className="leading-none">{icon}</span>
+      <span className="leading-none transition-transform duration-150 group-hover:scale-110">
+        {icon}
+      </span>
+      {active && (
+        <span className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full bg-primary" />
+      )}
     </button>
   );
 }

@@ -160,7 +160,7 @@ export function TerminalPanel() {
 
   return (
     <div
-      className="flex shrink-0 flex-col border-t border-border"
+      className="gk-panel-up flex shrink-0 flex-col border-t border-border"
       style={{ height, backgroundColor: activeTheme.terminal.background }}
     >
       <div

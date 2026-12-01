@@ -202,7 +202,7 @@ function ThemeCard({
 
   return (
     <div
-      className={`group relative flex flex-col rounded border p-1.5 transition ${
+      className={`gk-card-hover group relative flex flex-col rounded border p-1.5 ${
         selected
           ? "border-primary bg-primary-soft/30 ring-1 ring-primary"
           : "border-border bg-bg hover:border-border-strong"

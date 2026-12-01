@@ -10,6 +10,7 @@ import {
   IconAbout,
   IconCredentials,
   IconKey,
+  IconPalette,
   IconPlugins,
   IconSettings,
   IconTerminal,
@@ -27,7 +28,7 @@ const sectionDefs: { id: SectionId; labelKey: MessageKey; icon: ReactNode }[] = 
   {
     id: "appearance",
     labelKey: "settings.section.appearance",
-    icon: <IconAbout className="h-3.5 w-3.5" />,
+    icon: <IconPalette className="h-3.5 w-3.5" />,
   },
   { id: "git", labelKey: "settings.section.git", icon: <IconSettings className="h-3.5 w-3.5" /> },
   {
@@ -82,10 +83,10 @@ export function SettingsPage({ initialSection = "general" }: { initialSection?: 
               key={s.id}
               type="button"
               onClick={() => setSection(s.id)}
-              className={`flex w-full items-center gap-1.5 rounded px-2 py-1 text-left text-[11px] leading-tight ${
+              className={`flex w-full items-center gap-1.5 rounded px-2 py-1 text-left text-[11px] leading-tight transition-all duration-150 ${
                 section === s.id
                   ? "bg-primary-soft text-text-strong"
-                  : "text-text-muted hover:bg-surface hover:text-text"
+                  : "text-text-muted hover:translate-x-0.5 hover:bg-surface hover:text-text"
               }`}
             >
               <span className="shrink-0 opacity-80">{s.icon}</span>
@@ -116,7 +117,7 @@ export function SettingsPage({ initialSection = "general" }: { initialSection?: 
             {t("common.saved")}
           </span>
         </div>
-        <div className="mx-auto max-w-xl space-y-3.5">
+        <div key={section} className="gk-fade-slide mx-auto max-w-xl space-y-3.5">
           {section === "general" && (
             <>
               <Header title={t("settings.general.title")} desc={t("settings.general.desc")} />

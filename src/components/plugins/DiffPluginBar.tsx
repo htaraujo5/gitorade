@@ -151,7 +151,7 @@ export function DiffPluginBar({
       </div>
 
       {showFindings && findings.length > 0 && (
-        <div className="rounded border border-warning/40 bg-bg-secondary p-2 text-[10px]">
+        <div className="gk-fade-slide rounded border border-warning/40 bg-bg-secondary p-2 text-[10px]">
           <div className="mb-1 font-medium text-text-strong">
             Diff Guard — alertas nas linhas adicionadas (+)
           </div>
@@ -183,7 +183,7 @@ export function DiffPluginBar({
       )}
 
       {aiReview && (
-        <div className="rounded border border-accent/35 bg-bg-secondary p-2.5 text-[11px] leading-relaxed text-text">
+        <div className="gk-fade-slide rounded border border-accent/35 bg-bg-secondary p-2.5 text-[11px] leading-relaxed text-text">
           <div className="mb-1 flex items-center justify-between text-[10px] font-medium uppercase tracking-wide text-accent">
             <span>Revisão IA · {ai.config.model}</span>
             <button

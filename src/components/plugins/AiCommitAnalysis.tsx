@@ -50,7 +50,7 @@ export function AiCommitAnalysis({ commitHash }: { commitHash: string }) {
       )}
 
       {analysis && (
-        <div className="rounded border border-accent/30 bg-bg p-2 text-[10px] leading-relaxed text-text">
+        <div className="gk-fade-slide rounded border border-accent/30 bg-bg p-2 text-[10px] leading-relaxed text-text">
           <div className="mb-1 flex items-center justify-between text-[9px] font-medium uppercase tracking-wide text-accent">
             <span>Análise IA ({config.model})</span>
             <button

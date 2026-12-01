@@ -95,7 +95,7 @@ export function GitHooksPanel() {
   const selected = hooks.find((h) => h.name === selectedName);
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col bg-bg">
+    <div className="gk-fade-slide flex min-h-0 flex-1 flex-col bg-bg">
       <div className="flex items-center justify-between gap-2 border-b border-border bg-bg-secondary px-3 py-1.5 text-[11px]">
         <div className="flex items-center gap-2">
           <button

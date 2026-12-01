@@ -171,7 +171,7 @@ export function PluginsManager() {
             return (
               <div
                 key={plugin.id}
-                className="rounded border border-border bg-bg-secondary p-3 transition"
+                className="gk-card-hover rounded border border-border bg-bg-secondary p-3"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
@@ -255,16 +255,22 @@ export function PluginsManager() {
                 )}
 
                 {/* Dynamic settings form */}
-                {isExpanded && hasSettings && (
-                  <div className="mt-2.5 space-y-2 rounded border border-border bg-bg p-2.5">
-                    {plugin.settingsSchema!.map((field) => (
-                      <PluginSettingRow
-                        key={field.key}
-                        field={field}
-                        value={plugin.config[field.key] ?? field.defaultValue}
-                        onChange={(val) => void updatePluginConfig(plugin.id, { [field.key]: val })}
-                      />
-                    ))}
+                {hasSettings && (
+                  <div className="gk-collapse" data-open={isExpanded ? "true" : "false"}>
+                    <div>
+                      <div className="mt-2.5 space-y-2 rounded border border-border bg-bg p-2.5">
+                        {plugin.settingsSchema!.map((field) => (
+                          <PluginSettingRow
+                            key={field.key}
+                            field={field}
+                            value={plugin.config[field.key] ?? field.defaultValue}
+                            onChange={(val) =>
+                              void updatePluginConfig(plugin.id, { [field.key]: val })
+                            }
+                          />
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>

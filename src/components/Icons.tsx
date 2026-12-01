@@ -290,3 +290,60 @@ export function IconClose({ className }: IconProps) {
     </svg>
   );
 }
+
+export function IconChevronRight({ className }: IconProps) {
+  return (
+    <svg className={iconClass(className)} {...svgProps} strokeWidth={2}>
+      <path d="m9 6 6 6-6 6" />
+    </svg>
+  );
+}
+
+export function IconChevronDown({ className }: IconProps) {
+  return (
+    <svg className={iconClass(className)} {...svgProps} strokeWidth={2}>
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
+export function IconPalette({ className }: IconProps) {
+  return (
+    <svg className={iconClass(className)} {...svgProps}>
+      <path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H12a2 2 0 0 1-2-2v-.5A2.5 2.5 0 0 1 12.5 11H16a5 5 0 0 0 5-5 9 9 0 0 0-9-3Z" />
+      <circle cx="7.5" cy="11.5" r="1" fill="currentColor" stroke="none" />
+      <circle cx="10.5" cy="7.5" r="1" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="7.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+export function IconInsights({ className }: IconProps) {
+  return (
+    <svg className={iconClass(className)} {...svgProps}>
+      <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+    </svg>
+  );
+}
+
+export function IconPullRequest({ className }: IconProps) {
+  return (
+    <svg className={iconClass(className)} {...svgProps}>
+      <circle cx="6" cy="6" r="2.5" />
+      <circle cx="6" cy="18" r="2.5" />
+      <circle cx="18" cy="18" r="2.5" />
+      <path d="M6 8.5v7M14 6h2a2 2 0 0 1 2 2v7.5" />
+      <path d="m15.5 3.5-2.5 2.5 2.5 2.5" />
+    </svg>
+  );
+}
+
+export function IconHook({ className }: IconProps) {
+  return (
+    <svg className={iconClass(className)} {...svgProps}>
+      <circle cx="12" cy="5.5" r="2.5" />
+      <path d="M12 8v7.5a3.5 3.5 0 1 1-7 0V14" />
+      <path d="m3.5 15.5 1.5-2 1.5 2" />
+    </svg>
+  );
+}

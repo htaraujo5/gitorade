@@ -3,7 +3,7 @@ import { useAppStore } from "../../stores/appStore";
 import * as api from "../../lib/api";
 import type { FileChange } from "../../lib/api";
 import { requireDangerousConfirm } from "../../lib/dangerousConfirm";
-import { IconBranch, IconStash } from "../Icons";
+import { IconBranch, IconChevronRight, IconStash } from "../Icons";
 import { ConventionalCommitBar } from "../plugins/ConventionalCommitBar";
 import { AiCommitButton } from "../plugins/AiCommitButton";
 import { ContextMenu, type ContextMenuItem } from "./ContextMenu";
@@ -360,22 +360,28 @@ export function StagingPanel() {
                   <button
                     type="button"
                     onClick={() => setOptionsOpen((v) => !v)}
-                    className="flex w-full items-center gap-1 text-[10px] text-text-muted hover:text-text"
+                    className="flex w-full items-center gap-1 text-[10px] text-text-muted transition-colors hover:text-text"
                   >
-                    <span className="text-[8px] opacity-70">{optionsOpen ? "▾" : "▸"}</span>
+                    <IconChevronRight
+                      className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                        optionsOpen ? "rotate-90 text-text" : ""
+                      }`}
+                    />
                     Commit options
                   </button>
-                  {optionsOpen && (
-                    <label className="mt-1.5 flex items-center gap-1.5 pl-3 text-[10px] text-text-muted">
-                      <input
-                        type="checkbox"
-                        checked={pushAfter}
-                        onChange={(e) => setPushAfter(e.target.checked)}
-                        className="h-3 w-3 rounded border-border"
-                      />
-                      Push after committing
-                    </label>
-                  )}
+                  <div className="gk-collapse" data-open={optionsOpen ? "true" : "false"}>
+                    <div>
+                      <label className="mt-1.5 flex items-center gap-1.5 pl-4 text-[10px] text-text-muted">
+                        <input
+                          type="checkbox"
+                          checked={pushAfter}
+                          onChange={(e) => setPushAfter(e.target.checked)}
+                          className="h-3 w-3 rounded border-border"
+                        />
+                        Push after committing
+                      </label>
+                    </div>
+                  </div>
                 </div>
 
                 <button
