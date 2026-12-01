@@ -278,8 +278,7 @@ export function parseRemoteHost(remoteUrl: string | null | undefined): RemoteHos
       label: "Bitbucket",
       webUrl: base,
       commitUrl: (hash) => `${base}/commits/${encodeURIComponent(hash)}`,
-      compareBranchUrl: (branch) =>
-        `${base}/pull-requests/new?source=${encodeURIComponent(branch)}`,
+      compareBranchUrl: (branch) => `${base}/pull-requests/new?source=${encodeURIComponent(branch)}`,
     };
   }
 

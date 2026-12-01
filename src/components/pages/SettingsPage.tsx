@@ -370,7 +370,7 @@ function SshSection() {
     setNotice(
       normalized
         ? `Chave associada a ${profile.name}`
-        : `Chave desvinculada de ${profile.name}`
+        : `Chave desvinculada de ${profile.name}`,
     );
   };
 
@@ -432,7 +432,8 @@ function SshSection() {
         </div>
         {discovered.length === 0 ? (
           <p className="text-[12px] text-text-subtle">
-            Nenhuma chave privada encontrada automaticamente. Se instalou via Snap, certifique-se de conectar a interface:{" "}
+            Nenhuma chave privada encontrada automaticamente. Se instalou via Snap, certifique-se de
+            conectar a interface:{" "}
             <code className="text-text-muted">sudo snap connect gitorade:ssh-keys</code> e reabra o
             app. Você também pode digitar o caminho manualmente abaixo.
           </p>
