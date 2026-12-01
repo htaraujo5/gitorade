@@ -839,9 +839,7 @@ export async function setPluginConfig(pluginId: string, configJson: string): Pro
 }
 
 export async function installPluginFolder(sourceFolder: string): Promise<InstalledPluginInfo> {
-  return installedPluginInfoSchema.parse(
-    await invoke("install_plugin_folder", { sourceFolder }),
-  );
+  return installedPluginInfoSchema.parse(await invoke("install_plugin_folder", { sourceFolder }));
 }
 
 export async function uninstallPlugin(pluginId: string): Promise<void> {

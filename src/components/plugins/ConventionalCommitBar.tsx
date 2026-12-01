@@ -16,9 +16,7 @@ export function ConventionalCommitBar({
   onChangeMessage: (next: string) => void;
   disabled?: boolean;
 }) {
-  const plugin = usePluginStore((s) =>
-    s.plugins.find((p) => p.id === PLUGIN_CONVENTIONAL_COMMITS),
-  );
+  const plugin = usePluginStore((s) => s.plugins.find((p) => p.id === PLUGIN_CONVENTIONAL_COMMITS));
   const defaultType =
     typeof plugin?.config.defaultType === "string" ? plugin.config.defaultType : "feat";
   const enforceValidation = Boolean(plugin?.config.enforceValidation ?? true);

@@ -79,11 +79,7 @@ export function resolveTheme(
         : systemLightThemeId
       : themeId;
 
-  return (
-    getThemeById(effectiveId) ??
-    getThemeById(DEFAULT_DARK_THEME_ID) ??
-    BUILTIN_THEMES[0]!
-  );
+  return getThemeById(effectiveId) ?? getThemeById(DEFAULT_DARK_THEME_ID) ?? BUILTIN_THEMES[0]!;
 }
 
 export function applyThemeToDocument(theme: ThemeDefinition): void {

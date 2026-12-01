@@ -230,14 +230,8 @@ function ThemeCard({
           {/* Mini workspace */}
           <div className="flex flex-1 flex-col justify-between p-1.5">
             <div className="flex items-center gap-1">
-              <span
-                className="h-1.5 w-8 rounded-sm"
-                style={{ backgroundColor: c.textStrong }}
-              />
-              <span
-                className="ml-auto h-2 w-4 rounded-sm"
-                style={{ backgroundColor: c.accent }}
-              />
+              <span className="h-1.5 w-8 rounded-sm" style={{ backgroundColor: c.textStrong }} />
+              <span className="ml-auto h-2 w-4 rounded-sm" style={{ backgroundColor: c.accent }} />
             </div>
             <div
               className="flex items-center gap-1 rounded px-1 py-0.5"

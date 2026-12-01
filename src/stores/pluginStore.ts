@@ -1,11 +1,13 @@
 import { create } from "zustand";
 import * as api from "../lib/api";
-import { BUILTIN_PLUGINS } from "./builtin";
-import type { LinkPatternRule, PluginContributes, RegisteredPlugin } from "./types";
+import { BUILTIN_PLUGINS } from "../plugins/builtin";
+import type { LinkPatternRule, PluginContributes, RegisteredPlugin } from "../plugins/types";
 import { clearDynamicThemes, registerTheme } from "../themes/engine";
 import { themeDefinitionSchema } from "../themes/schema";
 
-function defaultConfigFor(plugin: Omit<RegisteredPlugin, "enabled" | "config">): Record<string, unknown> {
+function defaultConfigFor(
+  plugin: Omit<RegisteredPlugin, "enabled" | "config">,
+): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const field of plugin.settingsSchema ?? []) {
     out[field.key] = field.defaultValue;
@@ -13,7 +15,10 @@ function defaultConfigFor(plugin: Omit<RegisteredPlugin, "enabled" | "config">):
   return out;
 }
 
-function parseConfigJson(raw: string | undefined, fallback: Record<string, unknown>): Record<string, unknown> {
+function parseConfigJson(
+  raw: string | undefined,
+  fallback: Record<string, unknown>,
+): Record<string, unknown> {
   if (!raw) return fallback;
   try {
     const parsed = JSON.parse(raw);
@@ -166,9 +171,7 @@ export const usePluginStore = create<PluginStoreState>((set, get) => ({
     if (!current) return;
     const nextConfig = { ...current.config, ...patch };
     await api.setPluginConfig(pluginId, JSON.stringify(nextConfig));
-    const next = get().plugins.map((p) =>
-      p.id === pluginId ? { ...p, config: nextConfig } : p,
-    );
+    const next = get().plugins.map((p) => (p.id === pluginId ? { ...p, config: nextConfig } : p));
     set({ plugins: next });
   },
 
