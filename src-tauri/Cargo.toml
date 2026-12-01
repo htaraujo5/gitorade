@@ -1,6 +1,6 @@
 [package]
 name = "gitorade"
-version = "2.8.0"
+version = "2.8.1"
 description = "Gitorade — Git desktop client"
 authors = ["Helisson"]
 license = "MIT"
